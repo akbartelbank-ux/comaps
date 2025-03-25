@@ -83,6 +83,9 @@ NSString *const kAboutSegue = @"Map2About";
 @property(nonatomic) CGPoint pointerLocation API_AVAILABLE(ios(14.0));
 @property(nonatomic) CGFloat currentScale;
 @property(nonatomic) CGFloat currentRotation;
+@property(nonatomic) CGFloat placePageTopBound;
+@property(nonatomic) CGFloat routePreviewTopBound;
+@property(nonatomic) CGFloat searchTopBound;
 
 @property(nonatomic, readwrite) MWMMapDownloadDialog *downloadDialog;
 
@@ -101,7 +104,6 @@ NSString *const kAboutSegue = @"Map2About";
 @property(nonatomic) BOOL needDeferFocusNotification;
 @property(nonatomic) BOOL deferredFocusValue;
 @property(nonatomic) PlacePageViewController *placePageVC;
-@property(nonatomic) UIView *placePageContainer;
 
 @property(nonatomic) NSLayoutConstraint *placePageWidthConstraint;
 @property(nonatomic) NSLayoutConstraint *placePageLeadingConstraint;
@@ -179,7 +181,10 @@ NSString *const kAboutSegue = @"Map2About";
 
 - (void)setupSearchContainer {
   if (self.searchContainer != nil)
+  {
+    [self.view bringSubviewToFront:self.searchContainer];
     return;
+  }
   self.searchContainer = [[TouchTransparentView alloc] initWithFrame:self.view.bounds];
   [self.view addSubview:self.searchContainer];
   [self.view bringSubviewToFront:self.searchContainer];
@@ -189,10 +194,24 @@ NSString *const kAboutSegue = @"Map2About";
 - (void)updatePlacePageContainerConstraints {
   const BOOL isLimitedWidth = IPAD || self.traitCollection.verticalSizeClass == UIUserInterfaceSizeClassCompact;
 
-  if (IPAD && self.searchViewAvailableArea != nil) {
-    NSLayoutConstraint * leadingToSearchConstraint = [self.placePageContainer.leadingAnchor constraintEqualToAnchor:self.searchViewAvailableArea.trailingAnchor constant:kPlacePageLeadingOffset];
-    leadingToSearchConstraint.priority = UILayoutPriorityDefaultHigh;
-    leadingToSearchConstraint.active = isLimitedWidth;
+  if (IPAD)
+  {
+    if (self.searchViewAvailableArea)
+    {
+      NSLayoutConstraint * leadingToSearchConstraint = [self.placePageContainer.leadingAnchor
+          constraintGreaterThanOrEqualToAnchor:self.searchViewAvailableArea.trailingAnchor
+                                      constant:kPlacePageLeadingOffset];
+      leadingToSearchConstraint.priority = UILayoutPriorityDefaultHigh;
+      leadingToSearchConstraint.active = isLimitedWidth;
+    }
+    else if (self.navigationDashboardViewAvailableArea)
+    {
+      NSLayoutConstraint * leadingToNavigationDashboardConstraint = [self.placePageContainer.leadingAnchor
+          constraintGreaterThanOrEqualToAnchor:self.navigationDashboardViewAvailableArea.trailingAnchor
+                                      constant:kPlacePageLeadingOffset];
+      leadingToNavigationDashboardConstraint.priority = UILayoutPriorityDefaultHigh;
+      leadingToNavigationDashboardConstraint.active = isLimitedWidth;
+    }
   }
 
   [self.placePageWidthConstraint setActive:isLimitedWidth];
@@ -224,18 +243,20 @@ NSString *const kAboutSegue = @"Map2About";
 
 - (void)onMapObjectDeselected {
   [self hidePlacePage];
-
   BOOL const isSearching = self.searchManager.isSearching;
-  BOOL const isNavigationDashboardHidden = [MWMNavigationDashboardManager sharedManager].state == MWMNavigationDashboardStateHidden;
+  BOOL const isNavigationDashboardHidden = self.navigationDashboardManager.state == MWMNavigationDashboardStateHidden ||
+                                           self.navigationDashboardManager.state == MWMNavigationDashboardStateClosed;
   if (isSearching)
-    [self.searchManager setPlaceOnMapSelected:!isNavigationDashboardHidden];
+    [self.searchManager setPlaceOnMapSelected:!isNavigationDashboardHidden && PlacePageData.hasData];
+  else if (isNavigationDashboardHidden)
+    [self.navigationDashboardManager onSelectPlacePage:NO];
   // Always show the controls during the navigation or planning mode.
   if (!isNavigationDashboardHidden)
     self.controlsManager.hidden = NO;
 }
 
 - (void)onSwitchFullScreen {
-  BOOL const isNavigationDashboardHidden = MWMNavigationDashboardManager.sharedManager.state == MWMNavigationDashboardStateHidden;
+  BOOL const isNavigationDashboardHidden = self.navigationDashboardManager.state == MWMNavigationDashboardStateClosed;
   if (!self.searchManager.isSearching && isNavigationDashboardHidden) {
     if (!self.controlsManager.hidden)
       [self dismissPlacePage];
@@ -247,6 +268,7 @@ NSString *const kAboutSegue = @"Map2About";
   if (!PlacePageData.hasData) {
     return;
   }
+  [self.navigationDashboardManager onSelectPlacePage:YES];
   PlacePageData * data = [[PlacePageData alloc] initWithLocalizationProvider:[[OpeinigHoursLocalization alloc] init]];
   [self stopObservingTrackRecordingUpdates];
   [self showOrUpdatePlacePage:data];
@@ -375,7 +397,7 @@ NSString *const kAboutSegue = @"Map2About";
 - (void)viewWillAppear:(BOOL)animated {
   [super viewWillAppear:animated];
 
-  if ([MWMNavigationDashboardManager sharedManager].state == MWMNavigationDashboardStateHidden)
+  if (self.navigationDashboardManager.state == MWMNavigationDashboardStateClosed)
     self.controlsManager.menuState = self.controlsManager.menuRestoreState;
 
   [self updateStatusBarStyle];
@@ -421,7 +443,7 @@ NSString *const kAboutSegue = @"Map2About";
         MWMMyPositionModeNotFollowNoPosition : MWMMyPositionModePendingPosition];
   }
 
-  if ([MWMNavigationDashboardManager sharedManager].state == MWMNavigationDashboardStateHidden)
+  if (self.navigationDashboardManager.state == MWMNavigationDashboardStateClosed)
     self.controlsManager.menuState = self.controlsManager.menuRestoreState;
 
   if (self.trackRecordingManager.isActive)
@@ -502,7 +524,7 @@ NSString *const kAboutSegue = @"Map2About";
 - (void)viewWillDisappear:(BOOL)animated {
   [super viewWillDisappear:animated];
 
-  if ([MWMNavigationDashboardManager sharedManager].state == MWMNavigationDashboardStateHidden)
+  if (self.navigationDashboardManager.state == MWMNavigationDashboardStateClosed)
     self.controlsManager.menuRestoreState = self.controlsManager.menuState;
   GetFramework().SetRenderingDisabled(false);
 }
@@ -735,11 +757,23 @@ NSString *const kAboutSegue = @"Map2About";
   return _trackRecordingManager;
 }
 
-- (UIView * _Nullable)searchViewAvailableArea {
+- (MWMNavigationDashboardManager *)navigationDashboardManager
+{
+  return MWMNavigationDashboardManager.sharedManager;
+}
+
+- (UIView * _Nullable)searchViewAvailableArea
+{
   return self.searchManager.viewController.availableAreaView;
 }
 
-- (BOOL)hasNavigationBar {
+- (UIView * _Nullable)navigationDashboardViewAvailableArea
+{
+  return [self navigationDashboardManager].availableAreaView;
+}
+
+- (BOOL)hasNavigationBar
+{
   return NO;
 }
 
@@ -749,7 +783,27 @@ NSString *const kAboutSegue = @"Map2About";
   return _downloadDialog;
 }
 
-- (void)setPlacePageTopBound:(CGFloat)bound {
+- (void)setPlacePageTopBound:(CGFloat)bound
+{
+  _placePageTopBound = bound;
+  [self updateAvailableAreaBound];
+}
+
+- (void)setRoutePreviewTopBound:(CGFloat)bound
+{
+  _routePreviewTopBound = bound;
+  [self updateAvailableAreaBound];
+}
+
+- (void)setSearchTopBound:(CGFloat)bound
+{
+  _searchTopBound = bound;
+  [self updateAvailableAreaBound];
+}
+
+- (void)updateAvailableAreaBound
+{
+  CGFloat bound = MAX(self.placePageTopBound, MAX(self.routePreviewTopBound, self.searchTopBound));
   self.visibleAreaBottom.constant = bound;
   self.sideButtonsAreaBottom.constant = bound;
 }
@@ -767,7 +821,7 @@ NSString *const kAboutSegue = @"Map2About";
   if (!_bookmarksCoordinator)
     _bookmarksCoordinator = [[BookmarksCoordinator alloc] initWithNavigationController:self.navigationController
                                                                        controlsManager:self.controlsManager
-                                                                     navigationManager:[MWMNavigationDashboardManager sharedManager]];
+                                                                     navigationManager:self.navigationDashboardManager];
   return _bookmarksCoordinator;
 }
 

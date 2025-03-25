@@ -803,6 +803,7 @@
 "placepage_remove_stop" = "Remove Stop";
 "planning_route_remove_title" = "Drag here to remove";
 "placepage_add_stop" = "Add Stop";
+"placepage_replace_stop" = "Replace Stop";
 "start_from_my_position" = "Start from";
 
 /* Title for button when a route was saved. */
