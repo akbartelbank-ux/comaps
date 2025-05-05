@@ -3,6 +3,27 @@
 </div>-->
 <h1 align="center"">CoMaps</h1>
 
+
+CoMaps is a new community-driven project born out of the desire to create a truly open, transparent, and community-focused navigation app. Our mission is to provide easy, offline navigation for drivers, hikers, and cyclists, with a strong emphasis on open-source principles and respecting data privacy. We are committed to building a world where the top choice for navigation software is free and developed through open collaboration.
+
+<b>Community Action</b>
+
+The CoMaps project emerged in response to the growing concerns and dissatisfaction within the Organic Maps community. The original Organic Maps project, while initially promoted as an open community effort, faced significant issues related to governance, transparency, and the potential for shareholder profit at the expense of the community. These concerns were detailed in an open letter to Organic Maps shareholders, which can be found here. Despite some positive steps, the lack of a substantive resolution has led to the decision to start a new independent project.
+
+
+<b>New Path Forward</b>
+
+At CoMaps, we are dedicated to ensuring that all project-related efforts are conducted in public, providing full transparency in decision-making, priorities, goals, financials, and operations. We believe in community decision-making, where those impacted by decisions have a voice and are empowered to participate. Our project operates as a not-for-profit entity, focusing on creating value for the community rather than generating profit. We are committed to maintaining the complete codebase and associated resources under Free and Open Source Software licenses, ensuring that development is open and transparent.
+Privacy is an important part of the project. The app does not track users or collect data behind the scenes; if there is potential of data collection, for example sharing app logs with tech support, it is fully disclosed and requires opt-in consent. Funding for CoMaps primarily comes from community donations, and possibility of grants and B2B products, as long as they align with the principles and are approved by the community. All assets created or acquired are owned by the community and used for its benefit. We are building a navigation app that is not only easy to use and fast, but also reflects the values of openness, transparency, and community collaboration. Join us in creating a navigation solution that truly serves the public good.
+
+<br>
+
+<b>Governance</b>
+
+https://codeberg.org/comaps/Governance
+
+<br>
+
 [CoMaps](https://comaps.app) is a free Android & iOS offline maps app for travellers, tourists, drivers, hikers, and cyclists.
 It uses crowd-sourced [OpenStreetMap](https://www.openstreetmap.org) data, and is developed with love by our community and former **Organic Maps** contributors (Forked from **Maps.Me**).
 No ads, no tracking, no data collection, no crapware. Your [donations](https://comaps.app/donate/) and positive reviews motivate and inspire us, thanks ❤️!
