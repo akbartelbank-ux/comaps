@@ -106,7 +106,7 @@ Freedom Is Here Discover your journey, navigate the world with privacy and commu
 
 The app is free for everyone, so we rely on donations. Please [donate](https://opencollective.com/comaps/donate) to support the CoMaps community and see this open project thrive!
 
-Project's financial information is completely open and transparent at [our Open Collective](https://opencollective.com/comaps).
+The project's financial information is completely open and transparent at [our Open Collective](https://opencollective.com/comaps).
 
 ### How can I help with CoMaps?
 
