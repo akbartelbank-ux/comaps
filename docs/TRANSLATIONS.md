@@ -1,6 +1,6 @@
 # Translations
 
-Translations are managed through [Weblate][weblate]. Please [contribute][contribute] translations via the [Weblate][weblate], and the system and maintainers will handle the rest.
+Translations are managed through [Codeberg Translate][codeberg_translate]. Please [contribute][contribute] translations via the [Codeberg Translate][codeberg_translate], and the system and maintainers will handle the rest.
 
 ## Components
 
@@ -28,15 +28,15 @@ Components without links haven't been integrated into Weblate and must be transl
 
 ### Workflow
 
-Translations are managed through [Weblate][weblate]. Direct submissions to this repository are not recommended but possible in specific cases (like batch-changes). Please prefer using the Weblate for translations whenever possible. Weblate periodically creates pull requests, which [@organicmaps/mergers][mergers] review and merge as usual.
+Translations are managed through [Codeberg Translate][codeberg_translate]. Direct submissions to this repository are not recommended but possible in specific cases (like batch-changes). Please prefer using the Codeberg Translate for translations whenever possible. Codeberg Translate periodically creates pull requests, which [@comaps/mergers][mergers] review and merge as usual.
 
 ### Cross-Component Synchronization
 
-Android and iOS share most of the strings. Weblate automatically syncs translations between components (e.g., from Android to iOS and vice versa), so updating a string in one place is usually sufficient.
+Android and iOS share most of the strings. Codeberg Translate automatically syncs translations between components (e.g., from Android to iOS and vice versa), so updating a string in one place is usually sufficient.
 
 ## Machine Translation
 
-Weblate is configured to generate machine translations using the best available tools. Auto-translated entries are added as suggestions.
+Codeberg Translate is configured to generate machine translations using the best available tools. Auto-translated entries are added as suggestions.
 
 ### Failing checks
 
@@ -46,7 +46,7 @@ Please review any issues flagged by automated checks, such as missing placeholde
 
 ### Workflow
 
-Translations are handled by the translation team via [**Weblate**][weblate], with no direct developer involvement required. Developers are only responsible for adding English base strings to the source file (see [Components](#components)). Weblate manages the rest. If you're confident in a language, feel free to contribute translations, but please avoid adding machine translations or translating languages you are not familiar with.
+Translations are handled by the translation team via [**Codeberg Translate**][codeberg_translate], with no direct developer involvement required. Developers are only responsible for adding English base strings to the source file (see [Components](#components)). Codeberg Translate manages the rest. If you're confident in a language, feel free to contribute translations, but please avoid adding machine translations or translating languages you are not familiar with.
 
 ### Tools
 
