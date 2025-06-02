@@ -15,24 +15,28 @@
     android:layout_marginStart="@dimen/margin_half"
     android:layout_marginEnd="@dimen/margin_half"
     android:orientation="vertical">
+
     <com.google.android.material.textfield.TextInputLayout
-      android:id="@+id/edit_bookmark_name_input"
-      style="?fontBody1"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:textColorHint="?android:textColorSecondary"
-      app:endIconMode="custom"
-      app:endIconDrawable="@drawable/ic_clear_rounded"
-      app:endIconTint="?android:textColorSecondary">
-      <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/et__bookmark_name"
-        style="@style/MwmWidget.Editor.CustomTextInput"
+        android:id="@+id/edit_bookmark_name_input"
+        style="?fontBody1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/name"
-        android:padding="@dimen/margin_half_double_plus"
-        android:inputType="textCapSentences"
-        android:singleLine="true" />
+        android:textColorHint="?android:textColorSecondary"
+        app:endIconCheckable="false"
+        app:endIconContentDescription="@string/clear"
+        app:endIconDrawable="@drawable/ic_clear_rounded"
+        app:endIconMode="custom"
+        app:endIconTint="?android:textColorSecondary">
+
+      <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/et__bookmark_name"
+          style="@style/MwmWidget.Editor.CustomTextInput"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:hint="@string/name"
+          android:inputType="textCapSentences"
+          android:padding="@dimen/margin_half_double_plus"
+          android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
   </LinearLayout>
   <RelativeLayout
