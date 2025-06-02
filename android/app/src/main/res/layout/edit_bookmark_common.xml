@@ -75,16 +75,18 @@
       android:layout_alignBottom="@id/tv__bookmark_set"
       android:layout_marginEnd="@dimen/margin_quadruple"
       android:background="@color/divider" />
+
     <ImageView
-      android:id="@+id/iv__bookmark_color"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="20dp"
-      android:layout_alignParentEnd="true"
-      android:layout_alignEnd="@id/divideerrr"
-      android:background="?clickableBackground"
-      android:padding="@dimen/margin_half"
-      tools:src="@drawable/ic_bookmark_none" />
+        android:id="@+id/iv__bookmark_color"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@id/divideerrr"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="20dp"
+        android:background="?clickableBackground"
+        android:contentDescription="@string/bookmark_color"
+        android:padding="@dimen/margin_half"
+        tools:src="@drawable/ic_bookmark_none" />
   </RelativeLayout>
   <com.google.android.material.textfield.TextInputLayout
     style="?fontBody1"

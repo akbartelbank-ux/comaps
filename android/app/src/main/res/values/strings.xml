@@ -936,4 +936,5 @@
     <string name="transit">Transit</string>
     <string name="bicycle">Bicycle</string>
     <string name="ruler">Ruler</string>
+    <string name="bookmark_color">Bookmark color</string>
 </resources>
