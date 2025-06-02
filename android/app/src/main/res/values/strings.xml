@@ -930,4 +930,10 @@
     <string name="nav_auto">Auto in navigation</string>
     <string name="codeberg">Codeberg</string>
     <string name="clear">Clear</string>
+    <string name="route_type">Route type</string>
+    <string name="vehicle">Vehicle</string>
+    <string name="pedestrian">Pedestrian</string>
+    <string name="transit">Transit</string>
+    <string name="bicycle">Bicycle</string>
+    <string name="ruler">Ruler</string>
 </resources>
