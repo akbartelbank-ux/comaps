@@ -23101,7 +23101,7 @@ cont {
     scale: 15
     lines {
       width: 1.2
-      color: 860571203
+      color: 441140803
       priority: 190
       cap: BUTTCAP
     }
@@ -23110,7 +23110,7 @@ cont {
     scale: 16
     lines {
       width: 1.6
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23126,7 +23126,7 @@ cont {
     scale: 17
     lines {
       width: 2.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23142,7 +23142,7 @@ cont {
     scale: 18
     lines {
       width: 3.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23158,7 +23158,7 @@ cont {
     scale: 19
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23174,7 +23174,7 @@ cont {
     scale: 20
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23193,7 +23193,7 @@ cont {
     scale: 15
     lines {
       width: 1.2
-      color: 860571203
+      color: 441140803
       priority: 190
       cap: BUTTCAP
     }
@@ -23202,7 +23202,7 @@ cont {
     scale: 16
     lines {
       width: 1.6
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23218,7 +23218,7 @@ cont {
     scale: 17
     lines {
       width: 2.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23234,7 +23234,7 @@ cont {
     scale: 18
     lines {
       width: 3.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23250,7 +23250,7 @@ cont {
     scale: 19
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23266,7 +23266,7 @@ cont {
     scale: 20
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23285,7 +23285,7 @@ cont {
     scale: 15
     lines {
       width: 1.2
-      color: 860571203
+      color: 441140803
       priority: 190
       cap: BUTTCAP
     }
@@ -23294,7 +23294,7 @@ cont {
     scale: 16
     lines {
       width: 1.6
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23310,7 +23310,7 @@ cont {
     scale: 17
     lines {
       width: 2.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23326,7 +23326,7 @@ cont {
     scale: 18
     lines {
       width: 3.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23342,7 +23342,7 @@ cont {
     scale: 19
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -23358,7 +23358,7 @@ cont {
     scale: 20
     lines {
       width: 4.0
-      color: 860571203
+      color: 441140803
       priority: 190
     }
     path_text {
@@ -24671,6 +24671,10 @@ cont {
     lines {
       width: 1.5
       color: 862862663
+      dashdot {
+        dd: 7.0
+        dd: 9.6
+      }
       priority: 170
       cap: BUTTCAP
     }
@@ -24698,6 +24702,10 @@ cont {
     lines {
       width: 1.7
       color: 862862663
+      dashdot {
+        dd: 7.5
+        dd: 9.5
+      }
       priority: 170
     }
     lines {
@@ -24723,6 +24731,10 @@ cont {
     lines {
       width: 2.0
       color: 862862663
+      dashdot {
+        dd: 8.0
+        dd: 9.4
+      }
       priority: 170
     }
     lines {
@@ -24748,6 +24760,10 @@ cont {
     lines {
       width: 2.4
       color: 862862663
+      dashdot {
+        dd: 8.5
+        dd: 9.3
+      }
       priority: 170
     }
     lines {
@@ -24773,6 +24789,10 @@ cont {
     lines {
       width: 2.4
       color: 862862663
+      dashdot {
+        dd: 9.0
+        dd: 9.2
+      }
       priority: 170
     }
     lines {
@@ -24798,6 +24818,10 @@ cont {
     lines {
       width: 2.4
       color: 862862663
+      dashdot {
+        dd: 9.0
+        dd: 9.2
+      }
       priority: 170
     }
     lines {
@@ -25463,11 +25487,7 @@ cont {
     scale: 13
     lines {
       width: 1.0
-      color: 659375940
-      dashdot {
-        dd: 2.0
-        dd: 1.0
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -25476,11 +25496,7 @@ cont {
     scale: 14
     lines {
       width: 1.6
-      color: 659375940
-      dashdot {
-        dd: 3.6
-        dd: 1.6
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -25493,11 +25509,7 @@ cont {
     scale: 15
     lines {
       width: 2.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.2
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -25510,11 +25522,7 @@ cont {
     scale: 16
     lines {
       width: 2.4
-      color: 659375940
-      dashdot {
-        dd: 5.4
-        dd: 2.7
-      }
+      color: 5064516
       priority: 200
     }
     symbol {
@@ -25534,11 +25542,7 @@ cont {
     scale: 17
     lines {
       width: 3.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.0
-      }
+      color: 5064516
       priority: 200
     }
     symbol {
@@ -25559,10 +25563,6 @@ cont {
     lines {
       width: 4.0
       color: 5064516
-      dashdot {
-        dd: 7.0
-        dd: 3.0
-      }
       priority: 200
     }
     symbol {
@@ -25583,10 +25583,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     symbol {
@@ -25607,10 +25603,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     symbol {
@@ -26165,7 +26157,7 @@ cont {
     scale: 6
     lines {
       width: 0.8
-      color: 1296640283
+      color: 1295720469
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26175,7 +26167,7 @@ cont {
     scale: 7
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26185,7 +26177,7 @@ cont {
     scale: 8
     lines {
       width: 1.1
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26195,7 +26187,7 @@ cont {
     scale: 9
     lines {
       width: 1.2
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26205,7 +26197,7 @@ cont {
     scale: 10
     lines {
       width: 1.5
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26230,7 +26222,7 @@ cont {
     scale: 11
     lines {
       width: 1.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26255,7 +26247,7 @@ cont {
     scale: 12
     lines {
       width: 1.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26280,7 +26272,7 @@ cont {
     scale: 13
     lines {
       width: 2.8
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26304,7 +26296,7 @@ cont {
     scale: 14
     lines {
       width: 3.8
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26328,7 +26320,7 @@ cont {
     scale: 15
     lines {
       width: 4.4
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26352,7 +26344,7 @@ cont {
     scale: 16
     lines {
       width: 6.0
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26375,7 +26367,7 @@ cont {
     scale: 17
     lines {
       width: 8.2
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26398,7 +26390,7 @@ cont {
     scale: 18
     lines {
       width: 11.0
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26421,7 +26413,7 @@ cont {
     scale: 19
     lines {
       width: 13.5
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26444,7 +26436,7 @@ cont {
     scale: 20
     lines {
       width: 13.5
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26470,7 +26462,7 @@ cont {
     scale: 6
     lines {
       width: 0.8
-      color: 1296640283
+      color: 1295720469
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26480,7 +26472,7 @@ cont {
     scale: 7
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26490,7 +26482,7 @@ cont {
     scale: 8
     lines {
       width: 1.1
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26500,7 +26492,7 @@ cont {
     scale: 9
     lines {
       width: 1.2
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26510,7 +26502,7 @@ cont {
     scale: 10
     lines {
       width: 1.5
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26535,7 +26527,7 @@ cont {
     scale: 11
     lines {
       width: 1.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26560,7 +26552,7 @@ cont {
     scale: 12
     lines {
       width: 1.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26597,7 +26589,7 @@ cont {
     }
     lines {
       width: 2.8
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26633,7 +26625,7 @@ cont {
     }
     lines {
       width: 3.8
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26669,7 +26661,7 @@ cont {
     }
     lines {
       width: 4.4
-      color: 4794651
+      color: 3874837
       priority: 310
       cap: BUTTCAP
     }
@@ -26705,7 +26697,7 @@ cont {
     }
     lines {
       width: 6.0
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26740,7 +26732,7 @@ cont {
     }
     lines {
       width: 8.2
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26775,7 +26767,7 @@ cont {
     }
     lines {
       width: 11.0
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26810,7 +26802,7 @@ cont {
     }
     lines {
       width: 13.5
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26845,7 +26837,7 @@ cont {
     }
     lines {
       width: 13.5
-      color: 4794651
+      color: 3874837
       priority: 310
     }
     path_text {
@@ -26871,7 +26863,7 @@ cont {
     scale: 6
     lines {
       width: 0.8
-      color: 1296640283
+      color: 1295720469
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26881,7 +26873,7 @@ cont {
     scale: 7
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26891,7 +26883,7 @@ cont {
     scale: 8
     lines {
       width: 1.1
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26901,7 +26893,7 @@ cont {
     scale: 9
     lines {
       width: 1.2
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26911,7 +26903,7 @@ cont {
     scale: 10
     lines {
       width: 1.5
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26936,7 +26928,7 @@ cont {
     scale: 11
     lines {
       width: 1.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -26971,7 +26963,7 @@ cont {
     }
     lines {
       width: 1.9
-      color: 3677972
+      color: 2364429
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -27006,7 +26998,7 @@ cont {
     }
     lines {
       width: 2.8
-      color: 3677972
+      color: 2364429
       priority: 310
       cap: BUTTCAP
     }
@@ -27040,7 +27032,7 @@ cont {
     }
     lines {
       width: 3.8
-      color: 3677972
+      color: 2364429
       priority: 310
       cap: BUTTCAP
     }
@@ -27074,7 +27066,7 @@ cont {
     }
     lines {
       width: 4.4
-      color: 3677972
+      color: 2364429
       priority: 310
       cap: BUTTCAP
     }
@@ -27108,7 +27100,7 @@ cont {
     }
     lines {
       width: 6.0
-      color: 3677972
+      color: 2364429
       priority: 310
     }
     path_text {
@@ -27141,7 +27133,7 @@ cont {
     }
     lines {
       width: 8.2
-      color: 3677972
+      color: 2364429
       priority: 310
     }
     path_text {
@@ -27174,7 +27166,7 @@ cont {
     }
     lines {
       width: 11.0
-      color: 3677972
+      color: 2364429
       priority: 310
     }
     path_text {
@@ -27207,7 +27199,7 @@ cont {
     }
     lines {
       width: 13.5
-      color: 3677972
+      color: 2364429
       priority: 310
     }
     path_text {
@@ -27240,7 +27232,7 @@ cont {
     }
     lines {
       width: 13.5
-      color: 3677972
+      color: 2364429
       priority: 310
     }
     path_text {
@@ -28028,7 +28020,7 @@ cont {
     }
     lines {
       width: 1.8
-      color: 3677972
+      color: 2364429
       priority: 228
       cap: BUTTCAP
     }
@@ -28062,7 +28054,7 @@ cont {
     }
     lines {
       width: 2.6
-      color: 3677972
+      color: 2364429
       priority: 228
       cap: BUTTCAP
     }
@@ -28096,7 +28088,7 @@ cont {
     }
     lines {
       width: 3.6
-      color: 3677972
+      color: 2364429
       priority: 228
       cap: BUTTCAP
     }
@@ -28130,7 +28122,7 @@ cont {
     }
     lines {
       width: 5.0
-      color: 3677972
+      color: 2364429
       priority: 228
     }
     path_text {
@@ -28163,7 +28155,7 @@ cont {
     }
     lines {
       width: 6.6
-      color: 3677972
+      color: 2364429
       priority: 228
     }
     path_text {
@@ -28196,7 +28188,7 @@ cont {
     }
     lines {
       width: 9.4
-      color: 3677972
+      color: 2364429
       priority: 228
     }
     path_text {
@@ -28229,7 +28221,7 @@ cont {
     }
     lines {
       width: 11.6
-      color: 3677972
+      color: 2364429
       priority: 228
     }
     path_text {
@@ -28262,7 +28254,7 @@ cont {
     }
     lines {
       width: 11.6
-      color: 3677972
+      color: 2364429
       priority: 228
     }
     path_text {
@@ -28545,6 +28537,10 @@ cont {
     lines {
       width: 1.3
       color: 7224647
+      dashdot {
+        dd: 7.0
+        dd: 9.6
+      }
       priority: 170
       cap: BUTTCAP
     }
@@ -28572,6 +28568,10 @@ cont {
     lines {
       width: 1.5
       color: 7224647
+      dashdot {
+        dd: 7.0
+        dd: 9.6
+      }
       priority: 170
       cap: BUTTCAP
     }
@@ -28599,6 +28599,10 @@ cont {
     lines {
       width: 1.7
       color: 7224647
+      dashdot {
+        dd: 7.5
+        dd: 9.5
+      }
       priority: 170
     }
     lines {
@@ -28624,6 +28628,10 @@ cont {
     lines {
       width: 2.0
       color: 7224647
+      dashdot {
+        dd: 8.0
+        dd: 9.4
+      }
       priority: 170
     }
     lines {
@@ -28649,6 +28657,10 @@ cont {
     lines {
       width: 2.4
       color: 7224647
+      dashdot {
+        dd: 8.5
+        dd: 9.3
+      }
       priority: 170
     }
     lines {
@@ -28674,6 +28686,10 @@ cont {
     lines {
       width: 2.4
       color: 7224647
+      dashdot {
+        dd: 9.0
+        dd: 9.2
+      }
       priority: 170
     }
     lines {
@@ -28699,6 +28715,10 @@ cont {
     lines {
       width: 2.4
       color: 7224647
+      dashdot {
+        dd: 9.0
+        dd: 9.2
+      }
       priority: 170
     }
     lines {
@@ -29820,11 +29840,7 @@ cont {
     scale: 13
     lines {
       width: 1.0
-      color: 659375940
-      dashdot {
-        dd: 2.0
-        dd: 1.0
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -29833,11 +29849,7 @@ cont {
     scale: 14
     lines {
       width: 1.6
-      color: 659375940
-      dashdot {
-        dd: 3.6
-        dd: 1.6
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -29854,11 +29866,7 @@ cont {
     scale: 15
     lines {
       width: 2.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.2
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -29875,11 +29883,7 @@ cont {
     scale: 16
     lines {
       width: 2.4
-      color: 659375940
-      dashdot {
-        dd: 5.4
-        dd: 2.7
-      }
+      color: 5064516
       priority: 200
     }
     path_text {
@@ -29895,11 +29899,7 @@ cont {
     scale: 17
     lines {
       width: 3.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.0
-      }
+      color: 5064516
       priority: 200
     }
     path_text {
@@ -29916,10 +29916,6 @@ cont {
     lines {
       width: 4.0
       color: 5064516
-      dashdot {
-        dd: 7.0
-        dd: 3.0
-      }
       priority: 200
     }
     path_text {
@@ -29936,10 +29932,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -29956,10 +29948,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -29978,11 +29966,7 @@ cont {
     scale: 13
     lines {
       width: 1.0
-      color: 659375940
-      dashdot {
-        dd: 2.0
-        dd: 1.0
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -29991,11 +29975,7 @@ cont {
     scale: 14
     lines {
       width: 1.6
-      color: 659375940
-      dashdot {
-        dd: 3.6
-        dd: 1.6
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30016,11 +29996,7 @@ cont {
     scale: 15
     lines {
       width: 2.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.2
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30041,11 +30017,7 @@ cont {
     scale: 16
     lines {
       width: 2.4
-      color: 659375940
-      dashdot {
-        dd: 5.4
-        dd: 2.7
-      }
+      color: 5064516
       priority: 200
     }
     area {
@@ -30065,11 +30037,7 @@ cont {
     scale: 17
     lines {
       width: 3.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.0
-      }
+      color: 5064516
       priority: 200
     }
     area {
@@ -30090,10 +30058,6 @@ cont {
     lines {
       width: 4.0
       color: 5064516
-      dashdot {
-        dd: 7.0
-        dd: 3.0
-      }
       priority: 200
     }
     area {
@@ -30114,10 +30078,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     area {
@@ -30138,10 +30098,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     area {
@@ -30170,11 +30126,7 @@ cont {
     }
     lines {
       width: 1.0
-      color: 659375940
-      dashdot {
-        dd: 2.0
-        dd: 1.0
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30195,11 +30147,7 @@ cont {
     }
     lines {
       width: 1.6
-      color: 659375940
-      dashdot {
-        dd: 3.6
-        dd: 1.6
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30228,11 +30176,7 @@ cont {
     }
     lines {
       width: 2.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.2
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30261,11 +30205,7 @@ cont {
     }
     lines {
       width: 2.4
-      color: 659375940
-      dashdot {
-        dd: 5.4
-        dd: 2.7
-      }
+      color: 5064516
       priority: 200
     }
     path_text {
@@ -30293,11 +30233,7 @@ cont {
     }
     lines {
       width: 3.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.0
-      }
+      color: 5064516
       priority: 200
     }
     path_text {
@@ -30326,10 +30262,6 @@ cont {
     lines {
       width: 4.0
       color: 5064516
-      dashdot {
-        dd: 7.0
-        dd: 3.0
-      }
       priority: 200
     }
     path_text {
@@ -30358,10 +30290,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -30390,10 +30318,6 @@ cont {
     lines {
       width: 5.0
       color: 5064516
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -30412,11 +30336,7 @@ cont {
     scale: 13
     lines {
       width: 1.0
-      color: 659375940
-      dashdot {
-        dd: 2.0
-        dd: 1.0
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30425,11 +30345,7 @@ cont {
     scale: 14
     lines {
       width: 1.6
-      color: 659375940
-      dashdot {
-        dd: 3.6
-        dd: 1.6
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30446,11 +30362,7 @@ cont {
     scale: 15
     lines {
       width: 2.0
-      color: 659375940
-      dashdot {
-        dd: 5.0
-        dd: 2.2
-      }
+      color: 5064516
       priority: 200
       cap: BUTTCAP
     }
@@ -30478,10 +30390,6 @@ cont {
     lines {
       width: 2.4
       color: 1294673959
-      dashdot {
-        dd: 5.4
-        dd: 2.7
-      }
       priority: 200
     }
     path_text {
@@ -30508,10 +30416,6 @@ cont {
     lines {
       width: 3.0
       color: 1294673959
-      dashdot {
-        dd: 5.0
-        dd: 2.0
-      }
       priority: 200
     }
     path_text {
@@ -30538,10 +30442,6 @@ cont {
     lines {
       width: 4.0
       color: 1294673959
-      dashdot {
-        dd: 7.0
-        dd: 3.0
-      }
       priority: 200
     }
     path_text {
@@ -30568,10 +30468,6 @@ cont {
     lines {
       width: 5.0
       color: 1294673959
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -30598,10 +30494,6 @@ cont {
     lines {
       width: 5.0
       color: 1294673959
-      dashdot {
-        dd: 16.2
-        dd: 8.1
-      }
       priority: 200
     }
     path_text {
@@ -36255,7 +36147,7 @@ cont {
   element {
     scale: 15
     lines {
-      width: 2.4
+      width: 2.5
       color: 4933187
       dashdot {
         dd: 1.5
@@ -36276,7 +36168,7 @@ cont {
   element {
     scale: 16
     lines {
-      width: 4.0
+      width: 3.0
       color: 4933187
       dashdot {
         dd: 1.8
@@ -36296,7 +36188,7 @@ cont {
   element {
     scale: 17
     lines {
-      width: 6.0
+      width: 3.4
       color: 4933187
       dashdot {
         dd: 2.5
@@ -36316,7 +36208,7 @@ cont {
   element {
     scale: 18
     lines {
-      width: 8.0
+      width: 4.2
       color: 4933187
       dashdot {
         dd: 3.2
@@ -36336,7 +36228,7 @@ cont {
   element {
     scale: 19
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36356,7 +36248,7 @@ cont {
   element {
     scale: 20
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36435,13 +36327,13 @@ cont {
   element {
     scale: 15
     lines {
-      width: 0.8
+      width: 1.0
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 2.4
+      width: 2.5
       color: 4933187
       dashdot {
         dd: 1.5
@@ -36462,13 +36354,13 @@ cont {
   element {
     scale: 16
     lines {
-      width: 4.0
+      width: 2.0
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 4.0
+      width: 3.0
       color: 4933187
       dashdot {
         dd: 1.8
@@ -36488,19 +36380,19 @@ cont {
   element {
     scale: 17
     lines {
-      width: 8.0
+      width: 2.8
       color: 1297109072
       priority: 140
       cap: BUTTCAP
     }
     lines {
-      width: 7.0
+      width: 1.8
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 6.0
+      width: 3.4
       color: 4933187
       dashdot {
         dd: 2.5
@@ -36520,19 +36412,19 @@ cont {
   element {
     scale: 18
     lines {
-      width: 11.0
+      width: 3.4
       color: 1297109072
       priority: 140
       cap: BUTTCAP
     }
     lines {
-      width: 10.0
+      width: 2.4
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 8.0
+      width: 4.2
       color: 4933187
       dashdot {
         dd: 3.2
@@ -36552,19 +36444,19 @@ cont {
   element {
     scale: 19
     lines {
-      width: 14.0
+      width: 4.4
       color: 1297109072
       priority: 140
       cap: BUTTCAP
     }
     lines {
-      width: 13.0
+      width: 3.4
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36584,19 +36476,19 @@ cont {
   element {
     scale: 20
     lines {
-      width: 14.0
+      width: 4.4
       color: 1297109072
       priority: 140
       cap: BUTTCAP
     }
     lines {
-      width: 13.0
+      width: 3.4
       color: 858532890
       priority: 150
       cap: BUTTCAP
     }
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36675,7 +36567,7 @@ cont {
   element {
     scale: 15
     lines {
-      width: 2.4
+      width: 2.5
       color: 4933187
       dashdot {
         dd: 1.5
@@ -36696,7 +36588,7 @@ cont {
   element {
     scale: 16
     lines {
-      width: 4.0
+      width: 3.0
       color: 4933187
       dashdot {
         dd: 1.8
@@ -36716,7 +36608,7 @@ cont {
   element {
     scale: 17
     lines {
-      width: 6.0
+      width: 3.4
       color: 4933187
       dashdot {
         dd: 2.5
@@ -36725,13 +36617,13 @@ cont {
       priority: 330
     }
     lines {
-      width: 7.0
+      width: 4.4
       color: 1294740506
       priority: 154
       cap: BUTTCAP
     }
     lines {
-      width: 8.0
+      width: 5.4
       color: 1297109072
       dashdot {
         dd: 2.0
@@ -36752,7 +36644,7 @@ cont {
   element {
     scale: 18
     lines {
-      width: 8.0
+      width: 4.2
       color: 4933187
       dashdot {
         dd: 3.2
@@ -36761,13 +36653,13 @@ cont {
       priority: 330
     }
     lines {
-      width: 9.0
+      width: 5.2
       color: 1294740506
       priority: 154
       cap: BUTTCAP
     }
     lines {
-      width: 10.0
+      width: 6.2
       color: 1297109072
       dashdot {
         dd: 2.0
@@ -36788,7 +36680,7 @@ cont {
   element {
     scale: 19
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36797,13 +36689,13 @@ cont {
       priority: 330
     }
     lines {
-      width: 11.0
+      width: 6.2
       color: 1294740506
       priority: 154
       cap: BUTTCAP
     }
     lines {
-      width: 12.0
+      width: 7.2
       color: 1297109072
       dashdot {
         dd: 2.0
@@ -36824,7 +36716,7 @@ cont {
   element {
     scale: 20
     lines {
-      width: 10.0
+      width: 5.2
       color: 4933187
       dashdot {
         dd: 4.0
@@ -36833,13 +36725,13 @@ cont {
       priority: 330
     }
     lines {
-      width: 11.0
+      width: 6.2
       color: 1294740506
       priority: 154
       cap: BUTTCAP
     }
     lines {
-      width: 12.0
+      width: 7.2
       color: 1297109072
       dashdot {
         dd: 2.0
@@ -41962,7 +41854,7 @@ cont {
     scale: 4
     lines {
       width: 0.5
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -41972,7 +41864,7 @@ cont {
     scale: 5
     lines {
       width: 0.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -41982,7 +41874,7 @@ cont {
     scale: 6
     lines {
       width: 0.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -41992,7 +41884,7 @@ cont {
     scale: 7
     lines {
       width: 0.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42002,7 +41894,7 @@ cont {
     scale: 8
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42012,7 +41904,7 @@ cont {
     scale: 9
     lines {
       width: 0.8
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42025,7 +41917,7 @@ cont {
     scale: 6
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42035,7 +41927,7 @@ cont {
     scale: 7
     lines {
       width: 0.7
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42045,7 +41937,7 @@ cont {
     scale: 8
     lines {
       width: 0.9
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
@@ -42055,7 +41947,7 @@ cont {
     scale: 9
     lines {
       width: 0.8
-      color: 4794651
+      color: 3874837
       priority: 310
       join: BEVELJOIN
       cap: BUTTCAP
