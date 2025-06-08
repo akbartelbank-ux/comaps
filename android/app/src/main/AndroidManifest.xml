@@ -100,7 +100,7 @@
         <data android:scheme="cm"/>
       </intent-filter>
 
-      <intent-filter>
+      <intent-filter android:autoVerify="false">
         <action android:name="android.intent.action.VIEW"/>
 
         <category android:name="android.intent.category.DEFAULT"/>
@@ -120,9 +120,10 @@
         <data android:scheme="http"/>
         <data android:scheme="https"/>
         <data android:host="comaps.app"/>
+        <data android:pathPrefix="/s/"/> <!-- Only intercept share links -->
       </intent-filter>
 
-      <intent-filter>
+      <intent-filter android:autoVerify="false">
         <action android:name="android.intent.action.VIEW" />
 
         <category android:name="android.intent.category.DEFAULT" />
