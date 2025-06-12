@@ -52,13 +52,11 @@
     <string name="disconnect_usb_cable">Jekk jogħġbok neħħi il-USB kejbil jew daħħal karta tal-memorja biex tuża CoMaps</string>
     <!-- Used in DownloadResources startup screen -->
     <string name="not_enough_free_space_on_sdcard">Jekk jogħġbok żid ftit spazju fuq il-karta tal-memorja jew il-ħażna tal-USB biex tkun tista tuża l-applikazzjoni</string>
-    <string name="download_resources">Qabel ma tibda tuża l-applikazzjoni, niżżel il-mappa ġenerali tad-dinja fuq l-apparat. 
-\nDan ser juża %s ta\' storage.</string>
+    <string name="download_resources">Qabel ma tibda tuża l-applikazzjoni, niżżel il-mappa ġenerali tad-dinja fuq l-apparat. \nDan ser juża %s ta\' storage.</string>
     <string name="download_resources_continue">Mur għal Mappa</string>
-    <string name="downloading_country_can_proceed">Tniżżil %s. Issa tista
-\ntkompli għal mappa.</string>
-    <string name="download_country_ask">Tniżżel %s?</string>
-    <string name="update_country_ask">Aġġorna %s?</string>
+    <string name="downloading_country_can_proceed">Tniżżil %1$s (%2$s). Issa tista \ntkompli għal mappa.</string>
+    <string name="download_country_ask">Tniżżel %1$s? (%2$s)</string>
+    <string name="update_country_ask">Aġġorna %1$s? (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">Pawsa</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -100,8 +98,7 @@
     <!-- Error moving map files from one storage to another -->
     <string name="move_maps_error">Errur waqt it-tmexxija tal-fajls tal-mapep</string>
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
-    <string name="wait_several_minutes">Din tista tieħu diversi minuti. 
-\nJekk jogħġbok stenna…</string>
+    <string name="wait_several_minutes">Din tista tieħu diversi minuti. \nJekk jogħġbok stenna…</string>
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">Unitajiet tal-kejl</string>
     <!-- Detailed description of Measurement Units settings button -->
@@ -154,11 +151,7 @@
     <string name="description">Noti</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">CoMaps bookmarks maqsuma miegħek</string>
-    <string name="share_bookmarks_email_body">Helow!
-\n
-\nMehmuża huma il-bookmarks; iftaħhom ġo CoMaps. Jekk mhuwiex installat tista tniżżlu min hawn: https://comaps.app/get?kmz
-\n
-\nĦu pjaċir ivvjaġġa ġo CoMaps!</string>
+    <string name="share_bookmarks_email_body">Helow! \n \nMehmuża huma il-bookmarks; iftaħhom ġo CoMaps. Jekk mhuwiex installat tista tniżżlu min hawn: https://www.comaps.app/download/ \n \nĦu pjaċir ivvjaġġa ġo CoMaps!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Tgħobijja tal-bookmarks</string>
     <!-- Kmz file successful loading -->
@@ -166,12 +159,9 @@
     <!-- Kml file loading failed -->
     <string name="load_kmz_failed">It-tgħobbija tal-bookmarks falliet. Il-fajl jista jkun korrott jew difettuż.</string>
     <!-- Failed to recognize the format of a bookmarks or tracks file. -->
-    <string name="unknown_file_type">It-tip tal-fajl mhuwiex rikonoxxut mill-applikazzjoni:
-\n%1$s</string>
+    <string name="unknown_file_type">It-tip tal-fajl mhuwiex rikonoxxut mill-applikazzjoni: \n%1$s</string>
     <!-- Failed to open a bookmarks or tracks file in CoMaps. -->
-    <string name="failed_to_open_file">Il-fajl falla biex jiftaħ %1$s
-\n
-\n%2$s</string>
+    <string name="failed_to_open_file">Il-fajl falla biex jiftaħ %1$s \n \n%2$s</string>
     <!-- resource for context menu -->
     <string name="edit">Editja</string>
     <!-- Warning message when doing search around current position -->
@@ -181,17 +171,13 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">It-tniżżil tal-mappa għaddej bħalissa.</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Ara il-lokażżjoni kurrenti tiegħi ġo CoMaps! %1$s or %2$s M\'għandekx mapep offlajn? Niżżel hawn: https://comaps.app/get</string>
+    <string name="my_position_share_sms">Ara il-lokażżjoni kurrenti tiegħi ġo CoMaps! %1$s or %2$s M\'għandekx mapep offlajn? Niżżel hawn: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">Merħba, ara il-pin tiegħi fuq CoMaps!</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Merħba, ara il-lokażżjoni kurrenti tiegħi fuq il-mappa ta\'CoMaps!</string>
     <!-- Share my position using EMail, %1$@ is om:// and %2$@ is https://comaps.app link WITHOUT NAME -->
-    <string name="my_position_share_email">Merħba, 
-\n
-\nJien qiegħed hawn: %1$s. Għaffas din il-link %2$s jew fuq din %3$s biex tara il-post fuq il-mappa.
-\n
-\nGrazzi.</string>
+    <string name="my_position_share_email">Merħba, \n \nJien qiegħed hawn: %1$s. Għaffas din il-link %2$s jew fuq din %3$s biex tara il-post fuq il-mappa. \n \nGrazzi.</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
     <string name="share">Aqsam</string>
     <!-- Share by email button text, also used in editor and About. -->
@@ -530,7 +516,7 @@
     <string name="enable_show_on_lock_screen_description">Meta tkun attivata, l-applikazzjoni taħdem fuq il-lockscreen anki meta t-tagħmir ikun imsakkar.</string>
     <string name="editor_comment_hint">Kumment…</string>
     <string name="editor_about_osm">L-editjar tiegħek jittella’ fid-database pubblika <a href="https://wiki.openstreetmap.org/wiki/About_OpenStreetMap">ta’ OpenStreetMap</a>. Jekk jogħġbok iżżidx informazzjoni personali jew bid-drittijiet tal-awtur.</string>
-    <string name="editor_category_unsuitable_text">CoMaps jippermetti li jiżdiedu kategoriji punti sempliċi biss, li jfisser l-ebda bliet, toroq, lagi, linji ġenerali tal-bini, eċċ. Jekk jogħġbok żid dawn il-kategoriji direttament mal-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Iċċekkja l-<a href="https://comaps.app/faq/editing/advanced-map-editing">gwida</a> tagħna għal struzzjonijiet dettaljati.</string>
+    <string name="editor_category_unsuitable_text">CoMaps jippermetti li jiżdiedu kategoriji punti sempliċi biss, li jfisser l-ebda bliet, toroq, lagi, linji ġenerali tal-bini, eċċ. Jekk jogħġbok żid dawn il-kategoriji direttament mal-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Iċċekkja l-<a href="https://www.comaps.app/support/advanced-map-editing/">gwida</a> tagħna għal struzzjonijiet dettaljati.</string>
     <string name="learn_more">Tgħallem iktar</string>
     <string name="editor_share_to_all_dialog_message_1">Kun ċert li ma daħħalt l-ebda informazzjoni privata jew personali.</string>
     <string name="error_enter_correct_instagram_page">Daħħal isem l-utent jew indirizz tal-web validu ta’ Instagram</string>

@@ -56,12 +56,11 @@
     <string name="disconnect_usb_cable">CoMapsを利用するにはUSBケーブルを抜くかメモリーカードを挿入してください</string>
     <!-- Used in DownloadResources startup screen -->
     <string name="not_enough_free_space_on_sdcard">アプリを起動するにはSDカード/USBストレージの空き容量を確保する必要があります</string>
-    <string name="download_resources">利用を開始する前におおまかな世界地図をダウンロードします。これには%sの空き容量が必要です。</string>
+    <string name="download_resources">利用を開始する前におおまかな世界地図をダウンロードします。\nこれには%sの空き容量が必要です。</string>
     <string name="download_resources_continue">マップを表示</string>
-    <string name="downloading_country_can_proceed">%sをダウンロードしました
-\nマップを表示可能です</string>
-    <string name="download_country_ask">%sをダウンロードしますか？</string>
-    <string name="update_country_ask">%sを更新しますか？</string>
+    <string name="downloading_country_can_proceed">%1$s (%2$s)をダウンロードしました \nマップを表示可能です。</string>
+    <string name="download_country_ask">%1$sをダウンロードしますか？ (%2$s)</string>
+    <string name="update_country_ask">%1$sを更新しますか？ (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">一時停止</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -89,7 +88,7 @@
     <!-- Header of settings activity where user defines storage path -->
     <string name="maps_storage">地図の保存先</string>
     <!-- Detailed description of Maps Storage settings button -->
-    <string name="maps_storage_summary">マップのダウンロード先を選択してください</string>
+    <string name="maps_storage_summary">マップのダウンロード先を選択してください。</string>
     <!-- E.g. "Downloaded maps: 500Mb" in Maps Storage settings -->
     <string name="maps_storage_downloaded">マップ</string>
     <!-- Internal storage type in Maps Storage settings (not accessible by the user) -->
@@ -107,8 +106,7 @@
     <!-- Error moving map files from one storage to another -->
     <string name="move_maps_error">マップ移動中にエラーが発生</string>
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
-    <string name="wait_several_minutes">数分かかる場合があります。
-\nしばらくお待ち下さい…</string>
+    <string name="wait_several_minutes">数分かかる場合があります。 \nしばらくお待ち下さい…</string>
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">距離の単位</string>
     <!-- Detailed description of Measurement Units settings button -->
@@ -165,11 +163,7 @@
     <string name="description">メモ</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">CoMapsのお気に入りリストが共有されました</string>
-    <string name="share_bookmarks_email_body">こんにちは！
-\n
-\n添付ファイルCoMapsのお気に入りリストです。もしインストールされていない場合はここからダウンロードができます： https://comaps.app/get?kmz
-\n
-\n旅行を楽しむときはCoMapsを使用してください!</string>
+    <string name="share_bookmarks_email_body">こんにちは！ \n \n添付ファイルCoMapsのお気に入りリストです。もしインストールされていない場合はここからダウンロードができます： https://www.comaps.app/download/ \n \n旅行を楽しむときはCoMapsを使用してください!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">お気に入りをロード中</string>
     <!-- Kmz file successful loading -->
@@ -177,12 +171,9 @@
     <!-- Kml file loading failed -->
     <string name="load_kmz_failed">お気に入りのロードに失敗しました。ファイルが破損していた、または問題があった可能性があります。</string>
     <!-- Failed to recognize the format of a bookmarks or tracks file. -->
-    <string name="unknown_file_type">ファイルタイプがアプリに認識されない：
-\n%1$s</string>
+    <string name="unknown_file_type">ファイルタイプがアプリに認識されない： \n%1$s</string>
     <!-- Failed to open a bookmarks or tracks file in CoMaps. -->
-    <string name="failed_to_open_file">ファイルを開けなかった %1$s
-\n
-\n%2$s</string>
+    <string name="failed_to_open_file">ファイルを開けなかった %1$s \n \n%2$s</string>
     <!-- resource for context menu -->
     <string name="edit">編集</string>
     <!-- Warning message when doing search around current position -->
@@ -190,21 +181,15 @@
     <!-- Alert message that we can't run Map Storage settings due to some reasons. -->
     <string name="cant_change_this_setting">恐れ入りますが、マップストレージ設定が無効になっています。</string>
     <!-- Alert message that downloading is in progress. -->
-    <string name="downloading_is_active">ダウンロード中です</string>
+    <string name="downloading_is_active">ダウンロード中です。</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">CoMaps で私の現在地が見れます！%1$s または %2$s オフラインマップはまだインストールしていないですか？ここからダウンロード： https://comaps.app/get</string>
+    <string name="my_position_share_sms">CoMaps で私の現在地が見れます！%1$s または %2$s オフラインマップはまだインストールしていないですか？ここからダウンロード： https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
-    <string name="bookmark_share_email_subject">CoMapsでピン情報を確認</string>
+    <string name="bookmark_share_email_subject">CoMapsでピン情報を確認！</string>
     <!-- Subject for emailed position -->
-    <string name="my_position_share_email_subject">CoMapsで現在地を確認</string>
+    <string name="my_position_share_email_subject">CoMapsで現在地を確認！</string>
     <!-- Share my position using EMail, %1$@ is om:// and %2$@ is https://comaps.app link WITHOUT NAME -->
-    <string name="my_position_share_email">私の現在地はここ: %1$s
-\n
-\nリンクをクリックすると詳細がマップに表示されます。
-\n
-\n%2$s
-\n
-\n%3$s</string>
+    <string name="my_position_share_email">私の現在地はここ: %1$s \n \nリンクをクリックすると詳細がマップに表示されます。 \n \n%2$s \n \n%3$s</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
     <string name="share">共有</string>
     <!-- Share by email button text, also used in editor and About. -->
@@ -290,7 +275,7 @@
     <!-- Toast text when compass calibration may improve the correctness of the current position arrow -->
     <string name="compass_calibration_required">携帯電話を8の字に動かしてコンパスを校正し、地図上の矢印の方向を固定します。</string>
     <!-- Toast text when user hides UI with a long tap anywhere on the map -->
-    <string name="long_tap_toast">インターフェイスを見るには、もう一度地図をロングタップする。</string>
+    <string name="long_tap_toast">インターフェイスを見るには、もう一度地図をロングタップする</string>
     <!-- Update all button text -->
     <string name="downloader_update_all_button">全てをアップデート</string>
     <!-- Cancel all button text -->
@@ -317,7 +302,7 @@
     <!-- Item in context menu. -->
     <string name="downloader_update_map">地図を更新</string>
     <!-- Preference title -->
-    <string name="google_play_services">Google Play位置情報サービス</string>
+    <string name="google_play_services">Google 融合された位置予測プロバイダ</string>
     <!-- Preference text -->
     <string name="pref_use_google_play">Bluetooth、WiFi、またはモバイルネットワーク経由で、おおよその位置を素早く特定する</string>
     <!-- Preference title -->
@@ -476,7 +461,7 @@
     <!-- Text field to enter non-existing street name, below list of known streets around -->
     <string name="add_street">通りを追加</string>
     <!-- Error to display when a new street name is not entered in the New street dialog -->
-    <string name="empty_street_name_error">通りの名前を入力してください。</string>
+    <string name="empty_street_name_error">通りの名前を入力してください</string>
     <string name="choose_language">言語を選択</string>
     <string name="choose_street">通りを選択</string>
     <string name="postal_code">郵便番号</string>
@@ -500,16 +485,16 @@
     <string name="editor_add_place_title">追加中</string>
     <string name="editor_edit_place_name_hint">場所の名前</string>
     <!-- The second part of the editor_edit_place_name_hint to explain that name should be entered in a local language, see https://wiki.openstreetmap.org/wiki/Key:name -->
-    <string name="editor_default_language_hint">現地の言葉でこう書かれている。</string>
+    <string name="editor_default_language_hint">現地の言葉でこう書かれている</string>
     <string name="editor_edit_place_category_title">カテゴリ</string>
     <string name="detailed_problem_description">問題の詳細な説明</string>
     <string name="editor_report_problem_other_title">異なる問題</string>
     <string name="placepage_add_business_button">ビジネスを追加</string>
     <string name="message_invalid_feature_position">ここにはオブジェクトを配置できません</string>
     <!-- Text in About and OSM Login screens. First %@ is replaced by a local, human readable date. -->
-    <string name="osm_presentation">コミュニティが作成した%s時点の OpenStreetMap のデータ。地図の編集や更新の方法については、OpenStreetMap.org を参照してください。</string>
+    <string name="osm_presentation">コミュニティが作成した%s時点の OpenStreetMap のデータ。地図の編集や更新の方法については、OpenStreetMap.org を参照してください</string>
     <!-- OSM explanation on Android login screen -->
-    <string name="login_osm_presentation">OpenStreetMap.org(OSM)は、フリーでオープンな地図を構築するコミュニティ・プロジェクトです。OSMは、CoMapsの地図データの主要なソースであり、ウィキペディアと同じように機能します。あなたが場所を追加したり編集したりすると、世界中の何百万人ものユーザーがその場所を利用できるようになります！</string>
+    <string name="login_osm_presentation">OpenStreetMap.org(OSM)は、フリーでオープンな地図を構築するコミュニティ・プロジェクトです。OSMは、CoMapsの地図データの主要なソースであり、ウィキペディアと同じように機能します。あなたが場所を追加したり編集したりすると、世界中の何百万人ものユーザーがその場所を利用できるようになります。</string>
     <string name="login_to_make_edits_visible">OpenStreetMapのアカウントを作成するかログインして、あなたの地図編集を世界中に公開しましょう。</string>
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%2$dのうち%1$d</string>
@@ -526,7 +511,7 @@
     <!-- Title for OSM note section in the editor -->
     <string name="editor_other_info">OpenStreetMapボランティアへの注意（オプション）</string>
     <!-- Hint of the input field in the OSM note section of the editor -->
-    <string name="editor_note_hint">地図上のエラーやCoMapsで編集できないものについて説明します。</string>
+    <string name="editor_note_hint">地図上のエラーやCoMapsで編集できないものについて説明します</string>
     <!-- Information about OSM at the top of the editing page -->
     <string name="editor_about_osm">あなたの編集は公開されている<a href="https://wiki.openstreetmap.org/wiki/JA:参加する">OpenStreetMap</a>データベースにアップロードされます。個人情報や著作権のある情報は追加しないでください。</string>
     <string name="editor_more_about_osm">OpenStreetMapについての詳細</string>
@@ -536,7 +521,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">運営者: %s</string>
     <string name="editor_category_unsuitable_title">適切なカテゴリーが見つからない？</string>
-    <string name="editor_category_unsuitable_text">つまり、町、道路、湖、建物の輪郭などは追加できない。そのようなカテゴリーは<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>に直接追加してほしい。私たちの<a href="https://comaps.app/faq/editing/advanced-map-editing">ガイド</a>のステップバイステップの詳細な手順をチェックする。</string>
+    <string name="editor_category_unsuitable_text">つまり、町、道路、湖、建物の輪郭などは追加できない。そのようなカテゴリーは<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>に直接追加してほしい。私たちの<a href="https://www.comaps.app/support/advanced-map-editing/">ガイド</a>のステップバイステップの詳細な手順をチェックする。</string>
     <string name="downloader_no_downloaded_maps_title">マップをダウンロードしていません</string>
     <string name="downloader_no_downloaded_maps_message">ロケーションの検索とオフラインナビゲートのためにマップをダウンロードしてください。</string>
     <string name="current_location_unknown_error_title">現在地は不明です。</string>
@@ -604,7 +589,7 @@
     <string name="enable_logging">ログを有効化</string>
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">一般的なフィードバック</string>
-    <string name="prefs_languages_information">音声案内にはシステムの TTS を使用します。多くの Android 端末が Google の TTS を使用しており、Google Play (https://play.google.com/store/apps/details?id=com.google.android.tts) からダウンロードや更新を行うことができます。</string>
+    <string name="prefs_languages_information">音声案内にはシステムの TTS を使用します。多くの Android 端末が Google の TTS を使用しており、Google Play (https://play.google.com/store/apps/details?id=com.google.android.tts) からダウンロードや更新を行うことができます</string>
     <string name="prefs_languages_information_off">いくつかの言語では、アプリストア(Google Play、Galaxy Store 、App Gallery、FDroid)から音声合成または追加の言語パックをインストールする必要があります。\nお使いのデバイスで [設定] → [言語と入力] → [音声] → [音声出力] を開いてください。\nここで音声合成の設定 (たとえば、オフラインで使用する言語パックのダウンロードなど) を管理し、別の音声合成エンジンを選択できます。</string>
     <string name="prefs_languages_information_off_link">詳細については、このガイドをご確認ください。</string>
     <string name="transliteration_title">ラテン文字への翻字</string>
@@ -622,7 +607,7 @@
     <!-- Alert to ask user relogin to OpenStreetMap with OAuth2 flow after OAuth1 authentication is deprecated. -->
     <string name="alert_reauth_message">すべてのマップ編集を自動的にアップロードするには、OpenStreetMapにログインしてください。詳しくは <a href="https://github.com/organicmaps/organicmaps/issues/6144">こちら</a>.</string>
     <string name="dialog_error_storage_title">ストレージアクセスの問題</string>
-    <string name="dialog_error_storage_message">外部ストレージは使用できません。おそらく SD カードが取り外されたか、破損しているか、あるいはファイルシステムが読み取り専用になっています。SD カードを確認するか、support@comaps.app までご連絡ください。</string>
+    <string name="dialog_error_storage_message">外部ストレージは使用できません。おそらく SD カードが取り外されたか、破損しているか、あるいはファイルシステムが読み取り専用になっています。SD カードを確認するか、support@comaps.app までご連絡ください</string>
     <string name="setting_emulate_bad_storage">壊れたストレージをシミュレートする</string>
     <string name="core_entrance">入口</string>
     <string name="error_enter_correct_name">正しい名前を入力してください</string>
@@ -648,12 +633,10 @@
     <string name="phone_number">電話番号</string>
     <string name="profile">OpenStreetMap プロフィール</string>
     <plurals name="bookmarks_detect_message">
-        <item quantity="one">%d ファイルが見つかりました。変換後にそれを見ることができます。</item>
         <item quantity="other">%d ファイルが見つかりました。変換後にそれを見ることができます。</item>
     </plurals>
     <string name="restore">復元</string>
     <plurals name="tracks">
-        <item quantity="one">%d の追跡</item>
         <item quantity="other">%d の追跡</item>
     </plurals>
     <!-- Settings privacy group in settings screen -->
@@ -665,7 +648,7 @@
     <string name="layers_title">マップのスタイルとレイヤー</string>
     <string name="subway_data_unavailable">地下鉄路線図はご利用いただけません</string>
     <string name="bookmarks_empty_list_title">このリストは空です</string>
-    <string name="bookmarks_empty_list_message">ブックマークを追加するには、地図上の場所をタップし、星のアイコンをタップしてください。</string>
+    <string name="bookmarks_empty_list_message">ブックマークを追加するには、地図上の場所をタップし、星のアイコンをタップしてください</string>
     <string name="category_desc_more">詳細</string>
     <string name="export_file">KMZをエクスポートする</string>
     <string name="export_file_gpx">GPXをエクスポートする</string>
@@ -684,7 +667,7 @@
     <!-- Speed camera settings menu option - Never warn (about speedcams) -->
     <string name="pref_tts_speedcams_never">自動速度違反取締装置を警告しません</string>
     <string name="power_managment_title">電力節約モード</string>
-    <string name="power_managment_description">自動モードが選択されている場合、このアプリケーションは現在のバッテリーの充電状態に応じてバッテリー消費の激しい機能の無効化を開始します</string>
+    <string name="power_managment_description">自動モードが選択されている場合、このアプリケーションは現在のバッテリーの充電状態に応じてバッテリー消費の激しい機能の無効化を開始します。</string>
     <string name="power_managment_setting_never">無効</string>
     <string name="power_managment_setting_auto">自動</string>
     <string name="power_managment_setting_manual_max">最大電力節約</string>
@@ -797,9 +780,9 @@
     <!-- App Tip #00 -->
     <string name="app_tip_00">私たちのコミュニティが作った地図をご利用いただき、ありがとうございます！</string>
     <!-- App tip #01 -->
-    <string name="app_tip_01">あなたの寄付とサポートがあれば、世界で最高の地図を作成できます。</string>
+    <string name="app_tip_01">あなたの寄付とサポートがあれば、世界で最高の地図を作成できます！</string>
     <!-- App tip #02 -->
-    <string name="app_tip_02">私たちのアプリは気に入っていますか? 開発をサポートするために寄付をお願いします！ まだ気に入らないですか？ お知らせください。修正させていただきます。</string>
+    <string name="app_tip_02">私たちのアプリは気に入っていますか？開発をサポートするために寄付をお願いします！ まだ気に入らないですか？ お知らせください。修正させていただきます！</string>
     <!-- App tip #03 -->
     <string name="app_tip_03">ソフトウェア開発者を知っている場合は、必要な機能を実装するように依頼できます。</string>
     <!-- App tip #04 -->
@@ -880,4 +863,30 @@
     <string name="uri_open_location_failed">場所を開くことができるアプリがインストールされていません</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">ナビゲーションオート</string>
+    <string name="telegram">Telegram</string>
+    <string name="matrix">[Matrix]</string>
+    <string name="mastodon">マストドン</string>
+    <string name="facebook">Facebook</string>
+    <string name="twitter">X (Twitter)</string>
+    <string name="instagram">Instagram</string>
+    <string name="vk">VK</string>
+    <string name="github">GitHub</string>
+    <string name="editor_line_social_network">LINE</string>
+    <string name="openstreetmap">OpenStreetMap</string>
+    <string name="gb">GB</string>
+    <string name="mb">MB</string>
+    <string name="level_value_generic">階層：%s</string>
+    <string name="telegram_url">https://t.me/CoMapsApp/</string>
+    <string name="instagram_url">https://www.instagram.com/comapscommunity</string>
+    <string name="comma_separated_pair">%1$s, %2$s</string>
+    <string name="codeberg">Codeberg</string>
+    <string name="translated_om_site_url">https://comaps.app/</string>
+    <string name="error_enter_correct_bluesky_page">有効なBlueskyのユーザー名またはウェブアドレスを入力してください</string>
+    <string name="saved">保存しました</string>
+    <string name="error_enter_correct_fediverse_page">有効なマストドンのユーザー名またはウェブアドレスを入力してください</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="app_site_url">https://comaps.app/</string>
+    <string name="bluesky">Bluesky</string>
+    <string name="pref_left_button_title">左ボタンの設定</string>
+    <string name="pref_left_button_disable">無効にする</string>
 </resources>

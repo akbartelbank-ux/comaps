@@ -7,10 +7,10 @@
 
 /* Button which deletes downloaded country */
 "delete" = "Slet";
-"download_maps" = "Download kort";
+"download_maps" = "Hent kort";
 
 /* Settings/Downloader - info for country which started downloading */
-"downloading" = "Downloader…";
+"downloading" = "Henter…";
 
 /* Choose measurement on first launch alert - choose metric system button */
 "kilometres" = "Kilometer";
@@ -19,7 +19,7 @@
 "leave_a_review" = "Lav en bedømmelse";
 
 /* Choose measurement on first launch alert - choose imperial system button */
-"miles" = "Miles";
+"miles" = "Mil";
 
 /* A text for current gps location point/arrow selected on the map */
 "core_my_position" = "Min position";
@@ -40,7 +40,7 @@
 "country_status_download_without_size" = "Download kort";
 
 /* Message to display at the center of the screen when the country download has failed */
-"country_status_download_failed" = "Download mislykket";
+"country_status_download_failed" = "Hentning mislykket";
 
 /* Text in About screen */
 "about_headline" = "Gratis for alle, lavet med kærlighed";
@@ -52,9 +52,9 @@
 "about_proposition_2" = "• Intet batteridræn, fungerer offline";
 
 /* Text in About screen */
-"about_proposition_3" = "• Hurtig, minimalistisk, udviklet af fællesskabet";
+"about_proposition_3" = "• Hurtig, minimalistisk, udviklet i fællesskab";
 "close" = "Luk";
-"download" = "Download";
+"download" = "Hent";
 
 /* REMOVE THIS STRING AFTER REFACTORING */
 "continue_button" = "Fortsæt";
@@ -63,7 +63,7 @@
 "add_new_set" = "Tilføj en ny liste";
 
 /* Add Bookmark list dialog - hint when the list name is empty */
-"bookmark_set_name" = "Indstil bogmærkenavn for liste";
+"bookmark_set_name" = "Indstil navn for bogmærkeliste";
 
 /* "Bookmark Lists" dialog title */
 "bookmark_sets" = "Bogmærkelister";
@@ -105,7 +105,7 @@
 "category_shopping" = "Indkøb";
 
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
-"category_secondhand" = "Brugt";
+"category_secondhand" = "Genbrugsbutikker";
 
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
 "category_hotel" = "Hotel";
@@ -147,14 +147,14 @@
 "category_wifi" = "WiFi";
 
 /* Search category for recycling; any changes should be duplicated in categories.txt @category_recycling! */
-"category_recycling" = "Genbrug";
+"category_recycling" = "Recirkulering";
 
 /* Search category for water; any changes should be duplicated in categories.txt @category_water! also used to sort bookmarks by type */
 "category_water" = "Vand";
 
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
-"category_rv" = "Faciliteter til autocamper";
-"share_bookmarks_email_body" = "Hej! \n\nVedhæftet er mine bogmærker; åbn dem venligst i Organic Maps. Hvis du ikke har den installeret, kan du downloade den her: https://omaps.app/get?kmz\n\nGod rejse med Organic Maps!";
+"category_rv" = "Autocamper-faciliteter";
+"share_bookmarks_email_body" = "Hej! \n\nVedhæftet er mine bogmærker; åbn dem venligst i CoMaps. Hvis du ikke har den installeret, kan du downloade den her: https://www.comaps.app/download/\n\nGod rejse med CoMaps!";
 
 /* message title of loading file */
 "load_kmz_title" = "Indlæser bogmærker";
@@ -172,10 +172,10 @@
 "unknown_current_position" = "Din placering er ikke blevet bestemt endnu";
 
 /* Subject for emailed bookmark */
-"bookmark_share_email_subject" = "Hey, tjek min knappenål på Organic Maps!";
+"bookmark_share_email_subject" = "Hey, tjek min knappenål på CoMaps!";
 
 /* Subject for emailed position */
-"my_position_share_email_subject" = "Hey, tjek min nuværende placering på Organic Maps-kortet!";
+"my_position_share_email_subject" = "Hey, tjek min nuværende placering på CoMaps-kortet!";
 
 /* Share by email button text, also used in editor and About. */
 "email" = "E-mail";
@@ -190,7 +190,7 @@
 "done" = "Færdig";
 
 /* Prints version number in About dialog */
-"version" = "Organic Maps version: %@";
+"version" = "CoMaps version: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Spor";
@@ -252,7 +252,7 @@
 /* Text in menu */
 "website" = "Hjemmeside";
 
-/* Text in About menu, opens Organic Maps news website */
+/* Text in About menu, opens CoMaps news website */
 "news" = "Nyheder";
 
 /* Text in menu */
@@ -283,7 +283,7 @@
 "donate_description" = "Donér for at bygge de bedste kort sammen!";
 "already_donated" = "Allerede doneret";
 "remind_me_later" = "Påmind mig senere";
-"support_organic_maps" = "Støt Organic Maps";
+"support_organic_maps" = "Støt CoMaps";
 
 /* Button in the main Help dialog */
 "copyright" = "Copyright";
@@ -573,7 +573,7 @@
 
 /* Error dialog no space */
 "migration_no_space_message" = "For at opdatere app'en skal du bruge mere plads. Slet unødvendig data.";
-"editor_sharing_title" = "Jeg forbedrede Organic Maps kortene";
+"editor_sharing_title" = "Jeg forbedrede CoMaps kortene";
 
 /* Downloaded 10 **of** 20 <- it is that "of" */
 "downloader_of" = "%1$d af %2$d";
@@ -593,14 +593,14 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Note til OpenStreetMap-frivillige (valgfrit)";
 "editor_detailed_description_hint" = "Detaljerede bemærkninger";
-"editor_detailed_description" = "Dine foreslåede ændringer vil blive sendt til OpenStreetMap fællesskabet. Beskrive detaljer, som ikke kan redigeres i Organic Maps.";
+"editor_detailed_description" = "Dine foreslåede ændringer vil blive sendt til OpenStreetMap fællesskabet. Beskrive detaljer, som ikke kan redigeres i CoMaps.";
 "editor_more_about_osm" = "Mere om OpenStreetMap";
 "editor_operator" = "Operatør";
 
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Operatør: %@";
 "editor_category_unsuitable_title" = "Kan du ikke finde en passende kategori?";
-"editor_category_unsuitable_text" = "Organic Maps giver kun mulighed for at tilføje simple punktkategorier, dvs. ingen byer, veje, søer, bygningsomrids osv. Tilføj sådanne kategorier direkte til <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Se vores <a href=\"https://organicmaps.app/faq/editing/advanced-map-editing\">guide</a> for detaljerede trin for trin-instruktioner.";
+"editor_category_unsuitable_text" = "CoMaps giver kun mulighed for at tilføje simple punktkategorier, dvs. ingen byer, veje, søer, bygningsomrids osv. Tilføj sådanne kategorier direkte til <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Se vores <a href=\"https://www.comaps.app/support/advanced-map-editing/\">guide</a> for detaljerede trin for trin-instruktioner.";
 "downloader_no_downloaded_maps_title" = "Du har ikke downloadet nogen kort";
 "downloader_no_downloaded_maps_message" = "Download kort for at søge og navigere offline.";
 "current_location_unknown_error_title" = "Aktuel placering er ukendt.";
@@ -615,7 +615,7 @@
 "location_services_disabled_on_device_2" = "2. Vælg Privatliv";
 "location_services_disabled_on_device_3" = "3. Vælg Placeringstjenester";
 "location_services_disabled_on_device_4" = "4. Slå placeringstjenester til";
-"location_services_disabled_on_device_additional_message" = "Eller fortsæt med at bruge Organic Maps uden placering";
+"location_services_disabled_on_device_additional_message" = "Eller fortsæt med at bruge CoMaps uden placering";
 
 /* abbreviation for meters */
 "m" = "m";
@@ -637,7 +637,6 @@
 "day" = "d";
 "placepage_more_button" = "Mere";
 "book_button" = "Book";
-
 "placepage_call_button" = "Ring";
 "placepage_edit_bookmark_button" = "Rediger bogmærke";
 "placepage_bookmark_name_hint" = "Bogmærke";
@@ -673,7 +672,7 @@
 
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Tjek";
-"recent_track_background_dialog_message" = "Organic Maps anvender din placering i baggrunden til at gemme din nyligt tilbagelagte rute.";
+"recent_track_background_dialog_message" = "CoMaps anvender din placering i baggrunden til at gemme din nyligt tilbagelagte rute.";
 "general_settings" = "Generelle indstillinger";
 
 /* For the first routing */
@@ -837,7 +836,7 @@
 "ok" = "Ok";
 "speedcams_alert_title_carplay_1" = "Radarkontrol";
 "speedcams_alert_title_carplay_2" = "Radar advarsel";
-"download_map_carplay" = "Download kort i Organic Maps appen, på din enhed";
+"download_map_carplay" = "Download kort i CoMaps appen, på din enhed";
 "carplay_roundabout_exit" = "%@ afkørsel";
 
 /* max. 10 symbols, both iOS and Android */
@@ -917,13 +916,13 @@
 "track_title" = "Spor";
 
 /* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/OrganicMapsApp";
+"telegram_url" = "https://t.me/CoMapsApp/";
 
 /* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/organicmaps.app";
+"instagram_url" = "https://www.instagram.com/comapscommunity/";
 
-/* Translated Organic Maps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content */
-"translated_om_site_url" = "https://organicmaps.app/";
+/* Translated CoMaps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content */
+"translated_om_site_url" = "https://www.comaps.app/";
 
 /* Link to OSM wiki for Editor, Profile and About pages */
 "osm_wiki_about_url" = "https://wiki.openstreetmap.org/wiki/Da:Om_OpenStreetMap";
@@ -959,10 +958,10 @@
 "app_tip_09" = "Vores hovedmål er at bygge hurtige, privatlivsfokuserede, brugervenlige kort, som du vil elske.";
 
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Du bruger nu Organic Maps på telefonens skærm";
+"car_used_on_the_phone_screen" = "Du bruger nu CoMaps på telefonens skærm";
 
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Du bruger nu Organic Maps på bilens skærm";
+"car_used_on_the_car_screen" = "Du bruger nu CoMaps på bilens skærm";
 
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Fortsæt på telefonen";
@@ -987,7 +986,7 @@
 "website_menu" = "Link til menu";
 
 /* Message for the bug report alert. */
-"bugreport_alert_message" = "Vil du gerne sende en fejlrapport til udviklerne?\nVi er afhængige af vores brugere, da Organic Maps ikke indsamler nogen fejloplysninger automatisk. Tak på forhånd for at støtte Organic Maps!";
+"bugreport_alert_message" = "Vil du gerne sende en fejlrapport til udviklerne?\nVi er afhængige af vores brugere, da CoMaps ikke indsamler nogen fejloplysninger automatisk. Tak på forhånd for at støtte CoMaps!";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "Aktivér iCloud-synkronisering";

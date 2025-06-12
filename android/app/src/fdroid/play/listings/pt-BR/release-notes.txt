@@ -1,8 +1,8 @@
-• New OpenStreetMap data as of February 27
-• Ability to manually arrange intermediate route points
-• Share a single selected track from the list
-• Improved routing for bicycles
-• Display a system notification when downloading maps and don't interrupt background downloads
-• Added a flashing Track Recording widget
-
-…more details at omaps.org/news
+• Dados do OSM de 2/06
+• Adicionada uma configuração para alterar ou ocultar o botão mais à esquerda
+• Salve rotas construídas como trilhas
+• Adicionado metrô de Qingdao, viveiros de plantas, guarda-corpos de rodovias, escadas, estúdios, casas de dança, fogueiras e motéis
+• Barra de navegação do sistema transparente no modo claro
+• Adicionadas opções de contato Mastodon e Bluesky aos POIs e ao editor OSM
+• Exibição de ângulo de azimute na visualização de seta de direção
+• Novas traduções

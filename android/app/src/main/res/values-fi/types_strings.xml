@@ -126,7 +126,6 @@
     <string name="type.amenity.prison">Vankila</string>
     <string name="type.amenity.pub">Pubi</string>
     <string name="type.amenity.public_bookcase">Kirjahylly</string>
-
     <!-- SECTION: Types: Recycling -->
     <string name="type.amenity.recycling.centre">Kierrätyskeskus</string>
     <string name="type.amenity.recycling">Kierrätysjäteastia</string>
@@ -363,7 +362,6 @@
     <string name="type.healthcare.psychotherapist">Psykoterapia</string>
     <string name="type.healthcare.sample_collection">Näytteenotto</string>
     <string name="type.healthcare.speech_therapist">Logopedia</string>
-
     <!-- SECTION: Types: Roads -->
     <string name="type.highway">Valtatie</string>
     <string name="type.highway.bridleway">Ratsastustie</string>
@@ -528,7 +526,6 @@
     <string name="type.area_highway.track">Katu</string>
     <string name="type.area_highway.trunk">Päätie</string>
     <string name="type.area_highway.unclassified">Katu</string>
-
     <!-- SECTION: Types: Historic -->
     <string name="type.historic">Historiallinen esine</string>
     <string name="type.historic.aircraft">Historiallinen lentokone</string>
@@ -1292,4 +1289,53 @@
     <string name="type.amenity.dojo">Dojo</string>
     <!-- https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall -->
     <string name="type.leisure.sports_hall">Urheiluhalli</string>
+    <string name="type.amenity.love_hotel">Rakkaushotelli</string>
+    <string name="type.highway.footway.sidewalk">Jalkakäytävä</string>
+    <string name="type.noexit">Umpikuja</string>
+    <string name="type.military">Sotilasalue</string>
+    <string name="type.power.line">Sähkölinja</string>
+    <string name="type.railway.abandoned">Hylätty rautatie</string>
+    <string name="type.railway.tram.bridge">Raitiovaunulinjan silta</string>
+    <string name="type.public_transport">Julkinen liikenne</string>
+    <string name="type.railway.subway">Metrolinja</string>
+    <string name="type.railway.subway.bridge">Metrolinjan silta</string>
+    <string name="type.attraction.bumper_car">Törmäilyauto</string>
+    <string name="type.railway.tram">Raitiovaunulinja</string>
+    <string name="type.sport.diving">Sukellus</string>
+    <string name="type.power.line.underground">Maanalainen sähkölinja</string>
+    <string name="type.railway">Rautatie</string>
+    <string name="type.railway.abandoned.bridge">Hylätty rautatiesilta</string>
+    <string name="type.railway.abandoned.tunnel">Hylätty rautatietunneli</string>
+    <string name="type.railway.platform">Rautatielaituri</string>
+    <string name="type.railway.subway.tunnel">Metrolinjan tunneli</string>
+    <string name="type.railway.tram.tunnel">Raitiovaunulinjan tunneli</string>
+    <string name="type.route">Reitti</string>
+    <string name="type.boundary.administrative.3">Alueellinen raja</string>
+    <string name="type.boundary.administrative.4">Alueellinen raja</string>
+    <string name="type.aeroway">Airspace Infrastructure</string>
+    <string name="type.aeroway.apron">Apron</string>
+    <string name="type.amenity.vending_machine.excrement_bags">Koirankakkapussiautomaatti</string>
+    <string name="type.hwtag.yescar">hwtag-yescar</string>
+    <string name="type.amenity.biergarten">Olutpuutarha</string>
+    <string name="type.highway.ladder">Tikapuut</string>
+    <string name="type.hwtag.yesfoot">hwtag-yesfoot</string>
+    <string name="type.landuse.plant_nursery">Kasvitarha</string>
+    <string name="type.highway.world_towns_level">highway-world_towns_level</string>
+    <string name="type.cuisine.fish_and_chips">Fish and Chips</string>
+    <string name="type.highway.world_level">highway-world_level</string>
+    <string name="type.hwtag.bidir_bicycle">hwtag-bidir_bicycle</string>
+    <string name="type.hwtag.private">hwtag-private</string>
+    <string name="type.hwtag">hwtag</string>
+    <string name="type.amenity.studio">Studio</string>
+    <string name="type.barrier.guard_rail">Tiekaide</string>
+    <string name="type.hwtag.onedir_bicycle">hwtag-onedir_bicycle</string>
+    <string name="type.hwtag.lit">hwtag-lit</string>
+    <string name="type.hwtag.nobicycle">hwtag-nobicycle</string>
+    <string name="type.hwtag.nocar">hwtag-nocar</string>
+    <string name="type.hwtag.nofoot">hwtag-nofoot</string>
+    <string name="type.hwtag.oneway">hwtag-oneway</string>
+    <string name="type.hwtag.toll">hwtag-toll</string>
+    <string name="type.hwtag.yesbicycle">hwtag-yesbicycle</string>
+    <string name="type.leisure.firepit">Tulentekopaikka</string>
+    <string name="type.leisure">Leisure</string>
 </resources>

@@ -278,7 +278,7 @@
     <string name="type.cuisine.caribbean">Kariibi</string>
     <string name="type.cuisine.chicken">Kanaliha road</string>
     <string name="type.cuisine.chinese">Hiina</string>
-    <string name="type.cuisine.coffee_shop">Kohvi</string>
+    <string name="type.cuisine.coffee_shop">Kohv</string>
     <string name="type.cuisine.crepe">Kreperii</string>
     <string name="type.cuisine.croatian">Horvaadi</string>
     <string name="type.cuisine.curry">Karri</string>
@@ -297,7 +297,7 @@
     <string name="type.cuisine.greek">Kreeka</string>
     <string name="type.cuisine.grill">Grill</string>
     <string name="type.cuisine.heuriger">Austria hooajaline veinikõrts (heuriger)</string>
-    <string name="type.cuisine.hotdog">Hotdog</string>
+    <string name="type.cuisine.hotdog">Viinersai</string>
     <string name="type.cuisine.hungarian">Ungari</string>
     <string name="type.cuisine.ice_cream">Jäätis</string>
     <string name="type.cuisine.indian">India</string>
@@ -336,7 +336,7 @@
     <string name="type.cuisine.soba">Jaapani soba-nuudlid</string>
     <string name="type.cuisine.spanish">Hispaania</string>
     <string name="type.cuisine.steak_house">Liharestoran</string>
-    <string name="type.cuisine.sushi">Sushi</string>
+    <string name="type.cuisine.sushi">Suši</string>
     <string name="type.cuisine.tapas">Tapas</string>
     <string name="type.cuisine.tea">Tee</string>
     <string name="type.cuisine.thai">Tai</string>
@@ -1394,4 +1394,11 @@
     <string name="type.hwtag.toll">hwtag-toll</string>
     <string name="type.hwtag.yescar">hwtag-yescar</string>
     <string name="type.hwtag.nobicycle">hwtag-nobicycle</string>
+    <string name="type.sport.diving">Sukeldumine</string>
+    <string name="type.leisure.firepit">Tulease</string>
+    <string name="type.amenity.love_hotel">Armuhotell</string>
+    <string name="type.landuse.plant_nursery">Puukool</string>
+    <string name="type.highway.ladder">Redel</string>
+    <string name="type.barrier.guard_rail">Madal maanteepiire</string>
+    <string name="type.amenity.studio">Stuudio</string>
 </resources>

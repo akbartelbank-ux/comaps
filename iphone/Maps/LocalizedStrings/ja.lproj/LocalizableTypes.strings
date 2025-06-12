@@ -139,13 +139,13 @@
 "type.recycling.plastic_bottles" = "ペットボトル";
 "type.recycling.scrap_metal" = "スクラップ金属";
 "type.recycling.small_appliances" = "電子廃棄物";
-"type.recycling.cardboard" = "Cardboard";
-"type.recycling.cans" = "Cans";
-"type.recycling.shoes" = "Shoes";
-"type.recycling.green_waste" = "Green/Organic Waste";
-"type.recycling.cartons" = "Cartons";
+"type.recycling.cardboard" = "段ボール";
+"type.recycling.cans" = "缶";
+"type.recycling.shoes" = "靴";
+"type.recycling.green_waste" = "有機性廃棄物";
+"type.recycling.cartons" = "紙箱";
 "type.amenity.restaurant" = "レストラン";
-"type.amenity.sanitary_dump_station" = "Holding Tank Dump Station";
+"type.amenity.sanitary_dump_station" = "ダンプステーション";
 "type.amenity.school" = "学校";
 
 /* Weather shelter (including sun shelters and natural rock shelters). */
@@ -158,7 +158,7 @@
 "type.amenity.shelter.basic_hut" = "ビバーク小屋";
 
 /* A traditional 3-walled shelter (one side open), suitable for overnight camping. */
-"type.amenity.shelter.lean_to" = "Lean-to Shelter";
+"type.amenity.shelter.lean_to" = "三壁の避難所";
 "type.amenity.public_bath" = "公衆浴場";
 "type.amenity.shower" = "シャワー";
 "type.amenity.stripclub" = "ストリップクラブ";
@@ -171,22 +171,22 @@
 "type.amenity.university" = "大学";
 "type.amenity.vending_machine" = "自動販売機";
 "type.amenity.vending_machine.cigarettes" = "たばこ自動販売機";
-"type.amenity.vending_machine.coffee" = "Coffee Dispenser";
-"type.amenity.vending_machine.condoms" = "Condoms Dispenser";
+"type.amenity.vending_machine.coffee" = "コーヒー自動販売機";
+"type.amenity.vending_machine.condoms" = "コンドーム自動販売機";
 "type.amenity.vending_machine.drinks" = "飲料自動販売機";
-"type.amenity.vending_machine.food" = "Food Dispenser";
-"type.amenity.vending_machine.newspapers" = "Newspaper Dispenser";
+"type.amenity.vending_machine.food" = "食品自動販売機";
+"type.amenity.vending_machine.newspapers" = "新聞自動販売機";
 "type.amenity.vending_machine.parking_tickets" = "駐車券支払機";
 "type.amenity.vending_machine.public_transport_tickets" = "公共交通機関の券売機";
-"type.amenity.vending_machine.sweets" = "Sweets Dispenser";
-"type.amenity.vending_machine.excrement_bags" = "Excrement Bags Dispenser";
-"type.amenity.parcel_locker" = "Parcel Locker";
+"type.amenity.vending_machine.sweets" = "お菓子の自動販売機";
+"type.amenity.vending_machine.excrement_bags" = "うんち袋の自販機";
+"type.amenity.parcel_locker" = "宅配ロッカー";
 "type.amenity.vehicle_inspection" = "車検";
-"type.amenity.vending_machine.fuel" = "Fuel Pump";
+"type.amenity.vending_machine.fuel" = "燃料ポンプ";
 "type.amenity.veterinary" = "獣医";
 "type.amenity.waste_basket" = "ゴミ箱";
 "type.amenity.waste_disposal" = "ゴミ";
-"type.amenity.waste_transfer_station" = "Waste Transfer Station";
+"type.amenity.waste_transfer_station" = "ゴミ処理場";
 "type.amenity.water_point" = "給水所";
 "type.amenity.water_point.drinking_water_no" = "給水所";
 "type.barrier" = "障害物";
@@ -615,7 +615,7 @@
 "type.historic.castle.manor" = "マナー・ハウス";
 "type.historic.castle.palace" = "宮殿";
 "type.historic.castle.shiro" = "日本の城";
-"type.historic.castle.stately" = "城";
+"type.historic.castle.stately" = "シャトー";
 "type.historic.city_gate" = "城門";
 "type.historic.citywalls" = "城壁";
 "type.historic.fort" = "歴史的な要塞";
@@ -675,7 +675,7 @@
 "type.landuse.churchyard" = "キリスト教教会付属地";
 "type.landuse.commercial" = "商業用地";
 "type.landuse.construction" = "建設工事中";
-"type.landuse.education" = "Educational Facility";
+"type.landuse.education" = "教育施設";
 "type.landuse.farmland" = "農地";
 "type.landuse.farmyard" = "農地";
 "type.landuse.field" = "Field";
@@ -724,7 +724,7 @@
 "type.leisure.picnic_table" = "ピクニック用のテーブル";
 "type.leisure.pitch" = "運動場";
 "type.leisure.playground" = "児童公園";
-"type.leisure.recreation_ground" = "Recreation Ground";
+"type.leisure.recreation_ground" = "レクリエーション・グラウンド";
 "type.leisure.sauna" = "サウナ";
 "type.leisure.slipway" = "スリップウェイ";
 "type.leisure.sports_centre" = "スポーツセンター";
@@ -743,13 +743,13 @@
 "type.man_made.chimney" = "工場煙突";
 "type.man_made.cutline" = "森林の切れ目";
 "type.man_made.survey_point" = "測量標";
-"type.man_made.flagpole" = "Flagpole";
+"type.man_made.flagpole" = "旗竿";
 "type.man_made.lighthouse" = "灯台";
-"type.man_made.mast" = "Mast";
+"type.man_made.mast" = "マスト";
 "type.man_made.pier" = "桟橋";
 "type.man_made.pipeline" = "パイプライン";
 "type.man_made.pipeline.overground" = "地表のパイプライン";
-"type.man_made.silo" = "Silo";
+"type.man_made.silo" = "サイロ";
 "type.man_made.storage_tank" = "Storage Tank";
 "type.man_made.surveillance" = "監視カメラ";
 "type.man_made.tower" = "タワー";
@@ -836,8 +836,8 @@
 "type.office.lawyer" = "弁護士事務所";
 "type.office.ngo" = "NGO 事務局";
 "type.office.telecommunication" = "携帯電話事業者";
-"type.organic.only" = "Organic";
-"type.organic.yes" = "Organic";
+"type.organic.only" = "有機";
+"type.organic.yes" = "有機";
 "type.place.city" = "市";
 "type.place.city.capital" = "首都";
 "type.place.city.capital.10" = "市";
@@ -898,7 +898,7 @@
 "type.power.tower" = "電柱";
 
 /* A single pole supporting minor power lines. */
-"type.power.pole" = "Power Pole";
+"type.power.pole" = "電柱";
 
 /* A single pole supporting various public utilities, such as lighting or telephony. */
 "type.man_made.utility_pole" = "Utility Pole";
@@ -914,7 +914,7 @@
 "type.railway.abandoned.bridge" = "廃線(橋)";
 "type.railway.abandoned.tunnel" = "廃線(トンネル)";
 "type.railway.construction" = "建設中の鉄道";
-"type.railway.crossing" = "歩行者用踏切";
+"type.railway.crossing" = "歩行者専用踏切";
 "type.railway.disused" = "休止線";
 "type.railway.funicular" = "フニクラ";
 "type.railway.funicular.bridge" = "ケーブルカー(橋)";
@@ -1378,7 +1378,7 @@
 "type.tourism.attraction" = "アトラクション";
 "type.attraction.amusement_ride" = "遊園地";
 "type.attraction.animal" = "アニマル・エンクロージャー";
-"type.attraction.bumper_car" = "Bumper Car";
+"type.attraction.bumper_car" = "バンパーカー";
 "type.attraction.big_wheel" = "Big Wheel";
 "type.attraction.carousel" = "カルーセル";
 "type.attraction.historic" = "歴史的アトラクション";
@@ -1460,7 +1460,7 @@
 "type.piste_type.downhill.novice.area" = "Downhill Ski Run";
 "type.piste_type.nordic" = "Nordic Ski Trail";
 "type.piste_type.sled" = "Sledding Piste";
-"type.piste_type.sled.area" = "Sledding Piste";
+"type.piste_type.sled.area" = "そりコース";
 "type.piste_type.snow_park" = "スノーパーク";
 "type.piste_type.hike" = "スノーハイキングコース";
 "type.piste_type.connection" = "ピステ・コネクション";
@@ -1484,3 +1484,10 @@
 
 /* https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall */
 "type.leisure.sports_hall" = "スポーツホール";
+"type.landuse.plant_nursery" = "園芸センター";
+"type.amenity.love_hotel" = "ラブホテル";
+"type.amenity.studio" = "スタジオ";
+"type.barrier.guard_rail" = "防護柵";
+"type.highway.ladder" = "階子";
+"type.leisure.firepit" = "焚き火場";
+"type.sport.diving" = "飛込";

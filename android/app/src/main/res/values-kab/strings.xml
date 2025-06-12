@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Uɣal ɣer deffir</string>
+    <string name="cancel">Sefsex</string>
+    <string name="delete">Kkes</string>
+    <string name="downloading">Asader…</string>
+    <string name="later">Ticki</string>
+    <string name="search">Nadi</string>
+    <string name="try_again">Ɛreḍ tikkelt niḍen</string>
+    <string name="copyright">Izerfan n usuffeɣ</string>
+    <string name="app_site_url">https://comaps.app/</string>
+    <string name="close">Mdel</string>
+    <string name="download">Zdem</string>
+    <string name="pause">Seṛǧu</string>
+    <string name="continue_button">Kemmel</string>
+    <string name="name">Isem</string>
+    <string name="address">Tansa</string>
+    <string name="list">Tabdart</string>
+    <string name="settings">Iɣewwaren</string>
+</resources>

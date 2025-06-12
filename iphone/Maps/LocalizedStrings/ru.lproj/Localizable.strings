@@ -52,7 +52,7 @@
 "about_proposition_2" = "• Не разряжает батарею, работает в автономном режиме";
 
 /* Text in About screen */
-"about_proposition_3" = "• Быстрые, минималистичные, разработанные сообществом";
+"about_proposition_3" = "• Быстрый, минималистичный, разработанный сообществом";
 "close" = "Закрыть";
 "download" = "Загрузить";
 
@@ -154,7 +154,7 @@
 
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
 "category_rv" = "Для автодомов";
-"share_bookmarks_email_body" = "Здравствуйте!\n\nВ прикреплённом файле мои метки из офлайновых карт Organic Maps. Для того чтобы открыть этот файл, вам потребуется приложение Organic Maps, которое можно установить по ссылке: https://omaps.app/get?kmz\n\nСпасибо!";
+"share_bookmarks_email_body" = "Здравствуйте!\n\nВ прикреплённом файле мои метки из офлайновых карт CoMaps. Для того чтобы открыть этот файл, вам потребуется приложение CoMaps, которое можно установить по ссылке: https://www.comaps.app/download/\n\nСпасибо!";
 
 /* message title of loading file */
 "load_kmz_title" = "Загрузка меток";
@@ -172,10 +172,10 @@
 "unknown_current_position" = "Ваше местоположение ещё не определено";
 
 /* Subject for emailed bookmark */
-"bookmark_share_email_subject" = "Смотри мою метку на карте Organic Maps";
+"bookmark_share_email_subject" = "Проверь мою метку на карте CoMaps!";
 
 /* Subject for emailed position */
-"my_position_share_email_subject" = "Посмотри на карте Organic Maps, где я сейчас нахожусь";
+"my_position_share_email_subject" = "Проверь моё текущее местоположение на карте CoMaps!";
 
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
@@ -190,7 +190,7 @@
 "done" = "Готово";
 
 /* Prints version number in About dialog */
-"version" = "Версия Organic Maps: %@";
+"version" = "Версия CoMaps: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Треки";
@@ -241,7 +241,7 @@
 "pref_tts_language_title" = "Язык подсказок";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Проверить голосовые подсказки (TTS, Text-To-Speech).";
+"pref_tts_test_voice_title" = "Протестировать голосовые подсказки (TTS, Text-To-Speech)";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Другой";
@@ -252,7 +252,7 @@
 /* Text in menu */
 "website" = "Вебсайт";
 
-/* Text in About menu, opens Organic Maps news website */
+/* Text in About menu, opens CoMaps news website */
 "news" = "Новости";
 
 /* Text in menu */
@@ -283,7 +283,7 @@
 "donate_description" = "Поддержать деньгами, чтобы вместе создавать лучшие карты!";
 "already_donated" = "Уже пожертвовано";
 "remind_me_later" = "Напомнить позже";
-"support_organic_maps" = "Поддержать Organic Maps";
+"support_organic_maps" = "Поддержать CoMaps";
 
 /* Button in the main Help dialog */
 "copyright" = "Копирайт";
@@ -301,7 +301,7 @@
 "follow_us" = "Подписывайтесь и пишите нам:";
 
 /* Alert text */
-"email_error_body" = "Почтовый клиент не настроен. Настройте его или используйте другие способы для связи. Наш адрес - %@.";
+"email_error_body" = "Почтовый клиент не настроен. Настройте его или используйте другие способы для связи. Наш адрес - %@";
 
 /* Alert title */
 "email_error_title" = "Ошибка при отправлении письма";
@@ -411,10 +411,10 @@
 /* blue gray color */
 "blue_gray" = "Серо-голубой";
 "dialog_routing_disclaimer_title" = "При движении по маршруту помните:";
-"dialog_routing_disclaimer_priority" = "— Дорожная обстановка, ПДД и знаки приоритетнее советов приложения;";
+"dialog_routing_disclaimer_priority" = "— Дорожная обстановка, ПДД и дорожные знаки приоритетнее подсказок навигатора;";
 "dialog_routing_disclaimer_precision" = "— Карта может быть неточной, а предложенный маршрут не всегда оптимален;";
 "dialog_routing_disclaimer_recommendations" = "— Предлагаемые маршруты — лишь рекомендации;";
-"dialog_routing_disclaimer_borders" = "— Будьте внимательны с маршрутами в приграничных зонах: в построенных программой маршрутах иногда возможны пересечения границ в неположенных местах;";
+"dialog_routing_disclaimer_borders" = "— Будьте внимательны с маршрутами в приграничных зонах: маршруты, построенные нашей программой иногда могут пересекать границы в неположенных местах.";
 "dialog_routing_disclaimer_beware" = "Будьте внимательны на дорогах и берегите себя!";
 "dialog_routing_check_gps" = "Проверьте сигнал GPS";
 "dialog_routing_error_location_not_found" = "Маршрут не построен. Текущая геопозиция не определена.";
@@ -568,12 +568,12 @@
 "message_invalid_feature_position" = "Объект не может находиться в этом месте";
 
 /* Text in About and OSM Login screens. First %@ is replaced by a local, human readable date. */
-"osm_presentation" = "Созданные сообществом данные OpenStreetMap по состоянию на %@. Узнайте больше о том, как редактировать и обновлять карту, на сайте OpenStreetMap.org.";
+"osm_presentation" = "Созданные сообществом данные OpenStreetMap по состоянию на %@. Узнайте больше о том, как редактировать и обновлять карту, на сайте OpenStreetMap.org";
 "login_to_make_edits_visible" = "Создайте учетную запись OpenStreetMap или войдите в нее, чтобы опубликовать свои правки на карте для всего мира.";
 
 /* Error dialog no space */
 "migration_no_space_message" = "Для загрузки требуется больше свободного места. Пожалуйста, удалите ненужные данные.";
-"editor_sharing_title" = "Я улучшил карты Organic Maps";
+"editor_sharing_title" = "Я улучшил карты CoMaps";
 
 /* Downloaded 10 **of** 20 <- it is that "of" */
 "downloader_of" = "%1$d из %2$d";
@@ -593,20 +593,20 @@
 /* Title for OSM note section in the editor */
 "editor_other_info" = "Примечание для волонтеров OpenStreetMap (необязательно)";
 "editor_detailed_description_hint" = "Подробный комментарий";
-"editor_detailed_description" = "Предложенные вами изменения на карте будут отправлены в OpenStreetMap. Опишите дополнительные сведения об объекте, которые Organic Maps не позволяет отредактировать.";
+"editor_detailed_description" = "Предложенные вами изменения на карте будут отправлены в OpenStreetMap. Опишите дополнительные сведения об объекте, которые CoMaps не позволяет отредактировать.";
 "editor_more_about_osm" = "Подробнее об OpenStreetMap";
 "editor_operator" = "Оператор";
 
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Оператор: %@";
 "editor_category_unsuitable_title" = "Нет подходящей категории?";
-"editor_category_unsuitable_text" = "Organic Maps позволяет добавлять на карту только простые типы объектов, то есть никаких городов, дорог, озер, контуров зданий. Пожалуйста, добавляйте такие категории на сайте <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Также рекомендуем ознакомиться с нашими <a href=\"https://organicmaps.app/faq/editing/advanced-map-editing\">подробными пошаговыми инструкциями и другими приложениями для редактирования карты</a>.";
+"editor_category_unsuitable_text" = "CoMaps позволяет добавлять на карту только простые типы объектов, то есть никаких городов, дорог, озер, контуров зданий. Пожалуйста, добавляйте такие категории на сайте <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Также рекомендуем ознакомиться с нашими <a href=\"https://www.comaps.app/support/advanced-map-editing/\">подробными пошаговыми инструкциями и другими приложениями для редактирования карты</a>.";
 "downloader_no_downloaded_maps_title" = "У вас нет загруженных карт";
 "downloader_no_downloaded_maps_message" = "Загрузите необходимые карты, чтобы находить места и пользоваться навигацией без интернета.";
 "current_location_unknown_error_title" = "Местоположение не найдено.";
 "current_location_unknown_error_message" = "При поиске местоположения произошла неизвестная ошибка. Проверьте работоспособность устройства и попробуйте найти местоположение позднее.";
 "location_services_disabled_header" = "Определение местоположения отключено";
-"location_services_disabled_message" = "Разрешите доступ к геопозиции в настройках устройства.";
+"location_services_disabled_message" = "Разрешите доступ к геопозиции в настройках устройства";
 "location_services_disabled_1" = "1. Откройте Настройки";
 "location_services_disabled_2" = "2. Нажмите Геопозиция";
 
@@ -615,7 +615,7 @@
 "location_services_disabled_on_device_2" = "2. Выберите Конфидециальность";
 "location_services_disabled_on_device_3" = "3. Выберите Службы геолокации";
 "location_services_disabled_on_device_4" = "4. Включите Службы геолокации";
-"location_services_disabled_on_device_additional_message" = "Или продолжите использование Organic Maps без определения местоположения";
+"location_services_disabled_on_device_additional_message" = "Или продолжите использование CoMaps без определения местоположения";
 
 /* abbreviation for meters */
 "m" = "м";
@@ -637,7 +637,6 @@
 "day" = "д";
 "placepage_more_button" = "Ещё";
 "book_button" = "Забронировать";
-
 "placepage_call_button" = "Позвонить";
 "placepage_edit_bookmark_button" = "Редактировать метку";
 "placepage_bookmark_name_hint" = "Название метки";
@@ -673,7 +672,7 @@
 
 /* For sharing via SMS and so on */
 "sharing_call_action_look" = "Посмотри";
-"recent_track_background_dialog_message" = "Organic Maps использует вашу геопозицию в фоновом режиме для записи недавно пройденного пути.";
+"recent_track_background_dialog_message" = "CoMaps использует вашу геопозицию в фоновом режиме для записи недавно пройденного пути.";
 "general_settings" = "Общие настройки";
 
 /* For the first routing */
@@ -684,7 +683,7 @@
 "mobile_data_dialog" = "Загружать дополнительную информацию через мобильный интернет?";
 "mobile_data_option_always" = "Всегда";
 "mobile_data_option_today" = "Только сегодня";
-"mobile_data_option_not_today" = "Не сегодня";
+"mobile_data_option_not_today" = "Не использовать сегодня";
 "mobile_data" = "Мобильный интернет";
 
 /* NOTE to translators: please synchronize your translation with the English one. */
@@ -701,7 +700,7 @@
 "traffic_data_unavailable" = "Данные о пробках недоступны";
 "enable_logging" = "Включить запись логов";
 "log_file_size" = "Размер файла логов: %@";
-"transliteration_title" = "Латинская транслитерация";
+"transliteration_title" = "Транслитерировать в Латинский алфавит";
 
 /* Subway exits for public transport marks on the map */
 "core_exit" = "Выход";
@@ -775,7 +774,7 @@
 /* Speed camera settings menu option - Never warn (about speedcams) */
 "pref_tts_speedcams_never" = "Никогда не предупреждать";
 "power_managment_title" = "Режим энергосбережения";
-"power_managment_description" = "Если режим энергосбережения включён, приложение будет отключать энергозатратные функции в зависимости от текущего заряда телефона";
+"power_managment_description" = "Попробовать уменьшить потребление заряда аккумулятора за счёт отключения некоторых функций.";
 "power_managment_setting_never" = "Никогда";
 "power_managment_setting_auto" = "Авто";
 "power_managment_setting_manual_max" = "Максимальное энергосбережение";
@@ -792,7 +791,7 @@
 "avoid_ferry" = "Избегать паромы";
 "avoid_motorways" = "Избегать автомагистрали";
 "unable_to_calc_alert_title" = "Невозможно построить маршрут";
-"unable_to_calc_alert_subtitle" = "К сожалению, мы не смогли построить маршрут с выбранными опциями. Измените настройки и повторите попытку";
+"unable_to_calc_alert_subtitle" = "Маршрут не найден. Это могло быть спровоцировано вашими настройками прокладки маршрута или неполными данными OpenStreetMap. Пожалуйта, измените ваши настройки прокладки маршрута и попробуйте снова.";
 "define_to_avoid_btn" = "Настроить пути объезда";
 "change_driving_options_btn" = "Настройки объезда включены";
 "toll_road" = "Платная дорога";
@@ -837,7 +836,7 @@
 "ok" = "Ок";
 "speedcams_alert_title_carplay_1" = "Камеры";
 "speedcams_alert_title_carplay_2" = "Инфо о камерах";
-"download_map_carplay" = "Скачайте карты в приложении Organic Maps на своём устройстве";
+"download_map_carplay" = "Скачайте карты в приложении CoMaps на своём устройстве";
 "carplay_roundabout_exit" = "%@ съезд";
 
 /* max. 10 symbols, both iOS and Android */
@@ -920,10 +919,10 @@
 "telegram_url" = "https://t.me/OrganicMapsRu";
 
 /* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/organicmaps.app";
+"instagram_url" = "https://www.instagram.com/comapscommunity/";
 
-/* Translated Organic Maps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content */
-"translated_om_site_url" = "https://organicmaps.app/ru/";
+/* Translated CoMaps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content */
+"translated_om_site_url" = "https://www.comaps.app/ru/";
 
 /* Link to OSM wiki for Editor, Profile and About pages */
 "osm_wiki_about_url" = "https://wiki.openstreetmap.org/wiki/RU:О_проекте";
@@ -959,10 +958,10 @@
 "app_tip_09" = "Наша главная цель — создать быстрые, конфиденциальные и простые в использовании карты, которые вам понравятся.";
 
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Сейчас Вы используете Organic Maps на экране телефона";
+"car_used_on_the_phone_screen" = "Сейчас Вы используете CoMaps на экране телефона";
 
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
-"car_used_on_the_car_screen" = "Сейчас Вы используете Organic Maps на экране автомобиля";
+"car_used_on_the_car_screen" = "Сейчас Вы используете CoMaps на экране автомобиля";
 
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
 "car_continue_on_the_phone" = "Продолжить в телефоне";
@@ -987,7 +986,7 @@
 "website_menu" = "Ссылка на меню";
 
 /* Message for the bug report alert. */
-"bugreport_alert_message" = "Хотите отправить разработчикам сообщение об ошибке?\nМы полагаемся на наших пользователей, так как Organic Maps не собирает информацию об ошибках автоматически. Заранее спасибо за поддержку Organic Maps!";
+"bugreport_alert_message" = "Хотите отправить разработчикам сообщение об ошибке?\nМы полагаемся на наших пользователей, так как CoMaps не собирает информацию об ошибках автоматически. Заранее спасибо за поддержку CoMaps!";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "Включить синхронизацию с iCloud";
@@ -1060,4 +1059,4 @@
 
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Трек пуст - нечего сохранять";
-"edit_track" = "Редактировать трек";
+"edit_track" = "Редактировать маршрут";

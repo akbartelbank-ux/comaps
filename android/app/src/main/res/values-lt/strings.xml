@@ -41,13 +41,13 @@
     <string name="try_again">Bandyti dar kartą</string>
     <string name="about_menu_title">Apie „CoMaps“</string>
     <!-- Text in About screen -->
-    <string name="about_headline">Nemokama visiems, sukurta su meile</string>
+    <string name="about_headline">Atviras projektas, kurį kuria bendruomenė</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_1">• Jokių reklamų, sekimo, duomenų rinkimo</string>
+    <string name="about_proposition_1">• Lengva naudoti ir kokybiškas</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_2">• Neiškrauna akumuliatoriaus, nes veikia neprisijungus prie interneto</string>
+    <string name="about_proposition_2">• Į privatumą orientuotas ir be skelbimų</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_3">• Sparti, minimalistinė, vystoma bendruomenės</string>
+    <string name="about_proposition_3">• Veikia sparčiai, kompaktiškai ir be interneto</string>
     <!-- Text in About screen -->
     <string name="about_developed_by_enthusiasts">Atvirojo kodo programėlė, sukurta entuziastų ir savanorių.</string>
     <string name="close">Užverti</string>
@@ -59,9 +59,9 @@
     <string name="not_enough_free_space_on_sdcard">Jeigu norite naudotis programėle, atlaisvinkite vietos SD kortelėje ar USB atmintinėje</string>
     <string name="download_resources">Prieš pradėdami naudotis programėle, leiskite atsiųsti bendrąjį pasaulio žemėlapį į jūsų įrenginį. \nJis užims %s vietos saugykloje.</string>
     <string name="download_resources_continue">Eiti į žemėlapį</string>
-    <string name="downloading_country_can_proceed">Atsiunčiama %s. Dabar galite \neiti į žemėlapį.</string>
-    <string name="download_country_ask">Atsiųsti %s?</string>
-    <string name="update_country_ask">Naujinti %s?</string>
+    <string name="downloading_country_can_proceed">Atsiunčiama %1$s (%2$s). Dabar galite \neiti į žemėlapį.</string>
+    <string name="download_country_ask">Atsiųsti %1$s? (%2$s)</string>
+    <string name="update_country_ask">Naujinti %1$s? (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">Pristabdyti</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -103,8 +103,7 @@
     <!-- Error moving map files from one storage to another -->
     <string name="move_maps_error">Klaida perkeliant žemėlapių failus</string>
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
-    <string name="wait_several_minutes">Tai gali užtrukti kelias minutes.
-\nLuktelėkite…</string>
+    <string name="wait_several_minutes">Tai gali užtrukti kelias minutes. \nLuktelėkite…</string>
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">Matavimo vienetai</string>
     <!-- Detailed description of Measurement Units settings button -->
@@ -159,7 +158,7 @@
     <string name="description">Pastabos</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Su jumis bendrinamas „CoMaps“ žymių sąrašas</string>
-    <string name="share_bookmarks_email_body">Labas! \n \nČia prisegtas mano žymių sąrašas iš „CoMaps“ programėlės. Jei jos neturi, gali ją parsisiųsti iš https://comaps.app/get?kmz \n \nSmagių kelionių su „CoMaps“!</string>
+    <string name="share_bookmarks_email_body">Labas! \n \nČia prisegtas mano žymių sąrašas iš „CoMaps“ programėlės. Jei jos neturi, gali ją parsisiųsti iš https://www.comaps.app/download/ \n \nSmagių kelionių su „CoMaps“!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Žymių sąrašas įkeliamas</string>
     <!-- Kmz file successful loading -->
@@ -179,7 +178,7 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Vyksta žemėlapio atsiuntimas.</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Pažiūrėk, kur dabar esu „CoMaps“ autonominių žemėlapių programėlėje! %1$s arba %2$s . Neturi jos? Atsisiųsk čia: https://comaps.app/get</string>
+    <string name="my_position_share_sms">Pažiūrėk, kur dabar esu „CoMaps“ autonominių žemėlapių programėlėje! %1$s arba %2$s . Neturi jos? Atsisiųsk čia: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">Labas, pažvelk, ką aš pasižymėjau „CoMaps“ žemėlapyje!</string>
     <!-- Subject for emailed position -->
@@ -509,7 +508,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operatorius: %s</string>
     <string name="editor_category_unsuitable_title">Nerandate tinkamos kategorijos?</string>
-    <string name="editor_category_unsuitable_text">„CoMaps“ leidžia pridėti tik paprastų kategorijas taškus – jokių miestų, kelių, ežerų, pastatų kontūrų ir pan. šia programėle pridėti negalima. Šių kategorijų objektus pridėkite naudodamiesi <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> svetaine. Žvilgtelėkite į mūsų <a href="https://comaps.app/faq/editing/advanced-map-editing">vadovą</a>, kuriame rasite išsamias pažingsnines instrukcijas.</string>
+    <string name="editor_category_unsuitable_text">„CoMaps“ leidžia pridėti tik paprastų kategorijas taškus – jokių miestų, kelių, ežerų, pastatų kontūrų ir pan. šia programėle pridėti negalima. Šių kategorijų objektus pridėkite naudodamiesi <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> svetaine. Žvilgtelėkite į mūsų <a href="https://www.comaps.app/support/advanced-map-editing/">vadovą</a>, kuriame rasite išsamias pažingsnines instrukcijas.</string>
     <string name="downloader_no_downloaded_maps_title">Nesate atsiuntę jokių žemėlapių</string>
     <string name="downloader_no_downloaded_maps_message">Atsiųskite žemėlapius, kad galėtumėte ieškoti vietų ir keliauti neprisijungę prie tinklo.</string>
     <string name="current_location_unknown_error_title">Dabartinė vieta nežinoma.</string>
@@ -831,7 +830,7 @@
     <string name="avoid_tolls">Vengti mokamų kelių</string>
     <string name="avoid_motorways">Vengti greitkelių</string>
     <string name="enable_keep_screen_on">Laikyti ekraną įjungtą</string>
-    <string name="tts_info_link">https://comaps.app/faq/text-to-speech-android-tts/</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
     <string name="app_tip_00">Dėkojame, kad naudojatės mūsų bendruomenės sukurtais žemėlapiais!</string>
     <string name="app_tip_02">Patinka šį programėlė? Paremkite, paaukodami jos vystymui! Dar ne? Papasakokite mums, kodėl, ir mes pasistengsime tai pataisyti!</string>
     <string name="app_tip_05">Ar žinote, jog galite pasirinkti savo dabartinę vietą žemėlapyje?</string>
@@ -861,4 +860,5 @@
     <string name="comma_separated_pair">%1$s %2$s</string>
     <string name="aa_grant_permissions">Suteikti leidimą</string>
     <string name="translated_om_site_url">https://comaps.app/</string>
+    <string name="app_site_url">https://comaps.app/</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="delete">刪除</string>
     <string name="download_maps">下載地圖</string>
     <!-- Settings/Downloader - info for country when download fails -->
-    <string name="download_has_failed">下載失敗，點擊後再試一次</string>
+    <string name="download_has_failed">下載失敗，點擊後再試一次。</string>
     <!-- Settings/Downloader - info for country which started downloading -->
     <string name="downloading">下載中…</string>
     <!-- Choose measurement on first launch alert - choose metric system button -->
@@ -41,15 +41,15 @@
     <string name="try_again">再試一次</string>
     <string name="about_menu_title">關於 CoMaps</string>
     <!-- Text in About screen -->
-    <string name="about_headline">對每個人都免費，用愛製成</string>
+    <string name="about_headline">由社群推動的開放項目</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_1">• 沒有廣告，不會跟蹤您，更不會收集您的數據</string>
+    <string name="about_proposition_1">• 使用方便，外觀精美</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_2">• 無需耗費太多電量，可離線工作</string>
+    <string name="about_proposition_2">•注重隱私，毫無廣告</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_3">• 快速且簡約，由社區開發</string>
+    <string name="about_proposition_3">• 離線、快速、精簡</string>
     <!-- Text in About screen -->
-    <string name="about_developed_by_enthusiasts">由愛好者和志願者開發的開源應用程式。</string>
+    <string name="about_developed_by_enthusiasts">完全開源、決策問責、財務透明的非營利應用。</string>
     <!-- The button that opens system location settings -->
     <string name="location_settings">位置設定</string>
     <string name="close">關閉</string>
@@ -58,12 +58,12 @@
     <!-- Used in DownloadResources startup screen -->
     <string name="disconnect_usb_cable">請拔除 USB 線或插入 SD 卡以使用 CoMaps</string>
     <!-- Used in DownloadResources startup screen -->
-    <string name="not_enough_free_space_on_sdcard">請先釋放一些 SD 卡 / USB 儲存空間以使用 CoMaps。</string>
+    <string name="not_enough_free_space_on_sdcard">請先釋放一些 SD 卡 / USB 儲存空間以便使用 CoMaps</string>
     <string name="download_resources">在您開始使用此應用程式之前，請下載全球地圖到您的裝置\n它將使用 %s 的儲存空間。</string>
     <string name="download_resources_continue">前往地圖</string>
-    <string name="downloading_country_can_proceed">正在下載%s。您現在可以\n繼續查看地圖。</string>
-    <string name="download_country_ask">下載%s的地圖嗎？</string>
-    <string name="update_country_ask">更新%s的地圖嗎？</string>
+    <string name="downloading_country_can_proceed">正在下載%1$s (%2$s)。您現在可以\n繼續查看地圖。</string>
+    <string name="download_country_ask">下載%1$s的地圖嗎？ (%2$s)</string>
+    <string name="update_country_ask">更新%1$s的地圖嗎？ (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">暫停</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -114,7 +114,6 @@
     <string name="measurement_units">測量單位</string>
     <!-- Detailed description of Measurement Units settings button -->
     <string name="measurement_units_summary">選擇公里或英哩</string>
-
     <!-- SECTION: Search categories -->
     <!-- Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! -->
     <string name="category_eat">在哪裡吃</string>
@@ -162,13 +161,12 @@
     <string name="category_water">水</string>
     <!-- Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! -->
     <string name="category_rv">露營車設施</string>
-
     <!-- SECTION: Other translations -->
     <!-- Notes field in Bookmarks view -->
     <string name="description">註釋</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">已與您分享 CoMaps 書籤</string>
-    <string name="share_bookmarks_email_body">您好！\n附件是我的書籤，請在 CoMaps 中打開。如果您沒有安裝 CoMaps，可以在這裡下載: https://comaps.app/get?kmz\n祝您使用 CoMaps 旅行愉快！</string>
+    <string name="share_bookmarks_email_body">您好！\n\n附件是我的書籤，請在 CoMaps 中打開。如果您沒有安裝 CoMaps，可以在這裡下載: https://www.comaps.app/download/\n\n祝您使用 CoMaps 旅行愉快！</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">正在載入書籤…</string>
     <!-- Kmz file successful loading -->
@@ -178,7 +176,7 @@
     <!-- Failed to recognize the format of a bookmarks or tracks file. -->
     <string name="unknown_file_type">應用程式無法識別該文件類型：\n%1$s</string>
     <!-- Failed to open a bookmarks or tracks file in CoMaps. -->
-    <string name="failed_to_open_file">無法打開檔案 %1$s\n%2$s</string>
+    <string name="failed_to_open_file">無法打開檔案 %1$s\n\n%2$s</string>
     <!-- resource for context menu -->
     <string name="edit">編輯</string>
     <!-- Warning message when doing search around current position -->
@@ -188,13 +186,13 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">地圖下載進行中。</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">嘿，在 CoMaps 查看我的目前的位置吧！請打開 %1$s 或 %2$s 鏈接，還沒安裝離線地圖？在此下載: https://comaps.app/get</string>
+    <string name="my_position_share_sms">嘿，在 CoMaps 查看我的目前的位置吧！請打開 %1$s 或 %2$s 鏈接，還沒安裝離線地圖？在此下載: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">嘿，看看我在 CoMaps 上標記的圖釘吧！</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">嗨，到 CoMaps 查看我目前的位置！</string>
     <!-- Share my position using EMail, %1$@ is om:// and %2$@ is https://comaps.app link WITHOUT NAME -->
-    <string name="my_position_share_email">嗨，\n我現在在這：%1$s。點擊此連結 %2$s 或此連結 %3$s 來查看在地圖上的位置。\n謝謝。</string>
+    <string name="my_position_share_email">嗨，\n\n我現在在這：%1$s。點擊此連結 %2$s 或此連結 %3$s 來查看在地圖上的位置。\n\n謝謝。</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
     <string name="share">分享</string>
     <!-- Share by email button text, also used in editor and About. -->
@@ -311,9 +309,9 @@
     <!-- Item in context menu. -->
     <string name="downloader_update_map">更新地圖</string>
     <!-- Preference title -->
-    <string name="google_play_services">Google Play 定位服務</string>
+    <string name="google_play_services">Google 整合式位置預測提供服務</string>
     <!-- Preference text -->
-    <string name="pref_use_google_play">使用藍牙、WiFi 或行動數據快速確定您的大致位置</string>
+    <string name="pref_use_google_play">結合了 GPS、Wi-Fi、行動網路等的專有服務，能更準確地確定您的位置。 它可能會連接到 Google 伺服器。</string>
     <!-- Preference title -->
     <!-- Preference description -->
     <!-- Text for routing error dialog -->
@@ -358,13 +356,12 @@
     <string name="gray">灰色</string>
     <!-- blue gray color -->
     <string name="blue_gray">藍灰色</string>
-
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">依照路線行進時，請牢記：</string>
     <string name="dialog_routing_disclaimer_priority">— 路況、交通法規和路標始終優先於導航建議；</string>
-    <string name="dialog_routing_disclaimer_precision">— 地圖可能不準確，建議的路線可能並非總是前往目的地的最佳路線；</string>
+    <string name="dialog_routing_disclaimer_precision">— 地圖可能有錯誤，建議的路線也可能不是前往目的地的最佳路線；</string>
     <string name="dialog_routing_disclaimer_recommendations">— 建議的路線僅作為推薦路線供您參考；</string>
-    <string name="dialog_routing_disclaimer_borders">— 小心對待國界區的路線：我們的應用程式建立的路線有時會在未經授權的地方跨越國界；</string>
+    <string name="dialog_routing_disclaimer_borders">— 小心對待國界區的路線：該應用創建的路線有時會在未經授權的地方跨越國界；</string>
     <string name="dialog_routing_disclaimer_beware">上路時請當心，祝您一路平安！</string>
     <string name="dialog_routing_check_gps">檢查 GPS 訊號</string>
     <string name="dialog_routing_error_location_not_found">無法規劃路線。無法識別目前 GPS 座標。</string>
@@ -388,7 +385,6 @@
     <string name="not_now">以後再說</string>
     <string name="dialog_routing_download_and_build_cross_route">您是否要下載地圖，以規劃跨越邊界的更佳路線？</string>
     <string name="dialog_routing_download_cross_route">下載地圖，以規劃一條跨越邊界的更佳路線。</string>
-
     <!-- SECTION: Strings for downloading map from search -->
     <string name="search_without_internet_advertisement">要開始搜索和規劃路線，請下載地圖，然後您就不再需要網絡連接了。</string>
     <string name="search_select_map">選擇地圖</string>
@@ -459,7 +455,7 @@
     <string name="not_signed_in">未登入</string>
     <string name="login_osm">登錄 OpenStreetMap</string>
     <string name="password">密碼</string>
-    <string name="forgot_password">忘記密碼</string>
+    <string name="forgot_password">忘記密碼？</string>
     <string name="logout">登出</string>
     <string name="edit_place">編輯地點</string>
     <string name="add_language">新增語言</string>
@@ -505,9 +501,9 @@
     <string name="placepage_add_business_button">將地點添加到</string>
     <string name="message_invalid_feature_position">地點無法放置在這裡</string>
     <!-- Text in About and OSM Login screens. First %@ is replaced by a local, human readable date. -->
-    <string name="osm_presentation">截至 %s 的社群創建的 OpenStreetMap 資料。請訪問 OpenStreetMap.org 以了解有關如何編輯和更新地圖的更多資訊。</string>
+    <string name="osm_presentation">截至 %s 的社群創建的 OpenStreetMap 資料。請訪問 OpenStreetMap.org 以了解有關如何編輯和更新地圖的更多資訊</string>
     <!-- OSM explanation on Android login screen -->
-    <string name="login_osm_presentation">OpenStreetMap.org (OSM) 是一個建立免費開放地圖的社群專案。它是有機地圖中地圖數據的主要來源，其工作方式類似於維基百科。您可以新增或編輯地點，全世界數百萬用戶都可以使用它們。</string>
+    <string name="login_osm_presentation">OpenStreetMap.org（OSM）是一個建立免費開放地圖的社群專案。 它是 CoMaps 中地圖資料的主要來源，其工作原理類似於維基百科。 您可以新增或編輯地點，可供全世界數以百萬計的使用者使用並受益。\n 加入OSM，讓我們共繪更優質的地圖吧！</string>
     <string name="login_to_make_edits_visible">建立 OpenStreetMap 帳戶或登入以向全世界發布您的地圖編輯。</string>
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%1$d / %2$d</string>
@@ -534,7 +530,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">操作員: %s</string>
     <string name="editor_category_unsuitable_title">找不到合適的類別？</string>
-    <string name="editor_category_unsuitable_text">CoMaps 只允許添加簡單的點類別，即無法添加城鎮、道路、湖泊、建築輪廓等類別。請直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 新增此類類別。請查看我們的<a href="https://comaps.app/faq/editing/advanced-map-editing">指南</a>，以了解詳細的步驟說明。</string>
+    <string name="editor_category_unsuitable_text">CoMaps 只允許添加簡單的點類別，即無法添加城鎮、道路、湖泊、建築輪廓等類別。請直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 新增此類類別。請查看我們的<a href="https://www.comaps.app/support/advanced-map-editing/">指南</a>，以了解詳細的步驟說明。</string>
     <string name="downloader_no_downloaded_maps_title">您尚未下載任何地圖</string>
     <string name="downloader_no_downloaded_maps_message">下載地圖來尋找位置和離線瀏覽。</string>
     <string name="current_location_unknown_error_title">目前位置未知。</string>
@@ -602,7 +598,7 @@
     <string name="enable_logging">啟用日誌記錄</string>
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">一般反應</string>
-    <string name="prefs_languages_information">我們的語音導航使用“文字轉語音”系統。許多 Android 裝置使用 Google 的文字轉語音系統，您可以從 Google Play (https://play.google.com/store/apps/details?id=com.google.android.tts) 下載或更新這一功能。</string>
+    <string name="prefs_languages_information">我們的語音導航使用“文字轉語音”系統。許多 Android 裝置使用 Google 的文字轉語音系統，您可以從 Google Play (https://play.google.com/store/apps/details?id=com.google.android.tts) 下載或更新這一功能</string>
     <string name="prefs_languages_information_off">對於某些語言，您需要從應用商店（例如 Google Play Store、Galaxy Store）中安裝其他語音合成器或語言套件\n打開您的裝置的設定 → 語言和輸入法 → 語音 → 文字轉語音 (TTS) 輸出\n您可以在這裡管理語音合成的設定（例如，下載語言包供離線使用）和選擇其他文字轉語音引擎。</string>
     <string name="prefs_languages_information_off_link">如需瞭解更多資訊，請參閱此指南。</string>
     <string name="transliteration_title">拉丁字母音譯</string>
@@ -620,7 +616,7 @@
     <!-- Alert to ask user relogin to OpenStreetMap with OAuth2 flow after OAuth1 authentication is deprecated. -->
     <string name="alert_reauth_message">請登入 OpenStreetMap 以自動上傳您的所有地圖編輯。若要了解更多資訊請點擊<a href="https://github.com/organicmaps/organicmaps/issues/6144">這裡</a>。</string>
     <string name="dialog_error_storage_title">儲存空間存儲問題</string>
-    <string name="dialog_error_storage_message">外部儲存空間不可用，很可能是因為 SD 卡已移除、毀損，或檔案系統處於唯讀狀態。請進行檢查，然後透過 support\@comaps.app</string>
+    <string name="dialog_error_storage_message">外部儲存空間不可用，很可能是因為 SD 卡已移除、毀損，或檔案系統處於唯讀狀態。請進行檢查，然後透過 support@comaps.app</string>
     <string name="setting_emulate_bad_storage">模擬不良儲存空間</string>
     <string name="core_entrance">入口</string>
     <string name="error_enter_correct_name">請輸入正確的名稱</string>
@@ -646,7 +642,6 @@
     <string name="phone_number">電話號碼</string>
     <string name="profile">OpenStreetMap 資料</string>
     <plurals name="bookmarks_detect_message">
-        <item quantity="one">找到 %d 個文件，轉換後您可以看到它。</item>
         <item quantity="other">找到 %d 個文件，轉換後您可以看到它們。</item>
     </plurals>
     <string name="restore">恢復</string>
@@ -681,7 +676,7 @@
     <!-- Speed camera settings menu option - Never warn (about speedcams) -->
     <string name="pref_tts_speedcams_never">永遠不會對測速照相機發出警告</string>
     <string name="power_managment_title">省電模式</string>
-    <string name="power_managment_description">如果開啟省電模式，應用程序將根據手機的當前電量關閉耗電功能</string>
+    <string name="power_managment_description">如果開啟省電模式，本應用將根據手機的當前電量關閉耗電功能。</string>
     <string name="power_managment_setting_never">從不</string>
     <string name="power_managment_setting_auto">當電量低時</string>
     <string name="power_managment_setting_manual_max">最大程度省電</string>
@@ -696,7 +691,7 @@
     <string name="avoid_ferry">避開渡輪</string>
     <string name="avoid_motorways">避開高速公路</string>
     <string name="unable_to_calc_alert_title">無法規劃路線</string>
-    <string name="unable_to_calc_alert_subtitle">很遺憾，我們無法使用所選的繞行設定規劃路線。請更改設定，然後重試</string>
+    <string name="unable_to_calc_alert_subtitle">很遺憾，我們無法使用所選的繞行設定規劃路線。這可能是由於您的繞行設定或 OpenStreetMap 資料不完整所造成的。請更改設定，然後重試。</string>
     <string name="define_to_avoid_btn">選擇要避開的道路</string>
     <string name="change_driving_options_btn">繞行設定已開啟</string>
     <string name="toll_road">收費公路</string>
@@ -736,7 +731,6 @@
     <string name="moreyear_ago_sorttype">一年多以前</string>
     <string name="near_me_sorttype">在我附近</string>
     <string name="others_sorttype">其他</string>
-
     <!-- SECTION: Bookmark types used for sorting -->
     <string name="food_places">食物</string>
     <string name="tourist_places">旅遊景點</string>
@@ -791,7 +785,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">地圖數據來自 OpenStreetMap</string>
     <!-- Translated CoMaps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content -->
-    <string name="translated_om_site_url">https://comaps.app/zh-Hans/</string>
+    <string name="translated_om_site_url">https://comaps.app/zh-Hant/</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Zh-hant:關於OpenStreetMap</string>
     <!-- App Tip #00 -->
@@ -799,7 +793,7 @@
     <!-- App tip #01 -->
     <string name="app_tip_01">有了您的捐贈和支持，我們可以創造世界上最好的地圖！</string>
     <!-- App tip #02 -->
-    <string name="app_tip_02">您喜歡我們的應用程式嗎？請捐款以支持發展！還不喜歡嗎？請告訴我們，我們會修復您提到的問題！</string>
+    <string name="app_tip_02">您喜歡我們的應用嗎？請捐款以支持發展！還不喜歡嗎？請告訴我們，我們會修復您提到的問題！</string>
     <!-- App tip #03 -->
     <string name="app_tip_03">如果您認識軟體開發人員，您可以要求他實現您需要的功能。</string>
     <!-- App tip #04 -->
@@ -874,10 +868,30 @@
     <!-- Message for the toast when saving the track recording is finished but nothing to save. -->
     <string name="track_recording_toast_nothing_to_save">軌跡為空 - 沒有可保存的內容</string>
     <!-- Error message when there are no File Manager apps installed to select a folder when importing Bookmarks and Tracks -->
-    <string name="error_no_file_manager_app">無法顯示資料夾選擇對話框，因為您的裝置上沒有安裝合適的應用程式。請安裝檔案總管應用程式並重試</string>
+    <string name="error_no_file_manager_app">無法顯示資料夾選擇對話框，因為您的裝置上沒有安裝合適的應用程式。請安裝檔案總管應用程式並重試。</string>
     <string name="choose_color">選擇顏色</string>
     <string name="edit_track">編輯軌跡</string>
     <string name="uri_open_location_failed">沒有安裝可以打開該位置的應用程式</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">自動導航</string>
+    <string name="telegram">Telegram</string>
+    <string name="matrix">[Matrix]</string>
+    <string name="mastodon">Mastodon</string>
+    <string name="instagram">Instagram</string>
+    <string name="vk">VK</string>
+    <string name="editor_line_social_network">LINE</string>
+    <string name="openstreetmap">OpenStreetMap</string>
+    <string name="instagram_url">https://www.instagram.com/comapscommunity</string>
+    <string name="comma_separated_pair">%1$s, %2$s</string>
+    <string name="codeberg">Codeberg</string>
+    <string name="telegram_url">https://t.me/CoMapsApp/</string>
+    <string name="github">GitHub</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="app_site_url">https://comaps.app/zh-Hant/</string>
+    <string name="saved">已儲存</string>
+    <string name="error_enter_correct_fediverse_page">請輸入有效的 Mastodon 使用者名稱或網址</string>
+    <string name="error_enter_correct_bluesky_page">請輸入有效的 Bluesky 使用者名稱或網址</string>
+    <string name="bluesky">Bluesky</string>
+    <string name="pref_left_button_disable">停用</string>
+    <string name="pref_left_button_title">左側按鈕設定</string>
 </resources>

@@ -128,7 +128,6 @@
     <string name="type.amenity.prison">刑務所</string>
     <string name="type.amenity.pub">バー</string>
     <string name="type.amenity.public_bookcase">街角文庫</string>
-
     <!-- SECTION: Types: Recycling -->
     <string name="type.amenity.recycling.centre">リサイクルセンター</string>
     <string name="type.amenity.recycling">リサイクルボックス</string>
@@ -344,7 +343,6 @@
     <string name="type.healthcare.psychotherapist">心理療法</string>
     <string name="type.healthcare.sample_collection">サンプリング</string>
     <string name="type.healthcare.speech_therapist">ロゴペディックス</string>
-
     <!-- SECTION: Types: Roads -->
     <string name="type.highway">道路</string>
     <string name="type.highway.bridleway">馬道</string>
@@ -509,7 +507,6 @@
     <string name="type.area_highway.track">ストリート</string>
     <string name="type.area_highway.trunk">ストリート</string>
     <string name="type.area_highway.unclassified">ストリート</string>
-
     <!-- SECTION: Types: Historic -->
     <string name="type.historic">史跡</string>
     <string name="type.historic.aircraft">歴史的な航空機</string>
@@ -528,7 +525,7 @@
     <string name="type.historic.castle.manor">マナー・ハウス</string>
     <string name="type.historic.castle.palace">宮殿</string>
     <string name="type.historic.castle.shiro">日本の城</string>
-    <string name="type.historic.castle.stately">城</string>
+    <string name="type.historic.castle.stately">シャトー</string>
     <string name="type.historic.city_gate">城門</string>
     <string name="type.historic.citywalls">城壁</string>
     <string name="type.historic.fort">歴史的な要塞</string>
@@ -775,7 +772,7 @@
     <string name="type.railway.abandoned.bridge">廃線(橋)</string>
     <string name="type.railway.abandoned.tunnel">廃線(トンネル)</string>
     <string name="type.railway.construction">建設中の鉄道</string>
-    <string name="type.railway.crossing">歩行者用踏切</string>
+    <string name="type.railway.crossing">歩行者専用踏切</string>
     <string name="type.railway.disused">休止線</string>
     <string name="type.railway.funicular">フニクラ</string>
     <string name="type.railway.funicular.bridge">ケーブルカー(橋)</string>
@@ -1305,4 +1302,38 @@
     <string name="type.amenity.dojo">道場</string>
     <!-- https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall -->
     <string name="type.leisure.sports_hall">スポーツホール</string>
+    <string name="type.amenity.atm">ATM</string>
+    <string name="type.recycling.cans">缶</string>
+    <string name="type.recycling.shoes">靴</string>
+    <string name="type.recycling.cardboard">段ボール</string>
+    <string name="type.recycling.green_waste">有機性廃棄物</string>
+    <string name="type.amenity.sanitary_dump_station">ダンプステーション</string>
+    <string name="type.amenity.vending_machine.coffee">コーヒー自動販売機</string>
+    <string name="type.amenity.vending_machine.food">食品自動販売機</string>
+    <string name="type.amenity.vending_machine.newspapers">新聞自動販売機</string>
+    <string name="type.amenity.vending_machine.sweets">お菓子の自動販売機</string>
+    <string name="type.amenity.vending_machine.condoms">コンドーム自動販売機</string>
+    <string name="type.man_made.silo">サイロ</string>
+    <string name="type.amenity.vending_machine.fuel">燃料ポンプ</string>
+    <string name="type.man_made.flagpole">旗竿</string>
+    <string name="type.man_made.mast">マスト</string>
+    <string name="type.piste_type.sled.area">そりコース</string>
+    <string name="type.landuse.education">教育施設</string>
+    <string name="type.leisure.recreation_ground">レクリエーション・グラウンド</string>
+    <string name="type.landuse.plant_nursery">園芸センター</string>
+    <string name="type.leisure.firepit">焚き火場</string>
+    <string name="type.amenity.love_hotel">ラブホテル</string>
+    <string name="type.amenity.studio">スタジオ</string>
+    <string name="type.barrier.guard_rail">防護柵</string>
+    <string name="type.highway.ladder">階子</string>
+    <string name="type.attraction.bumper_car">バンパーカー</string>
+    <string name="type.sport.diving">飛込</string>
+    <string name="type.recycling.cartons">紙箱</string>
+    <string name="type.organic.only">有機</string>
+    <string name="type.organic.yes">有機</string>
+    <string name="type.power.pole">電柱</string>
+    <string name="type.amenity.shelter.lean_to">三壁の避難所</string>
+    <string name="type.amenity.vending_machine.excrement_bags">うんち袋の自販機</string>
+    <string name="type.amenity.parcel_locker">宅配ロッカー</string>
+    <string name="type.amenity.waste_transfer_station">ゴミ処理場</string>
 </resources>

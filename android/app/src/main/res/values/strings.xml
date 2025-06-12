@@ -44,15 +44,15 @@
     <string name="try_again">Try Again</string>
     <string name="about_menu_title">About CoMaps</string>
     <!-- Text in About screen -->
-    <string name="about_headline">Free for everyone, made with love</string>
+    <string name="about_headline">Open project powered by the community</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_1">• No ads, no tracking, no data collection</string>
+    <string name="about_proposition_1">• Easy to use and polished</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_2">• No battery drain, works offline</string>
+    <string name="about_proposition_2">• Privacy-focused and ads-free</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_3">• Fast, minimalist, developed by the community</string>
+    <string name="about_proposition_3">• Offline, fast and compact</string>
     <!-- Text in About screen -->
-    <string name="about_developed_by_enthusiasts">Open-source application created by enthusiasts and volunteers.</string>
+    <string name="about_developed_by_enthusiasts">Fully open source, not for profit, transparent decision-making and finances.</string>
     <!-- The button that opens system location settings -->
     <string name="location_settings">Location Settings</string>
     <string name="close">Close</string>
@@ -65,10 +65,10 @@
     <string name="download_resources">Before you start using the app, please download the world overview map to your device.
 \nIt will use %s of storage.</string>
     <string name="download_resources_continue">Go to Map</string>
-    <string name="downloading_country_can_proceed">Downloading %s. You can now
+    <string name="downloading_country_can_proceed">Downloading %1$s (%2$s). You can now
 \nproceed to the map.</string>
-    <string name="download_country_ask">Download %s?</string>
-    <string name="update_country_ask">Update %s?</string>
+    <string name="download_country_ask">Download %1$s? (%2$s)</string>
+    <string name="update_country_ask">Update %1$s? (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">Pause</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -176,7 +176,7 @@
     <string name="share_bookmarks_email_subject">CoMaps bookmarks were shared with you</string>
     <string name="share_bookmarks_email_body">Hello!
 \n
-\nAttached are my bookmarks; please open them in CoMaps. If you don\'t have it installed you can download it here: https://comaps.app/get?kmz
+\nAttached are my bookmarks; please open them in CoMaps. If you don\'t have it installed you can download it here: https://www.comaps.app/download/
 \n
 \nEnjoy travelling with CoMaps!</string>
     <!-- message title of loading file -->
@@ -201,7 +201,7 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Map download is in progress now.</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Check out my current location in CoMaps! %1$s or %2$s Don\'t have offline maps? Download here: https://comaps.app/get</string>
+    <string name="my_position_share_sms">Check out my current location in CoMaps! %1$s or %2$s Don\'t have offline maps? Download here: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">Hey, check out my pin in CoMaps!</string>
     <!-- Subject for emailed position -->
@@ -289,6 +289,8 @@
     <string name="instagram">Instagram</string>
     <!-- Text in the editor -->
     <string name="vk">VK</string>
+    <!-- Text in menu -->
+    <string name="bluesky">Bluesky</string>
     <!-- Text in the editor -->
     <string name="editor_line_social_network">LINE</string>
     <!-- Text in menu -->
@@ -344,9 +346,9 @@
     <!-- Item in context menu. -->
     <string name="downloader_update_map">Update Map</string>
     <!-- Preference title -->
-    <string name="google_play_services">Google Play Location Services</string>
+    <string name="google_play_services">Google Fused Location Service</string>
     <!-- Preference text -->
-    <string name="pref_use_google_play">Quickly determine your approximate location using Bluetooth, WiFi, or mobile network</string>
+    <string name="pref_use_google_play">A proprietary service that combines GPS, Wi-Fi, cellular networks etc. to determine your location more accurately. It may connect to Google servers.</string>
     <!-- Text for routing error dialog -->
     <string name="routing_download_maps_along">Download all of the maps along your route</string>
     <!-- Text for routing error dialog -->
@@ -566,7 +568,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operator: %s</string>
     <string name="editor_category_unsuitable_title">Can\'t find a suitable category?</string>
-    <string name="editor_category_unsuitable_text">CoMaps allows to add simple point categories only, that means no towns, roads, lakes, building outlines, etc. Please add such categories directly to <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Check our <a href="https://comaps.app/faq/editing/advanced-map-editing">guide</a> for detailed step by step instructions.</string>
+    <string name="editor_category_unsuitable_text">CoMaps allows to add simple point categories only, that means no towns, roads, lakes, building outlines, etc. Please add such categories directly to <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Check our <a href="https://www.comaps.app/support/advanced-map-editing/">guide</a> for detailed step by step instructions.</string>
     <string name="downloader_no_downloaded_maps_title">You haven\'t downloaded any maps</string>
     <string name="downloader_no_downloaded_maps_message">Download maps to search and navigate offline.</string>
     <string name="current_location_unknown_error_title">Current location is unknown.</string>
@@ -604,6 +606,8 @@
     <string name="error_enter_correct_twitter_page">Enter a valid Twitter username or web address</string>
     <string name="error_enter_correct_vk_page">Enter a valid VK username or web address</string>
     <string name="error_enter_correct_line_page">Enter a valid LINE ID or web address</string>
+    <string name="error_enter_correct_fediverse_page">Enter a valid Mastodon username or web address</string>
+    <string name="error_enter_correct_bluesky_page">Enter a valid Bluesky username or web address</string>
     <string name="placepage_add_place_button">Add Place to OpenStreetMap</string>
     <!-- Displayed when saving some edits to the map to warn against publishing personal data -->
     <string name="editor_share_to_all_dialog_title">Do you want to send it to all users?</string>
@@ -651,10 +655,11 @@
     <string name="button_plan">Plan</string>
     <string name="placepage_remove_stop">Remove Stop</string>
     <string name="placepage_add_stop">Add Stop</string>
+    <string name="saved">Saved</string>
     <!-- Alert to ask user relogin to OpenStreetMap with OAuth2 flow after OAuth1 authentication is deprecated. -->
     <string name="alert_reauth_message">Please login to OpenStreetMap to automatically upload all your map edits. Learn more <a href="https://github.com/organicmaps/organicmaps/issues/6144">here</a>.</string>
     <string name="dialog_error_storage_title">Storage access problem</string>
-    <string name="dialog_error_storage_message">External storage is not accessible. The SD card may have been removed, damaged, or the file system is read-only. Please, check your SD card or contact us at support\@comaps.app</string>
+    <string name="dialog_error_storage_message">External storage is not accessible. The SD card may have been removed, damaged, or the file system is read-only. Please, check your SD card or contact us at support@comaps.app</string>
     <string name="setting_emulate_bad_storage">Emulate bad storage</string>
     <string name="core_entrance">Entrance</string>
     <string name="error_enter_correct_name">Please enter a correct name</string>
@@ -827,11 +832,11 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Map data from OpenStreetMap</string>
     <!-- Telegram group url for the "?" About page -->
-    <string name="telegram_url">https://t.me/CoMaps</string>
+    <string name="telegram_url">https://t.me/CoMapsApp/</string>
     <!-- Instagram account url for the "?" About page -->
     <string name="instagram_url">https://www.instagram.com/comapscommunity</string>
     <!-- A link to the TTS FAQ -->
-    <string name="tts_info_link">https://comaps.app/faq/text-to-speech-android-tts/</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
     <!-- Translated CoMaps site, add new translations here: https://github.com/organicmaps/organicmaps.github.io/tree/master/content -->
     <string name="translated_om_site_url">https://comaps.app/</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
@@ -925,4 +930,6 @@
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Auto in navigation</string>
     <string name="codeberg">Codeberg</string>
+    <string name="pref_left_button_title">Left button setup</string>
+    <string name="pref_left_button_disable">Disable</string>
 </resources>

@@ -287,7 +287,7 @@
 "type.cuisine.caribbean" = "Kariibi";
 "type.cuisine.chicken" = "Kanaliha road";
 "type.cuisine.chinese" = "Hiina";
-"type.cuisine.coffee_shop" = "Kohvi";
+"type.cuisine.coffee_shop" = "Kohv";
 "type.cuisine.crepe" = "Kreperii";
 "type.cuisine.croatian" = "Horvaadi";
 "type.cuisine.curry" = "Karri";
@@ -306,7 +306,7 @@
 "type.cuisine.greek" = "Kreeka";
 "type.cuisine.grill" = "Grill";
 "type.cuisine.heuriger" = "Austria hooajaline veinikõrts (heuriger)";
-"type.cuisine.hotdog" = "Hotdog";
+"type.cuisine.hotdog" = "Viinersai";
 "type.cuisine.hungarian" = "Ungari";
 "type.cuisine.ice_cream" = "Jäätis";
 "type.cuisine.indian" = "India";
@@ -345,7 +345,7 @@
 "type.cuisine.soba" = "Jaapani soba-nuudlid";
 "type.cuisine.spanish" = "Hispaania";
 "type.cuisine.steak_house" = "Liharestoran";
-"type.cuisine.sushi" = "Sushi";
+"type.cuisine.sushi" = "Suši";
 "type.cuisine.tapas" = "Tapas";
 "type.cuisine.tea" = "Tee";
 "type.cuisine.thai" = "Tai";
@@ -1484,3 +1484,10 @@
 /* https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall */
 "type.leisure.sports_hall" = "Spordisaal";
 "type.hwtag.bidir_bicycle" = "hwtag-bidir_bicycle";
+"type.landuse.plant_nursery" = "Puukool";
+"type.highway.ladder" = "Redel";
+"type.amenity.love_hotel" = "Armuhotell";
+"type.amenity.studio" = "Stuudio";
+"type.barrier.guard_rail" = "Madal maanteepiire";
+"type.leisure.firepit" = "Tulease";
+"type.sport.diving" = "Sukeldumine";

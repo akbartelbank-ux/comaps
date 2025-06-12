@@ -1,8 +1,8 @@
-• Neue OpenStreetMap-Daten vom 27. Februar
-• Möglichkeit, Zwischenroutenpunkte manuell zu arrangieren
-• Einen einzelnen ausgewählten Track aus der Liste teilen
-• Verbesserte Routenführung für Fahrräder
-• Beim Herunterladen von Karten eine Systembenachrichtigung anzeigen und Hintergrunddownloads nicht unterbrechen
-• Ein blinkendes Trackaufzeichnungs-Widget hinzugefügt
-
-…weitere Details unter omaps.org/news
+• OpenStreetMap Daten vom 2. Juni
+• Neue Einstellungsoption zum Ändern oder Ausblenden der "Über CoMaps" Schaltfläche ganz links
+• Routen als GPS Track speichern
+• Qingdao Metro, Gärtnereien, Leitplanken, Leitern, Studios, Tanzsäle, Feuerstellen und Stundenhotels hinzugefügt
+• transparente Navigationsleiste im Light Mode
+• Mastodon und Bluesky Kontaktoptionen für POIs und im OSM-Editor hinzugefügt
+• Anzeige der Kompassgradzahl in der Richtungspfeilansicht
+• Übersetzungen aktualisiert

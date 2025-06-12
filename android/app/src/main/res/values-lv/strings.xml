@@ -56,13 +56,11 @@
     <string name="disconnect_usb_cable">Lai lietotu „CoMaps“, atvienojiet USB kabeli vai ievietojiet atmiņas karti.</string>
     <!-- Used in DownloadResources startup screen -->
     <string name="not_enough_free_space_on_sdcard">Lietotnes izmantošanai atbrīvojiet vietu ierīces krātuvē</string>
-    <string name="download_resources">Pirms sākt izmantot lietotni lejupielādējiet pasaules pārskata karti.
-\nTā ierīces krātuvē aizņems %s vietas.</string>
+    <string name="download_resources">Pirms sākt izmantot lietotni lejupielādējiet pasaules pārskata karti. \nTā ierīces krātuvē aizņems %s vietas.</string>
     <string name="download_resources_continue">Iet uz karti</string>
-    <string name="downloading_country_can_proceed">Lejupielādē „%s“. Tagad varat
-\niet uz karti.</string>
-    <string name="download_country_ask">Vai lejupielādēt „%s“?</string>
-    <string name="update_country_ask">Vai atjaunināt „%s“?</string>
+    <string name="downloading_country_can_proceed">Lejupielādē „%1$s (%2$s)“. Tagad varat \niet uz karti.</string>
+    <string name="download_country_ask">Vai lejupielādēt „%1$s“? (%2$s)</string>
+    <string name="update_country_ask">Vai atjaunināt „%1$s“? (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">Apturēt</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -108,8 +106,7 @@
     <!-- Error moving map files from one storage to another -->
     <string name="move_maps_error">Kļūda, pārvietojot kartes datnes</string>
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
-    <string name="wait_several_minutes">Tas var aizņemt vairākas minūtes.
-\nUzgaidiet…</string>
+    <string name="wait_several_minutes">Tas var aizņemt vairākas minūtes. \nUzgaidiet…</string>
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">Mērvienības</string>
     <!-- Detailed description of Measurement Units settings button -->
@@ -166,11 +163,7 @@
     <string name="description">Piezīmes</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Ar jums kopīgoja „Oranic Maps“ grāmatzīmes</string>
-    <string name="share_bookmarks_email_body">Sveiki!
-\n
-\nPielikumā ir grāmatzīmes. Lūdzu, atveriet tās „CoMaps“ lietotnē. Ja Jums tā nav instalēta, instalējiet to te: https://comaps.app/get?kmz
-\n
-\nBaudiet ceļošanu ar „Oranic Maps“!</string>
+    <string name="share_bookmarks_email_body">Sveiki! \n \nPielikumā ir grāmatzīmes. Lūdzu, atveriet tās „CoMaps“ lietotnē. Ja Jums tā nav instalēta, instalējiet to te: https://www.comaps.app/download/ \n \nBaudiet ceļošanu ar „Oranic Maps“!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Ielādē grāmatzīmes</string>
     <!-- Kmz file successful loading -->
@@ -178,12 +171,9 @@
     <!-- Kml file loading failed -->
     <string name="load_kmz_failed">Grāmatzīmes ielādēt neizdevās. Iespējams, datne ir bojāta.</string>
     <!-- Failed to recognize the format of a bookmarks or tracks file. -->
-    <string name="unknown_file_type">Lietotne neatpazīst datnes tipu:
-\n%1$s</string>
+    <string name="unknown_file_type">Lietotne neatpazīst datnes tipu: \n%1$s</string>
     <!-- Failed to open a bookmarks or tracks file in CoMaps. -->
-    <string name="failed_to_open_file">Neizdevās atvērt datni %1$s
-\n
-\n%2$s</string>
+    <string name="failed_to_open_file">Neizdevās atvērt datni %1$s \n \n%2$s</string>
     <!-- resource for context menu -->
     <string name="edit">Labot</string>
     <!-- Warning message when doing search around current position -->
@@ -193,7 +183,7 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Notiek kartes lejupielāde.</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Apskatiet manu atrašanās vietu „CoMaps“ lietotnē! %1$s vai %2$s Vai Jums nav nesaistes kartes? Lejupielādējiet to: https://comaps.app/get</string>
+    <string name="my_position_share_sms">Apskatiet manu atrašanās vietu „CoMaps“ lietotnē! %1$s vai %2$s Vai Jums nav nesaistes kartes? Lejupielādējiet to: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">Hei, apskatiet manu grāmatzīmi CoMaps kartē!</string>
     <!-- Subject for emailed position -->
@@ -422,7 +412,7 @@
     <string name="editor_time_allday">Visu dienu (24 stundas)</string>
     <string name="editor_time_open">Atvērts</string>
     <string name="editor_time_close">Slēgts</string>
-    <string name="editor_time_add_closed">Pievienot  laiku, kad nestrādā</string>
+    <string name="editor_time_add_closed">Pievienot laiku, kad nestrādā</string>
     <string name="editor_time_title">Darba laiks</string>
     <string name="editor_time_advanced">Paplašinātais režīms</string>
     <string name="editor_time_simple">Parastais režīms</string>
@@ -522,7 +512,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operators: %s</string>
     <string name="editor_category_unsuitable_title">Vai neatrodat atbilstošu kategoriju?</string>
-    <string name="editor_category_unsuitable_text">„CoMaps“ ļauj pievienot tikai vienkāršu punktu kategorijas, proti, nevarat pievienot pilsētas, ceļus, ezerus, ēku aprises u.tml. Šādas kategorijas lūdzam pievienot tiešā veidā <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lai uzzinātu, kā to izdarīt, sekojiet norādēm <a href="https://comaps.app/faq/editing/advanced-map-editing">rokasgrāmatā</a>.</string>
+    <string name="editor_category_unsuitable_text">„CoMaps“ ļauj pievienot tikai vienkāršu punktu kategorijas, proti, nevarat pievienot pilsētas, ceļus, ezerus, ēku aprises u.tml. Šādas kategorijas lūdzam pievienot tiešā veidā <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lai uzzinātu, kā to izdarīt, sekojiet norādēm <a href="https://www.comaps.app/support/advanced-map-editing/">rokasgrāmatā</a>.</string>
     <string name="downloader_no_downloaded_maps_title">Ierīcē nav lejupielādētu karšu</string>
     <string name="downloader_no_downloaded_maps_message">Lai darbotos nesaistes navigācija un meklēšana, lejupielādējiet kartes.</string>
     <string name="current_location_unknown_error_title">Pašreizējā vieta nav zināma.</string>
@@ -591,9 +581,7 @@
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">Vispārīgas atsauksmes</string>
     <string name="prefs_languages_information">Balss norādēm lietotne izmanto teksta pārveides runā sistēmu (TTS). Daudzas „Android“ ierīces izmanto „Google TTS“, ko varat lejupielādēt un atjaunināt „Google Play“ veikalā (https://play.google.com/store/apps/details?id=com.google.android.tts)</string>
-    <string name="prefs_languages_information_off">Dažām valodām nepieciešams instalēt runas sintezatoru vai papildu valodas paku, kas parasti atrodama lietotņu veikalā („Google Play“, „Galaxy Store“, „App Gallery“, „FDroid“).
-\nAtveriet ierīces iestatījumus → Valoda un ievade → Runa → Teksta pārveide runā.
-\nTe varat pārvaldīt runas sintēzes iestatījumus (piemēram, lejupielādēt valodas paku lietošanai nesaistē, kā arī varat nomainīt dzini teksta pārvēršanai runā.</string>
+    <string name="prefs_languages_information_off">Dažām valodām nepieciešams instalēt runas sintezatoru vai papildu valodas paku, kas parasti atrodama lietotņu veikalā („Google Play“, „Galaxy Store“, „App Gallery“, „FDroid“). \nAtveriet ierīces iestatījumus → Valoda un ievade → Runa → Teksta pārveide runā. \nTe varat pārvaldīt runas sintēzes iestatījumus (piemēram, lejupielādēt valodas paku lietošanai nesaistē, kā arī varat nomainīt dzini teksta pārvēršanai runā.</string>
     <string name="prefs_languages_information_off_link">Vairāk informācijas atradīsiet šajā pamācībā</string>
     <string name="transliteration_title">Transliterācija uz latīņu alfabētu</string>
     <string name="learn_more">Uzzināt vairāk</string>
@@ -659,8 +647,8 @@
     <string name="bookmarks_empty_list_title">Saraksts ir tukšs</string>
     <string name="bookmarks_empty_list_message">Lai pievienotu grāmatzīmi, sākumā spiediet uz vietas kartē, bet tad uz zvaigznītes ikonas</string>
     <string name="category_desc_more">…vairāk</string>
-    <string name="export_file">Eksportēt KMZ</string>
-    <string name="export_file_gpx">GPX eksportēšana</string>
+    <string name="export_file">Izgūt KMZ formātā</string>
+    <string name="export_file_gpx">Izgūt GPX formātā</string>
     <string name="delete_list">Dzēst sarakstu</string>
     <string name="public_access">Publiska pieeja</string>
     <string name="limited_access">Ierobežota pieeja</string>
@@ -818,7 +806,7 @@
     <string name="browser_not_available">Tīmekļa pārlūkprogramma nav pieejama</string>
     <string name="volume">Skaļums</string>
     <!-- Bookmark categories screen, button that opens share dialog to export all bookmarks and tracks -->
-    <string name="bookmarks_export">Eksportēt visas grāmatzīmes un ceļus</string>
+    <string name="bookmarks_export">Izgūt visus ceļus un grāmatzīmes</string>
     <!-- button in (app) TTS settings, to open the system TTS settings. -->
     <string name="pref_tts_open_system_settings">Runas sintēzes sistēmas iestatījumi</string>
     <!-- toast displayed when pressing the "Speech synthesis system settings" button, and the system settings aren't found. -->

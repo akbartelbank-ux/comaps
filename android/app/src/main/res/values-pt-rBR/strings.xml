@@ -9,7 +9,7 @@
     <string name="delete">Apagar</string>
     <string name="download_maps">Baixar mapas</string>
     <!-- Settings/Downloader - info for country when download fails -->
-    <string name="download_has_failed">O download falhou, toque para tentar de novo.</string>
+    <string name="download_has_failed">O download falhou. Toque para tentar de novo.</string>
     <!-- Settings/Downloader - info for country which started downloading -->
     <string name="downloading">Baixando…</string>
     <!-- Choose measurement on first launch alert - choose metric system button -->
@@ -36,11 +36,11 @@
     <string name="try_again">Tentar novamente</string>
     <string name="about_menu_title">Sobre o CoMaps</string>
     <!-- Text in About screen -->
-    <string name="about_headline">Grátis para todos, feito com amor</string>
+    <string name="about_headline">Projeto aberto impulsionado pela comunidade</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_1">• Sem anúncios, rastreamento ou coleta de dados</string>
+    <string name="about_proposition_1">• Fácil de usar e elegante</string>
     <!-- Text in About screen -->
-    <string name="about_proposition_2">• Sem consumo de bateria, funciona off-line</string>
+    <string name="about_proposition_2">• Focado na privacidade e sem anúncios</string>
     <!-- The button that opens system location settings -->
     <string name="location_settings">Configurações de localização</string>
     <string name="close">Fechar</string>
@@ -50,13 +50,11 @@
     <string name="disconnect_usb_cable">Por favor desconecte o cabo USB ou insira um cartão de memória para utilizar o CoMaps</string>
     <!-- Used in DownloadResources startup screen -->
     <string name="not_enough_free_space_on_sdcard">Por favor libere primeiro algum espaço no cartão SD/armazenamento USB para utilizar o app</string>
-    <string name="download_resources">Antes de começar, vamos baixar a visão geral mundial para o seu dispositivo.
-\nÉ necessário %s de armazenamento.</string>
+    <string name="download_resources">Antes de começar, vamos baixar a visão geral mundial para o seu dispositivo. \nÉ necessário %s de armazenamento.</string>
     <string name="download_resources_continue">Ir para o mapa</string>
-    <string name="downloading_country_can_proceed">Baixando %s. Você pode
-\ncontinuar para o mapa agora.</string>
-    <string name="download_country_ask">Baixar %s?</string>
-    <string name="update_country_ask">Atualizar %s?</string>
+    <string name="downloading_country_can_proceed">Baixando %1$s (%2$s). Você pode \ncontinuar para o mapa agora.</string>
+    <string name="download_country_ask">Baixar %1$s? (%2$s)</string>
+    <string name="update_country_ask">Atualizar %1$s? (%2$s)</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
     <string name="pause">Pausar</string>
     <!-- REMOVE THIS STRING AFTER REFACTORING -->
@@ -84,7 +82,7 @@
     <!-- Header of settings activity where user defines storage path -->
     <string name="maps_storage">Salvar mapas para</string>
     <!-- Detailed description of Maps Storage settings button -->
-    <string name="maps_storage_summary">Selecione o local para onde os mapas devem ser baixados</string>
+    <string name="maps_storage_summary">Selecione o local para onde os mapas devem ser baixados.</string>
     <!-- E.g. "Downloaded maps: 500Mb" in Maps Storage settings -->
     <string name="maps_storage_downloaded">Mapas</string>
     <!-- Internal storage type in Maps Storage settings (not accessible by the user) -->
@@ -102,8 +100,7 @@
     <!-- Error moving map files from one storage to another -->
     <string name="move_maps_error">Erro ao mover arquivos de mapas</string>
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
-    <string name="wait_several_minutes">Isto pode demorar alguns minutos.
-\nPor favor aguarde…</string>
+    <string name="wait_several_minutes">Isto pode demorar alguns minutos. \nPor favor aguarde…</string>
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">Unidades de medida</string>
     <!-- Detailed description of Measurement Units settings button -->
@@ -160,11 +157,7 @@
     <string name="description">Anotações</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Favoritos do CoMaps foram compartilhados com você</string>
-    <string name="share_bookmarks_email_body">Olá!
-\n
-\nSegue em anexo meus favoritos do app CoMaps. Se tiver instalado o CoMaps, pode abri-los agora. Caso não tenha, baixe o app para o seu dispositivo iOS ou Android via o link https://comaps.app/get?kmz
-\n
-\nDisfrute viajar com o CoMaps!</string>
+    <string name="share_bookmarks_email_body">Olá! \n \nSegue em anexo meus favoritos do app CoMaps. Se tiver instalado o CoMaps, pode abri-los agora. Caso não tenha, baixe o app para o seu dispositivo iOS ou Android via o link https://www.comaps.app/download/ \n \nDisfrute viajar com o CoMaps!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Carregando favoritos</string>
     <!-- Kmz file successful loading -->
@@ -172,12 +165,9 @@
     <!-- Kml file loading failed -->
     <string name="load_kmz_failed">Falha no envio dos favoritos. O arquivo pode estar corrompido ou com defeito.</string>
     <!-- Failed to recognize the format of a bookmarks or tracks file. -->
-    <string name="unknown_file_type">O tipo de arquivo não é reconhecido pelo aplicativo:
-\n%1$s</string>
+    <string name="unknown_file_type">O tipo de arquivo não é reconhecido pelo aplicativo: \n%1$s</string>
     <!-- Failed to open a bookmarks or tracks file in CoMaps. -->
-    <string name="failed_to_open_file">Falha ao abrir o arquivo %1$s
-\n
-\n%2$s</string>
+    <string name="failed_to_open_file">Falha ao abrir o arquivo %1$s \n \n%2$s</string>
     <!-- resource for context menu -->
     <string name="edit">Editar</string>
     <!-- Warning message when doing search around current position -->
@@ -187,17 +177,13 @@
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">O download do país está atualmente em progresso.</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Veja onde estou agora. Abra o link: %1$s ou %2$s Não tem mapas offline instalados? Baixe aqui: https://comaps.app/get</string>
+    <string name="my_position_share_sms">Veja onde estou agora. Abra o link: %1$s ou %2$s Não tem mapas offline instalados? Baixe aqui: https://www.comaps.app/download/</string>
     <!-- Subject for emailed bookmark -->
     <string name="bookmark_share_email_subject">Veja o meu marcador no mapa do CoMaps!</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Veja no mapa a minha localização atual via CoMaps!</string>
     <!-- Share my position using EMail, %1$@ is om:// and %2$@ is https://comaps.app link WITHOUT NAME -->
-    <string name="my_position_share_email">Olá,
-\n
-\nEstou aqui agora: %1$s. Clique neste link %2$s ou neste %3$s para ver o local no mapa.
-\n
-\nObrigado.</string>
+    <string name="my_position_share_email">Olá, \n \nEstou aqui agora: %1$s. Clique neste link %2$s ou neste %3$s para ver o local no mapa. \n \nObrigado.</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
     <string name="share">Compartilhar</string>
     <!-- Share by email button text, also used in editor and About. -->
@@ -289,7 +275,7 @@
     <!-- Item in context menu. -->
     <string name="downloader_update_map">Atualizar mapa</string>
     <!-- Preference text -->
-    <string name="pref_use_google_play">Determine rapidamente sua localização aproximada via Bluetooth, WiFi ou rede móvel</string>
+    <string name="pref_use_google_play">Um serviço proprietário que combina GPS, Wi-Fi, redes móveis etc. para determinar sua localização com mais precisão. Ele pode se conectar aos servidores do Google.</string>
     <!-- Preference title -->
     <!-- Preference description -->
     <!-- Text for routing error dialog -->
@@ -381,8 +367,8 @@
     <string name="read_in_wikipedia">Wikipédia</string>
     <string name="p2p_your_location">Localização atual</string>
     <string name="p2p_start">Iniciar</string>
-    <string name="p2p_from_here">De</string>
-    <string name="p2p_to_here">Para</string>
+    <string name="p2p_from_here">Rota de</string>
+    <string name="p2p_to_here">Rota para</string>
     <string name="p2p_only_from_current">Só é possível navegar a partir da sua localização atual.</string>
     <string name="p2p_reroute_from_current">Deseja planejar uma rota a partir da sua localização atual?</string>
     <!-- Edit open hours/set time and minutes dialog -->
@@ -453,8 +439,7 @@
     <!-- Text in About and OSM Login screens. First %@ is replaced by a local, human readable date. -->
     <string name="osm_presentation">Dados do OpenStreetMap criados pela comunidade a partir de %s. Saiba mais sobre como editar e atualizar o mapa em OpenStreetMap.org</string>
     <!-- OSM explanation on Android login screen -->
-    <string name="login_osm_presentation">O OpenStreetMap (OSM) é um projeto comunitário aberto para construir um mapa gratuito. O OSM é a principal fonte de dados de mapas do CoMaps e funciona de forma semelhante à Wikipédia. Você pode adicionar ou editar lugares e eles ficam disponíveis para milhões de usuários no mundo todo.
-\nJunte-se à comunidade e ajude a criar um mapa melhor para todos!</string>
+    <string name="login_osm_presentation">O OpenStreetMap (OSM) é um projeto comunitário aberto para construir um mapa gratuito. O OSM é a principal fonte de dados de mapas do CoMaps e funciona de forma semelhante à Wikipédia. Você pode adicionar ou editar lugares e eles ficam disponíveis para milhões de usuários no mundo todo. \nJunte-se à comunidade e ajude a criar um mapa melhor para todos!</string>
     <string name="login_to_make_edits_visible">Crie uma conta no OpenStreetMap ou faça login para publicar suas edições de mapas para o mundo.</string>
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%1$d de %2$d</string>
@@ -474,7 +459,7 @@
     <string name="editor_osm_history">Seu histórico de edição</string>
     <string name="editor_osm_notes">Suas notas de dados do mapa</string>
     <string name="editor_category_unsuitable_title">Você não encontra uma categoria adequada?</string>
-    <string name="editor_category_unsuitable_text">O CoMaps permite que você adicione apenas categorias de pontos simples, o que significa que não há cidades, estradas, lagos, contornos de edifícios etc. Por favor, adicione essas categorias diretamente no <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consulte nosso <a href="https://comaps.app/faq/editing/advanced-map-editing">guia</a> para obter instruções detalhadas passo a passo.</string>
+    <string name="editor_category_unsuitable_text">O CoMaps permite que você adicione apenas categorias de pontos simples, o que significa que não há cidades, estradas, lagos, contornos de edifícios etc. Por favor, adicione essas categorias diretamente no <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consulte nosso <a href="https://www.comaps.app/support/advanced-map-editing/">guia</a> para obter instruções detalhadas passo a passo.</string>
     <string name="downloader_no_downloaded_maps_title">Você não fez o download de nenhum mapa</string>
     <string name="downloader_no_downloaded_maps_message">Baixe mapas para pesquisar locais e usar navegação offline.</string>
     <string name="current_location_unknown_error_title">A localização atual é desconhecida.</string>
@@ -553,7 +538,7 @@
     <!-- Alert to ask user relogin to OpenStreetMap with OAuth2 flow after OAuth1 authentication is deprecated. -->
     <string name="alert_reauth_message">Faça login no OpenStreetMap para carregar automaticamente todas as edições de mapas que você fizer. Saiba mais <a href="https://github.com/organicmaps/organicmaps/issues/6144">aqui</a>.</string>
     <string name="dialog_error_storage_title">Problema de acesso ao armazenamento</string>
-    <string name="dialog_error_storage_message">O armazenamento externo não está disponível, é provável que o cartão SD tenha sido removido, danificado ou o sistema de arquivo seja apenas para leitura. Verifique e entre em contato conosco em support\@comaps.app</string>
+    <string name="dialog_error_storage_message">O armazenamento externo não está disponível, é provável que o cartão SD tenha sido removido, danificado ou o sistema de arquivo seja apenas para leitura. Verifique e entre em contato conosco em support@comaps.app</string>
     <string name="setting_emulate_bad_storage">Emular memória ruim</string>
     <string name="core_entrance">Entrada</string>
     <string name="error_enter_correct_name">Por favor, digite um nome correto</string>
@@ -563,6 +548,7 @@
     <string name="bookmark_lists_show_all">Exibir tudo</string>
     <plurals name="bookmarks_places">
         <item quantity="one">%d favorito</item>
+        <item quantity="many">%d favoritos</item>
         <item quantity="other">%d favoritos</item>
     </plurals>
     <string name="bookmarks_create_new_group">Criar nova lista</string>
@@ -581,11 +567,13 @@
     <string name="profile">Perfil do OpenStreetMap</string>
     <plurals name="bookmarks_detect_message">
         <item quantity="one">%d arquivo foi encontrado. Você vai ver depois da conversão.</item>
+        <item quantity="many">%d arquivos foram encontrados. Você os verá depois da conversão.</item>
         <item quantity="other">%d arquivos foram encontrados. Você os verá depois da conversão.</item>
     </plurals>
     <string name="restore">Restaurar</string>
     <plurals name="tracks">
         <item quantity="one">%d trilha</item>
+        <item quantity="many">%d trilhas</item>
         <item quantity="other">%d trilhas</item>
     </plurals>
     <string name="privacy_policy">Política de privacidade</string>
@@ -703,7 +691,7 @@
     <!-- A preference title; keep short! -->
     <string name="enable_show_on_lock_screen">Mostrar na tela de bloqueio</string>
     <!-- Description in preferences -->
-    <string name="enable_show_on_lock_screen_description">Quando ativado, você não precisará debloquear seu dispositivo toda vez que o aplicativo estiver funcionando</string>
+    <string name="enable_show_on_lock_screen_description">Quando ativado, você não precisará desbloquear seu dispositivo toda vez que o aplicativo estiver funcionando.</string>
     <!-- Current language of the map! -->
     <string name="change_map_locale">Idioma do mapa</string>
     <!-- OpenStreetMap text on splash screen -->
@@ -783,14 +771,100 @@
     <!-- Message for the toast when saving the track recording is finished but nothing to save. -->
     <string name="track_recording_toast_nothing_to_save">A trilha está vazia - não há nada para salvar</string>
     <!-- Error message when there are no File Manager apps installed to select a folder when importing Bookmarks and Tracks -->
-    <string name="error_no_file_manager_app">Não é possível exibir a caixa de diálogo de seleção de pastas porque nenhum aplicativo adequado está instalado no seu dispositivo. Instale um aplicativo gerenciador de arquivos e tente novamente</string>
+    <string name="error_no_file_manager_app">Não é possível exibir a caixa de diálogo de seleção de pastas porque nenhum aplicativo adequado está instalado no seu dispositivo. Instale um aplicativo gerenciador de arquivos e tente novamente.</string>
     <string name="choose_color">Escolher cor</string>
     <string name="edit_track">Editar trilha</string>
     <string name="uri_open_location_failed">Nenhum aplicativo instalado que possa abrir o local</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Automático na navegação</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
-    <string name="about_proposition_3">• Rápido, minimalista, desenvolvido pela comunidade</string>
+    <string name="about_proposition_3">• Não precisa de conexão à internet, rápido e leve</string>
     <string name="drive_through">Drive-through</string>
     <string name="editor_operator">Operador</string>
+    <string name="mb">MB</string>
+    <string name="gb">GB</string>
+    <string name="editor_line_social_network">LINE</string>
+    <string name="pref_map_style_title">Modo noturno</string>
+    <string name="off">Desativado</string>
+    <string name="on">Ativado</string>
+    <string name="menu">Menu</string>
+    <string name="news">Notícias</string>
+    <string name="github">GitHub</string>
+    <string name="telegram">Telegram</string>
+    <string name="matrix">[Matrix]</string>
+    <string name="about_developed_by_enthusiasts">Totalmente de código aberto, sem fins lucrativos, com processos de tomada de decisões e finanças transparentes.</string>
+    <string name="limited_accuracy">Precisão limitada</string>
+    <string name="pref_tts_street_names_title">Anunciar nomes de ruas</string>
+    <string name="faq">Perguntas frequentes</string>
+    <string name="bluesky">Bluesky</string>
+    <string name="openstreetmap">OpenStreetMap</string>
+    <string name="already_donated">Já doei</string>
+    <string name="remind_me_later">Lembre-me mais tarde</string>
+    <string name="mastodon">Mastodon</string>
+    <string name="facebook">Facebook</string>
+    <string name="twitter">X (Twitter)</string>
+    <string name="instagram">Instagram</string>
+    <string name="vk">VK</string>
+    <string name="app_site_url">https://comaps.app/pt-BR/</string>
+    <string name="dialog_routing_change_intermediate">Não foi possível localizar o ponto intermediário.</string>
+    <string name="editor_time_from">De</string>
+    <string name="how_to_support_us">Apoie o projeto</string>
+    <string name="google_play_services">Serviço de localização integrada do Google</string>
+    <string name="editor_time_title">Horário de funcionamento</string>
+    <string name="support_organic_maps">Apoie o CoMaps</string>
+    <string name="long_tap_toast">Dê um toque longo no mapa novamente para ver a interface</string>
+    <string name="editor_time_add">Adicionar horário</string>
+    <string name="editor_time_open">Aberto</string>
+    <string name="editor_time_close">Fechado</string>
+    <string name="editor_time_advanced">Modo avançado</string>
+    <string name="editor_time_simple">Modo simples</string>
+    <string name="editor_hours_closed">Horas sem funcionamento</string>
+    <string name="editor_example_values">Valores de exemplo</string>
+    <string name="editor_time_to">Para</string>
+    <string name="layers_title">Estilos e camadas de mapas</string>
+    <string name="export_file">Exportar KMZ</string>
+    <string name="export_file_gpx">Exportar GPX</string>
+    <string name="elevation_profile_descent">Descida</string>
+    <string name="elevation_profile_difficulty">Dificuldade</string>
+    <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Pt:Sobre_o_OpenStreetMap</string>
+    <string name="editor_focus_map_on_location">Mova o mapa para colocar a cruz na localização da empresa ou do local.</string>
+    <string name="pref_left_button_disable">Desabilitar</string>
+    <string name="saved">Salvo</string>
+    <string name="privacy">Privacidade</string>
+    <string name="pref_tts_speedcams_auto">Avisar se exceder limite de velocidade</string>
+    <string name="telegram_url">https://t.me/CoMapsApp/</string>
+    <string name="elevation_profile_ascent">Subida</string>
+    <string name="editor_other_info">Nota para os voluntários do OpenStreetMap (opcional)</string>
+    <string name="building">Edifício</string>
+    <string name="level">Andar</string>
+    <string name="editor_default_language_hint">Como escrito na língua local</string>
+    <string name="navigation_stop_button">Parar</string>
+    <string name="network">Rede: %s</string>
+    <string name="by_name">Por nome</string>
+    <string name="comma_separated_pair">%1$s, %2$s</string>
+    <string name="clear_the_search">Limpar a pesquisa</string>
+    <string name="zoom_out">Diminuir o zoom</string>
+    <string name="volume">Volume</string>
+    <string name="pref_left_button_title">Configuração do botão esquerdo</string>
+    <string name="error_enter_correct_facebook_page">Insira um endereço da web, conta ou nome de página válidos do Facebook</string>
+    <string name="error_enter_correct_line_page">Insira um ID de LINE ou endereço da web válido</string>
+    <string name="social_media">Redes sociais</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="editor_add_phone">Adicionar telefone</string>
+    <string name="outdoor_seating">Assentos ao ar livre</string>
+    <string name="capacity">Capacidade: %s</string>
+    <string name="editor_correct_mistake">Corrigir erro</string>
+    <string name="editor_add_select_location">Selecione a localização</string>
+    <string name="not_signed_in">Não conectado</string>
+    <string name="level_value_generic">Andar: %s</string>
+    <string name="editor_note_hint">Descreva erros no mapa ou coisas que não podem ser editadas com CoMaps</string>
+    <string name="operator">Operador: %s</string>
+    <string name="error_enter_correct_instagram_page">Insira um nome de usuário válido do Instagram ou endereço da web</string>
+    <string name="error_enter_correct_twitter_page">Digite um nome de usuário válido do Twitter ou endereço da web</string>
+    <string name="error_enter_correct_vk_page">Digite um nome de usuário ou endereço da web válido do VK</string>
+    <string name="error_enter_correct_fediverse_page">Digite um nome de usuário ou endereço da web válido do Mastodon</string>
+    <string name="error_enter_correct_bluesky_page">Digite um nome de usuário ou endereço da web válido do Bluesky</string>
+    <string name="prefs_languages_information_off">Para alguns idiomas, você precisará instalar um sintetizador de voz ou um pacote de idiomas adicional da loja de aplicativos (Google Play, Galaxy Store, App Gallery, FDroid).\nAbra as configurações do seu dispositivo → Idioma e entrada → Fala → Saída de texto para fala.\nAqui, você pode gerenciar as configurações de síntese de voz (por exemplo, baixar o pacote de idiomas para uso offline) e selecionar outro mecanismo de conversão de texto para fala.</string>
+    <string name="codeberg">Codeberg</string>
+    <string name="instagram_url">https://www.instagram.com/comapscommunity/</string>
 </resources>
