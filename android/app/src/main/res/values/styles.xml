@@ -61,6 +61,12 @@
     <item name="android:textColor">?accentButtonTextColor</item>
   </style>
 
+  <style name="MwmWidget.Button.Tinted">
+    <item name="android:background">@drawable/button_editor_light</item>
+    <item name="backgroundTint">@null</item>
+    <item name="android:textColor">@color/text_dark</item>
+  </style>
+
   <style name="MwmWidget.Button.StackedButtonsDialog">
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">@dimen/margin_double_plus</item>
