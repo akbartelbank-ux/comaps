@@ -602,6 +602,8 @@ public:
   url_scheme::InAppFeatureHighlightRequest GetInAppFeatureHighlightRequest() const;
 
   using FeatureMatcher = std::function<bool(FeatureType & ft)>;
+  
+  void SetInvertZoomEnabled(bool enabled) const;
 
 private:
   /// @returns true if command was handled by editor.

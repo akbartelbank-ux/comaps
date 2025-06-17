@@ -1885,6 +1885,12 @@ ms::LatLon Framework::GetParsedCenterLatLon() const
   return m_parsedMapApi.GetCenterLatLon();
 }
 
+void Framework::SetInvertZoomEnabled(bool enabled) const
+{
+  if (m_drapeEngine != NULL)
+    m_drapeEngine->SetInvertZoomEnabled(enabled);
+}
+
 url_scheme::InAppFeatureHighlightRequest Framework::GetInAppFeatureHighlightRequest() const
 {
   return m_parsedMapApi.GetInAppFeatureHighlightRequest();

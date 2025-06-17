@@ -200,6 +200,8 @@ public:
   void BlockTapEvents(bool block);
 
   void SetKineticScrollEnabled(bool enabled);
+  
+  void SetInvertZoomEnabled(bool enabled);
 
   void SetMapLangIndex(int8_t mapLangIndex);
 
@@ -290,6 +292,7 @@ private:
 
   bool m_choosePositionMode = false;
   bool m_kineticScrollEnabled = true;
+  bool m_invertZoomEnabled = false;
 
   std::atomic<dp::DrapeID> m_drapeIdGenerator = 0;
 

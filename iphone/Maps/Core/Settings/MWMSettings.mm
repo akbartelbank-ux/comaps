@@ -10,6 +10,7 @@ namespace
 {
 char const * kAutoDownloadEnabledKey = "AutoDownloadEnabled";
 char const * kZoomButtonsEnabledKey = "ZoomButtonsEnabled";
+char const * kInvertZoomEnabledKey = "InvertZoomEnabled";
 char const * kCompassCalibrationEnabledKey = "CompassCalibrationEnabled";
 char const * kRoutingDisclaimerApprovedKey = "IsDisclaimerApproved";
 
@@ -60,6 +61,19 @@ NSString * const kUDFileLoggingEnabledKey = @"FileLoggingEnabledKey";
 {
   settings::Set(kZoomButtonsEnabledKey, static_cast<bool>(zoomButtonsEnabled));
   [MWMMapViewControlsManager manager].zoomHidden = !zoomButtonsEnabled;
+}
+
++ (BOOL)invertZoomEnabled
+{
+  bool enabled = false;
+  UNUSED_VALUE(settings::Get(kInvertZoomEnabledKey, enabled));
+  return enabled;
+}
+
++ (void)setInvertZoomEnabled:(BOOL)invertZoomEnabled
+{
+  settings::Set(kInvertZoomEnabledKey, static_cast<bool>(invertZoomEnabled));
+  [MWMMapViewControlsManager manager].invertZoom = invertZoomEnabled;
 }
 
 + (BOOL)compassCalibrationEnabled

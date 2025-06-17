@@ -18,6 +18,7 @@ static NSString * const kUDDidShowICloudSynchronizationEnablingAlert = @"kUDDidS
 
 @property(weak, nonatomic) IBOutlet SettingsTableViewLinkCell *unitsCell;
 @property(weak, nonatomic) IBOutlet SettingsTableViewSwitchCell *zoomButtonsCell;
+@property(weak, nonatomic) IBOutlet SettingsTableViewSwitchCell *invertZoomCell;
 @property(weak, nonatomic) IBOutlet SettingsTableViewSwitchCell *is3dCell;
 @property(weak, nonatomic) IBOutlet SettingsTableViewSwitchCell *autoDownloadCell;
 @property(weak, nonatomic) IBOutlet SettingsTableViewLinkCell *mobileInternetCell;
@@ -98,6 +99,8 @@ static NSString * const kUDDidShowICloudSynchronizationEnablingAlert = @"kUDDidS
   [self.unitsCell configWithTitle:L(@"measurement_units") info:units];
 
   [self.zoomButtonsCell configWithDelegate:self title:L(@"pref_zoom_title") isOn:[MWMSettings zoomButtonsEnabled]];
+
+  [self.invertZoomCell configWithDelegate:self title:L(@"pref_invert_zoom_title") isOn:[MWMSettings invertZoomEnabled]];
 
   bool on = true, _ = true;
   GetFramework().Load3dMode(_, on);
@@ -298,6 +301,8 @@ static NSString * const kUDDidShowICloudSynchronizationEnablingAlert = @"kUDDidS
 - (void)switchCell:(SettingsTableViewSwitchCell *)cell didChangeValue:(BOOL)value {
   if (cell == self.zoomButtonsCell) {
     [MWMSettings setZoomButtonsEnabled:value];
+  } else if (cell == self.invertZoomCell) {
+    [MWMSettings setInvertZoomEnabled:value];
   } else if (cell == self.is3dCell) {
     auto &f = GetFramework();
     bool _ = true, is3dBuildings = true;

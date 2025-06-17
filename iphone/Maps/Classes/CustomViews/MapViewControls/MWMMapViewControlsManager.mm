@@ -269,6 +269,11 @@ NSString *const kMapToCategorySelectorSegue = @"MapToCategorySelectorSegue";
   self.sideButtons.zoomHidden = zoomHidden;
 }
 
+- (void)setInvertZoom:(BOOL)invertZoom {
+  _invertZoom = invertZoom;
+  [self.ownerController setInvertZoomEnabled:invertZoom];
+}
+
 - (void)setSideButtonsHidden:(BOOL)sideButtonsHidden {
   _sideButtonsHidden = sideButtonsHidden;
   self.sideButtons.hidden = self.hidden || sideButtonsHidden;

@@ -441,6 +441,8 @@ NSString *const kSettingsSegue = @"Map2Settings";
     }
   }
   */
+  
+  [self setInvertZoomEnabled:[MWMSettings invertZoomEnabled]];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -936,6 +938,10 @@ NSString *const kSettingsSegue = @"Map2Settings";
 
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer {
   return YES;
+}
+
+- (void)setInvertZoomEnabled:(BOOL)isEnabled {
+  GetFramework().SetInvertZoomEnabled(isEnabled);
 }
 
 @end

@@ -402,6 +402,21 @@ private:
   bool m_enabled;
 };
 
+class SetInvertZoomEnabledMessage : public Message
+{
+public:
+  explicit SetInvertZoomEnabledMessage(bool enabled)
+    : m_enabled(enabled)
+  {}
+
+  Type GetType() const override { return Type::SetInvertZoomEnabled; }
+
+  bool IsEnabled() const { return m_enabled; }
+
+private:
+  bool m_enabled;
+};
+
 class SetAddNewPlaceModeMessage : public Message
 {
 public:

@@ -212,6 +212,7 @@
 "share_my_location" = "Share My Location";
 "prefs_group_route" = "Navigation";
 "pref_zoom_title" = "Zoom buttons";
+"pref_invert_zoom_title" = "Invert tap and drag zoom";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Appearance";

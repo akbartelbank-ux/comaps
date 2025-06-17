@@ -730,6 +730,15 @@ void DrapeEngine::SetKineticScrollEnabled(bool enabled)
                                   MessagePriority::Normal);
 }
 
+void DrapeEngine::SetInvertZoomEnabled(bool enabled)
+{
+  m_invertZoomEnabled = enabled;
+
+  m_threadCommutator->PostMessage(ThreadsCommutator::RenderThread,
+                                  make_unique_dp<SetInvertZoomEnabledMessage>(m_invertZoomEnabled),
+                                  MessagePriority::Normal);
+}
+
 void DrapeEngine::OnEnterForeground()
 {
   double const backgroundTime = base::Timer::LocalTime() - m_startBackgroundTime;

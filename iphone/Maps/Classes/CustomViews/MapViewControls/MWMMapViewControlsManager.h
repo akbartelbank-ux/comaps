@@ -15,6 +15,7 @@
 
 @property(nonatomic) BOOL hidden;
 @property(nonatomic) BOOL zoomHidden;
+@property(nonatomic) BOOL invertZoom;
 @property(nonatomic) BOOL sideButtonsHidden;
 @property(nonatomic) BOOL trafficButtonHidden;
 @property(nonatomic) MWMBottomMenuState menuState;

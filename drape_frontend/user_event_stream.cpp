@@ -1281,7 +1281,7 @@ void UserEventStream::UpdateDoubleTapAndHold(Touch const & touch)
   ASSERT_EQUAL(m_state, STATE_DOUBLE_TAP_HOLD, ());
   float const kPowerModifier = 10.0f;
   double const scaleFactor = exp(kPowerModifier * (touch.m_location.y - m_startDoubleTapAndHold.y) /
-                                 GetCurrentScreen().PixelRectIn3d().SizeY());
+                                 GetCurrentScreen().PixelRectIn3d().SizeY() * (m_invertZoomEnabled ? -1.0 : 1.0));
   m_startDoubleTapAndHold = touch.m_location;
 
   m2::PointD scaleCenter = m_startDragOrg;
@@ -1315,5 +1315,10 @@ void UserEventStream::SetKineticScrollEnabled(bool enabled)
   m_kineticTimer.Reset();
   if (!m_kineticScrollEnabled)
     m_scroller.Cancel();
+}
+
+void UserEventStream::SetInvertZoomEnabled(bool enabled)
+{
+  m_invertZoomEnabled = enabled;
 }
 }  // namespace df

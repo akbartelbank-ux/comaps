@@ -63,6 +63,7 @@ std::string DebugPrint(Message::Type msgType)
   case Message::Type::ClearGpsTrackPoints: return "ClearGpsTrackPoints";
   case Message::Type::ShowChoosePositionMark: return "ShowChoosePositionMark";
   case Message::Type::SetKineticScrollEnabled: return "SetKineticScrollEnabled";
+  case Message::Type::SetInvertZoomEnabled: return "SetInvertZoomEnabled";
   case Message::Type::BlockTapEvents: return "BlockTapEvents";
   case Message::Type::OnEnterForeground: return "OnEnterForeground";
   case Message::Type::SetAddNewPlaceMode: return "SetAddNewPlaceMode";

@@ -48,6 +48,8 @@
 
 - (void)dismissPlacePage;
 
+- (void)setInvertZoomEnabled:(BOOL)isEnabled;
+
 @property(nonatomic, readonly) MWMMapViewControlsManager * _Nonnull controlsManager;
 @property(nonatomic, readonly) MWMMapDownloadDialog * _Nonnull downloadDialog;
 @property(nonatomic, readonly) BookmarksCoordinator * _Nonnull bookmarksCoordinator;

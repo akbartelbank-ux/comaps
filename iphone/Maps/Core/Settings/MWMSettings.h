@@ -10,6 +10,9 @@ NS_SWIFT_NAME(Settings)
 + (BOOL)zoomButtonsEnabled;
 + (void)setZoomButtonsEnabled:(BOOL)zoomButtonsEnabled;
 
++ (BOOL)invertZoomEnabled;
++ (void)setInvertZoomEnabled:(BOOL)invertZoomEnabled;
+
 + (BOOL)compassCalibrationEnabled;
 + (void)setCompassCalibrationEnabled:(BOOL)compassCalibrationEnabled;
 

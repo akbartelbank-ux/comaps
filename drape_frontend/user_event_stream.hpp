@@ -458,6 +458,8 @@ public:
 
   void SetKineticScrollEnabled(bool enabled);
 
+  void SetInvertZoomEnabled(bool enabled);
+
 #ifdef DEBUG
   static char const * BEGIN_DRAG;
   static char const * DRAG;
@@ -596,5 +598,7 @@ private:
   KineticScroller m_scroller;
   base::Timer m_kineticTimer;
   bool m_kineticScrollEnabled = true;
+
+  bool m_invertZoomEnabled = false;
 };
 }  // namespace df

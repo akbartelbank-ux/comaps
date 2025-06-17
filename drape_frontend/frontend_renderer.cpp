@@ -1039,6 +1039,13 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
       msg->InvokeFunctor();
       break;
     }
+      
+  case Message::Type::SetInvertZoomEnabled:
+    {
+      ref_ptr<SetInvertZoomEnabledMessage> msg = message;
+      m_userEventStream.SetInvertZoomEnabled(msg->IsEnabled());
+      break;
+    }
 
 #if defined(OMIM_OS_DESKTOP)
   case Message::Type::NotifyGraphicsReady:
