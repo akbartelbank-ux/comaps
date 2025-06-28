@@ -5846,7 +5846,7 @@ cs:Lékařská ordinace|Klinika|nemocnice
 da:Lægekontor|lægehus|klinik|hospital
 nl:Huisartsenpost|Kliniek|huisarts|ziekenhuis|dokter
 fi:Lääkärin vastaanotto|Klinikka|sairaala
-fr:Cabinet médical|docteur|hôpital|Médecin|Cabinet médical|Centre de santé|Maison de santé
+fr:Cabinet médical|docteur|hôpital|Médecin|Centre de santé|Maison de santé
 de:Arztpraxis|Klinik|Krankenhaus
 hi:3चिकित्सक
 hu:Rendelő|Klinika|orvosi rendelő|kórház
