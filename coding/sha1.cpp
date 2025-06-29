@@ -21,8 +21,13 @@ SHA1::Hash ExtractHash(boost::uuids::detail::sha1 & sha1)
 {
   boost::uuids::detail::sha1::digest_type digest;
   sha1.get_digest(digest);
-  for (auto & b : digest)
-    b = boost::core::byteswap(b);
+  for (auto & b : digest) {
+    #ifdef __MSVC__
+      b = _byteswap_uint64(b);
+    #else
+      b = __builtin_bswap64(b);
+    #endif
+  }
 
   SHA1::Hash result;
   static_assert(result.size() == sizeof(digest));

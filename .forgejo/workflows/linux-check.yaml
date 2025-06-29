@@ -60,6 +60,7 @@ jobs:
               ninja-build \
               libgl1-mesa-dev \
               libglvnd-dev \
+              libboost-dev \
               libharfbuzz-dev \
               libxrandr-dev \
               libxinerama-dev \

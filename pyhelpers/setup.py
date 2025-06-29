@@ -10,15 +10,10 @@ from contextlib import contextmanager
 from distutils import log
 from distutils.command.bdist import bdist
 from distutils.command.build import build
-from distutils.core import Command
 from distutils.dir_util import mkpath
 from distutils.file_util import copy_file
 from distutils.spawn import spawn, find_executable
-from distutils.sysconfig import (
-    get_config_var,
-    get_python_inc,
-    get_python_version,
-)
+from distutils.sysconfig import get_python_inc
 from distutils.version import LooseVersion
 from inspect import (
     getsourcefile,
@@ -133,8 +128,6 @@ inspect.findsource = findsource
 
 PYHELPERS_DIR = os.path.abspath(os.path.dirname(__file__))
 OMIM_ROOT = os.path.dirname(PYHELPERS_DIR)
-BOOST_ROOT = os.path.join(OMIM_ROOT, '3party', 'boost')
-BOOST_LIBRARYDIR = os.path.join(BOOST_ROOT, 'stage', 'lib')
 ORIGINAL_CWD = os.getcwd()
 
 
@@ -252,105 +245,6 @@ class InstallCommand(install, object):
         )
 
 
-class BuildBoostPythonCommand(Command, object):
-    user_options = [
-        (
-            'force',
-            'f',
-            'forcibly build boost_python library (ignore existence)',
-        ),
-        ('omim-builddir=', None, 'Path to omim build directory'),
-    ]
-    boolean_options = ['force']
-
-    def initialize_options(self):
-        self.force = None
-        self.omim_builddir = None
-
-    def finalize_options(self):
-        self.set_undefined_options(
-            'build', ('force', 'force'), ('omim_builddir', 'omim_builddir'),
-        )
-
-    def get_boost_python_libname(self):
-        return 'boost_python{}{}'.format(
-            sys.version_info.major, sys.version_info.minor
-        )
-
-    def get_boost_config_path(self):
-        return os.path.join(
-            self.omim_builddir,
-            'python{}-config.jam'.format(get_python_version()),
-        )
-
-    def configure_omim(self):
-        with chdir(OMIM_ROOT):
-            spawn(['./configure.sh'])
-
-    def create_boost_config(self):
-        mkpath(self.omim_builddir)
-        with open(self.get_boost_config_path(), 'w') as f:
-            f.write(
-                'using python : {} : {} : {} ;\n'.format(
-                    get_python_version(),
-                    sys.executable,
-                    get_python_inc(),
-                )
-            )
-
-    def get_boost_python_builddir(self):
-        return os.path.join(
-            self.omim_builddir,
-            'boost-build-python{}'.format(get_python_version()),
-        )
-
-    def clean(self):
-        with chdir(BOOST_ROOT):
-            spawn(
-                [
-                    './b2',
-                    '--user-config={}'.format(self.get_boost_config_path()),
-                    '--with-python',
-                    'python={}'.format(get_python_version()),
-                    '--build-dir={}'.format(self.get_boost_python_builddir()),
-                    '--clean',
-                ]
-            )
-
-    def build(self):
-        if os.path.exists(self.get_boost_python_builddir()):
-            self.clean()
-
-        with chdir(BOOST_ROOT):
-            spawn(
-                [
-                    './b2',
-                    '--user-config={}'.format(self.get_boost_config_path()),
-                    '--with-python',
-                    'python={}'.format(get_python_version()),
-                    '--build-dir={}'.format(self.get_boost_python_builddir()),
-                    'cxxflags="-fPIC"',
-                ]
-            )
-
-    def run(self):
-        lib_path = os.path.join(
-            BOOST_LIBRARYDIR, 'lib{}.a'.format(self.get_boost_python_libname())
-        )
-        if os.path.exists(lib_path) and not self.force:
-            log.info(
-                'Boost_python library `{}` for current '
-                'python version already present, skipping build'.format(
-                    lib_path
-                )
-            )
-            return
-
-        self.configure_omim()
-        self.create_boost_config()
-        self.build()
-
-
 class BuildOmimBindingCommand(build_ext, object):
     user_options = build_ext.user_options + [
         ('omim-builddir=', None, 'Path to omim build directory'),
@@ -405,7 +299,6 @@ class BuildOmimBindingCommand(build_ext, object):
         )
 
     def run(self):
-        self.run_command('build_boost_python')
         self.cmake_pybindings()
         super(BuildOmimBindingCommand, self).run()
 
@@ -533,7 +426,6 @@ def setup_omim_pybinding(
         cmdclass={
             'bdist': BdistCommand,
             'build': BuildCommand,
-            'build_boost_python': BuildBoostPythonCommand,
             'build_ext': BuildOmimBindingCommand,
             'egg_info': EggInfoCommand,
             'install': InstallCommand,

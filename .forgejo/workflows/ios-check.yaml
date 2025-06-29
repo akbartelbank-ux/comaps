@@ -52,6 +52,10 @@ jobs:
       cancel-in-progress: true
 
     steps:
+      - name: Install build tools and dependencies
+        run: |
+          brew install boost
+
       - name: Checkout sources
         uses: actions/checkout@v4
 

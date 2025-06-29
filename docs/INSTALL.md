@@ -34,7 +34,7 @@ cd comaps
 
 Install required packages (Ubuntu/Debian):
 ```bash
-sudo apt install build-essential cmake qt6-base-dev qt6-svg-dev qt6-positioning-dev libicu-dev libfreetype-dev libharfbuzz-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev optipng
+sudo apt install build-essential cmake qt6-base-dev qt6-svg-dev qt6-positioning-dev libboost-dev libicu-dev libfreetype-dev libharfbuzz-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev optipng
 ```
 
 Configure the repository (make sure you have a working C++ build environment):
@@ -93,7 +93,7 @@ xcode-select --install
 
 #### Homebrew packages
 ```bash
-brew install wget optipng cmake qt
+brew install wget optipng cmake qt boost
 ```
 
 #### Clone and configure repository

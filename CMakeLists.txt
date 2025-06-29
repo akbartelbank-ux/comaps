@@ -211,6 +211,7 @@ if (WITH_SYSTEM_PROVIDED_3PARTY)
 endif()
 
 find_package(ZLIB REQUIRED)
+find_package(Boost 1.76 REQUIRED)
 
 # Include 3party dependencies.
 add_subdirectory(3party)

@@ -85,6 +85,7 @@ jobs:
               libgl1-mesa-dev \
               libglvnd-dev \
               qt6-base-dev \
+              libboost-dev \
               libfreetype-dev \
               libharfbuzz-dev \
               libqt6svg6-dev \

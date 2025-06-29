@@ -32,13 +32,9 @@ set -euo pipefail
 
 echo "Configuring the repository for development."
 
-if [ ! -d 3party/boost/tools ]; then
+if [ ! -d 3party/glm/glm ]; then
   git submodule update --init --recursive --depth 1
 fi
-pushd 3party/boost/
-./bootstrap.sh
-./b2 headers
-popd
 
 if [ "$SKIP_MAP_DOWNLOAD" = false ]; then
   echo "Downloading world map..."

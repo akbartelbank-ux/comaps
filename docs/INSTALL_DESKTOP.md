@@ -27,6 +27,7 @@ sudo apt update && sudo apt install -y \
     python3 \
     qt6-base-dev \
     qt6-positioning-dev \
+    libboost-dev \
     libc++-dev \
     libfreetype-dev \
     libglvnd-dev \
@@ -70,6 +71,7 @@ sudo dnf install -y \
     clang \
     cmake \
     ninja-build \
+    boost-devel \
     freetype-devel \
     libicu-devel \
     libstdc++-devel \
@@ -87,6 +89,7 @@ sudo dnf install -y \
 ```bash
 sudo apk add \
     cmake \
+    boost-dev \
     freetype-dev \
     g++ \
     icu-dev \
@@ -102,7 +105,7 @@ sudo apk add \
 #### macOS
 
 ```bash
-brew install cmake ninja qt@6
+brew install boost cmake ninja qt@6
 ```
 
 ### Windows

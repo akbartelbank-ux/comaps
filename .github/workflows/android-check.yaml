@@ -59,6 +59,7 @@ jobs:
           qt6-positioning-dev \
           libqt6svg6-dev \
           optipng \
+          libboost-dev \
           libfreetype-dev \
           libharfbuzz-dev \
           libxrandr-dev \
