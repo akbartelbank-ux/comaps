@@ -117,8 +117,8 @@
 @secondary1: #FFD573;
 @tertiary: #FFFFFF;
 @residential: #FFFEFE;
-@pedestrian: #FFFAF5;
-@footway: #FFFAF5;
+@pedestrian: #FFFCFA;
+@footway: #FFFCFA;
 @cycleway: #8B8AFF;
 @construction: #B2B8C8;
 @track: #635730;
