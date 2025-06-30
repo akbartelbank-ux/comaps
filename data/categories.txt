@@ -573,7 +573,7 @@ cs:3Bankomat
 da:3Hæveautomat
 nl:3Geldautomaat
 fi:Pankkiautomaatti
-fr:DAB|Distributeur automatique de billets|GAB|Guichet automatique bancaire|argent|Distributeur de billets
+fr:DAB|Distributeur automatique de billets|GAB|Guichet automatique bancaire|argent
 de:3Geldautomat|4Bankautomat|7Bargeldautomat
 hi:3एटीएम|3स्वचालित गणक मशीन
 hu:4Pénzautomata
