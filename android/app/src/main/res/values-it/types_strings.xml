@@ -918,7 +918,7 @@
     <string name="type.railway.station.subway.rotterdam">Stazione metropolitana</string>
     <string name="type.railway.station.subway.samara">Stazione metropolitana</string>
     <string name="type.railway.station.subway.santiago">Stazione metropolitana</string>
-    <string name="type.railway.station.subway.santo_domingo">Stazione metropolitana</string>
+    <string name="type.railway.station.subway.santo_domingo">Stazione metropolitana di Santo Domingo</string>
     <string name="type.railway.station.subway.saopaulo">Stazione metropolitana</string>
     <string name="type.railway.station.subway.sapporo">Stazione metropolitana</string>
     <string name="type.railway.station.subway.sendai">Stazione metropolitana</string>
@@ -1401,4 +1401,5 @@
     <string name="type.sport.diving">Tuffi dalle grandi altezze</string>
     <string name="type.barrier.guard_rail">Barriera di contenimento</string>
     <string name="type.man_made.crane">Gru permanente</string>
+    <string name="type.railway.station.subway.qingdao">Stazione metropolitana</string>
 </resources>

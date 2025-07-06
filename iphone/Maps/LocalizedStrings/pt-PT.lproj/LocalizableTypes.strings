@@ -1,1 +1,10 @@
-
+"type.railway.station.subway.qingdao" = "Estação de metro";
+"type.railway.station.subway.shanghai" = "Estação de Metrô de Xangai";
+"type.railway.station.subway.tbilisi" = "Estação de Metro de Tiblíssi";
+"type.railway.station.subway.tehran" = "Estação de Metro de Teerão";
+"type.railway.station.subway.valencia" = "Estação de Metro de Valência";
+"type.railway.station.subway.vienna" = "Estação de Metro de Viena";
+"type.railway.station.subway.warszawa" = "Estação de Metro de Varsóvia";
+"type.railway.station.subway.washington" = "Estação de Metrô de Washington";
+"type.railway.station.subway.yerevan" = "Estação de Metrô de Erevã";
+"type.railway.station.subway" = "Estação de metro";
