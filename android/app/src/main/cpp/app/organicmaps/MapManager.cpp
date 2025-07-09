@@ -233,7 +233,7 @@ static void UpdateItem(JNIEnv * env, jobject item, storage::NodeAttrs const & at
   if (attrs.m_downloadingProgress.m_bytesTotal != 0)
   {
     auto const & progress = attrs.m_downloadingProgress;
-    percentage = progress.m_bytesDownloaded * kMaxProgress / progress.m_bytesTotal;
+    percentage = round((progress.m_bytesDownloaded * kMaxProgress / progress.m_bytesTotal) * 100) / 100;
   }
 
   env->SetFloatField(item, ciBuilder.m_Progress, percentage);
