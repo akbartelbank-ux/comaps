@@ -200,6 +200,7 @@
 "share_my_location" = "Jaga minu asukohta";
 "prefs_group_route" = "Tee juhatamine";
 "pref_zoom_title" = "Suuminupud";
+"pref_left_button_type" = "Left Main Button";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Välimus";
@@ -209,6 +210,9 @@
 
 /* Settings "Appearance" category: "Dark" title, should be consistent with the pref_appearance_title translation. */
 "pref_appearance_dark" = "Tume kujundus";
+
+/* Generic «Disabled» string */
+"disabled" = "Disabled";
 
 /* Generic «Off» string */
 "off" = "Väljas";
@@ -229,7 +233,10 @@
 "pref_map_3d_buildings_disabled_summary" = "3D-vaated lülitatakse energiasäästurežiimis välja";
 
 /* Settings «Route» category: «Tts enabled» title */
-"pref_tts_enable_title" = "Hääljuhised";
+"pref_tts_title" = "Hääljuhised";
+
+/* Settings «Route» category: «Tts enable» title */
+"pref_tts_enable_title" = "Enable Voice Instructions";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "Teata tänavanimesid";
@@ -538,7 +545,6 @@
 "osm_profile_register" = "Registreeru OpenStreetMapis";
 "osm_profile_verfied_changes" = "Kinnitatud muudatused";
 "osm_profile_view_edit_history" = "Vaata muudatuste ajalugu";
-"osm_profile_view_notes" = "View Notes";
 "osm_profile_logout" = "Logi OpenStreetMapi kasutajakonto välja";
 "osm_profile_delete" = "Kustuta OpenStreetMapi kasutajakonto";
 
@@ -736,7 +742,7 @@
 "start_from_my_position" = "Alusta kohast";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
+"saved" = "Salvestatud";
 
 /* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
 "alert_reauth_message_ios" = "Oma kaardimuudatuste automaatseks üleslaadimiseks palun logi sisse OpenStreetMappi. Lisateave";
@@ -1005,6 +1011,9 @@
 
 /* Message for the bug report alert. */
 "bugreport_alert_message" = "Kas soovid saata arendajatele veateate?\nMe toetume oma kasutajatele, kuna CoMaps ei kogu automaatselt mingit veateavet. Täname sind juba ette CoMapsi toetamise eest!";
+
+/* Title for the iCloud syncronization setting */
+"icloud_sync" = "iCloud Syncronization (Beta)";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "Luba iCloudi sünkroniseerimine";

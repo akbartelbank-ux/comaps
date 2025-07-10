@@ -241,7 +241,6 @@ area|z15-[natural=water][tunnel],
 {fill-opacity: 0.15;}
 
 area|z11-[natural=wetland],
-area|z11-[leisure=marina],
 area|z13-[leisure=swimming_pool],
 area|z16-[amenity=fountain],
 {fill-opacity: 1;}
@@ -334,9 +333,6 @@ line[waterway][tunnel]
 
 area|z10-[aeroway=aerodrome][aerodrome=international],
 area|z10-[aeroway=aerodrome],
-area|z14-[amenity=hospital],
-area|z14-[amenity=doctors],
-area|z14-[healthcare=laboratory],
 area|z14-[highway=pedestrian][area?],
 area|z14-[area:highway=pedestrian],
 area|z14-[highway=footway][area?],
@@ -344,67 +340,59 @@ area|z14-[area:highway=footway],
 area|z14-[area:highway=living_street],
 area|z14-[amenity=grave_yard],
 area|z14-[landuse=cemetery],
-area|z14-[amenity=university],
-area|z15-[landuse=garages],
-area|z15-[landuse=industrial],
-area|z15-[landuse=construction],
-area|z15-[landuse=churchyard],
-area|z15-[landuse=landfill],
-area|z15-[landuse=railway],
-area|z15-[landuse=quarry],
-area|z15-[leisure=pitch],
-area|z15-[leisure=stadium],
-area|z15-[leisure=track][area?],
 area|z15-[amenity=parking],
-area|z15-[amenity=kindergarten],
-area|z15-[amenity=college],
-area|z15-[amenity=school],
-area|z15-[landuse=education],
 area|z16-[public_transport=platform],
 area|z16-[railway=platform],
-area|z15-[leisure=playground],
 {fill-opacity: 1;}
+
+/* 7.1 Industrial */
+
+area|z13-[landuse=industrial],
+area|z13-[man_made=works],
+area|z13-[landuse=construction],
+area|z13-[landuse=landfill],
+area|z13-[amenity=waste_transfer_station],
+area|z13-[landuse=railway],
+area|z13-[landuse=quarry],
+area|z13-[power=plant],
+area|z13-[power=substation],
+area|z13-[power=generator],
+{fill-opacity: 1; fill-color: @industrial;}
+
+/* 7.2 Hospital */
+
+area|z13-[amenity=hospital],
+area|z13-[amenity=clinic],
+area|z15-[amenity=doctors],
+{fill-color: @hospital; fill-opacity: 1;}
+
+/* 7.3 University & Sport */
+
+area|z13-[amenity=university],
+area|z13-[amenity=college],
+area|z13-[amenity=school],
+area|z13-[amenity=kindergarten],
+area|z13-[amenity=childcare],
+area|z13-[landuse=education],
+{fill-color: @university; fill-opacity: 1;}
 
 area|z15-[amenity=university],
 {fill-opacity: 0.9;}
 
-/* 7.1 Industrial */
-
-area|z15-[landuse=industrial],
-area|z15-[landuse=construction],
-area|z15-[landuse=landfill],
-area|z15-[landuse=railway],
-area|z15-[landuse=quarry],
-area|z15-[landuse=garages],
-{fill-color: @industrial;}
-
-/* 7.2 Hospital */
-
-area|z14-[amenity=hospital],
-area|z14-[amenity=doctors]
-{fill-color: @hospital;}
-
-/* 7.3 University & Sport */
-
-area|z14-[amenity=university],
-area|z15-[amenity=college],
-area|z15-[amenity=school],
-area|z15-[amenity=kindergarten],
-area|z15-[landuse=education],
-{fill-color: @university;}
 
 area|z15-[leisure=pitch],
 area|z15-[leisure=track][area?],
-{fill-color: @sport2;}
+area|z15-[leisure=fitness_station],
+{fill-color: @sport2; fill-opacity: 1;}
 
 area|z15-[leisure=playground],
-{fill-color: @playground;}
+{fill-color: @playground; fill-opacity: 1;}
 
-area|z15-[leisure=stadium]
-{fill-color: @sport1;}
+area|z13-[leisure=stadium],
+{fill-color: @sport1; fill-opacity: 1;}
 
-area|z15-[leisure=sports_centre]
-{fill-color: @sport0;}
+area|z13-[leisure=sports_centre],
+{fill-color: @sport0; fill-opacity: 1;}
 
 area|z14-[piste:type=snow_park],
 {fill-color: @piste; fill-opacity: 0.2;}
@@ -445,11 +433,36 @@ area|z16-[railway=platform],
 
 /* Generic amenities */
 
-area|z14-[amenity=place_of_worship],
-area|z15-[tourism=camp_site],
-area|z15-[leisure=resort],
-area|z16-[amenity=police],
+/*
+Might be problematic as marina areas encompass both land and water,
+need to make sure that coastline water is rendered on top.
+area|z13-[leisure=marina],
+*/
+
+area|z13-[leisure=water_park],
+area|z13-[amenity=place_of_worship],
+area|z13-[landuse=religious],
+area|z13-[tourism=camp_site],
+area|z13-[emergency=mountain_rescue],
+area|z13-[leisure=resort],
+area|z13-[highway=services],
+area|z13-[highway=rest_area],
+area|z13-[landuse=garages],
+
+area|z15-[leisure=dog_park],
+area|z15-[amenity=police],
+area|z15-[amenity=courthouse],
+area|z15-[amenity=fire_station],
+area|z15-[amenity=recycling][recycling_type=centre],
+area|z15-[amenity=social_facility],
+area|z15-[amenity=marketplace],
+area|z15-[office=diplomatic],
+area|z15-[amenity=vehicle_inspection],
+area|z15-[amenity=car_wash],
+area|z15-[amenity=charging_station][motorcar?],
+area|z15-[amenity=fuel],
 {fill-opacity: 1; fill-color: @general_area;}
+
 
 /* 7.6 Airports */
 
@@ -472,14 +485,6 @@ area|z15-19[aeroway=aerodrome][aerodrome=international],
 area|z15-19[aeroway=aerodrome]
 {fill-color: @aerodrome5;}
 
-
-/* 7.7 Religion */
-
-area|z15[landuse=churchyard],
-{fill-color: @background0;}
-
-area|z16-[landuse=churchyard],
-{fill-color: @background1;}
 
 /* 7.8 Agricultural */
 area|z10-[landuse=farmland],

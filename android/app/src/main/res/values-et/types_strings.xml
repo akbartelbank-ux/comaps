@@ -592,7 +592,6 @@
     <string name="type.landuse.cemetery">Surnuaed</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Kristlik surnuaed</string>
-    <string name="type.landuse.churchyard">Kirikuaed</string>
     <string name="type.landuse.commercial">Ärimaa</string>
     <string name="type.landuse.construction">Ehitusala</string>
     <string name="type.landuse.education">Haridusasutuse maaala</string>
@@ -797,7 +796,6 @@
     <string name="type.power.plant.hydro">Hüdroelektrijaam</string>
     <string name="type.power.plant.solar">Päikeseelektrijaam</string>
     <string name="type.power.plant.wind">Tuuleelektrijaam</string>
-    <string name="type.power.station">Elektrijaam</string>
     <string name="type.power.substation">Alajaam</string>
     <!-- A tower or pylon carrying high voltage electricity cables. -->
     <string name="type.power.tower">Kõrgepingemast</string>

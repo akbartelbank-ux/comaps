@@ -672,7 +672,7 @@
 
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
 "type.landuse.cemetery.christian" = "Cementerio cristiano";
-"type.landuse.churchyard" = "Camposanto";
+"type.landuse.religious" = "Religious Land";
 "type.landuse.commercial" = "Zona comercial";
 "type.landuse.construction" = "Construcción";
 "type.landuse.education" = "Instalaciones educativas";
@@ -891,7 +891,6 @@
 "type.power.plant.hydro" = "Planta de energía hidroeléctrica";
 "type.power.plant.solar" = "Planta de energía solar";
 "type.power.plant.wind" = "Planta eólica";
-"type.power.station" = "Estación eléctrica";
 "type.power.substation" = "Subestación eléctrica";
 
 /* A tower or pylon carrying high voltage electricity cables. */

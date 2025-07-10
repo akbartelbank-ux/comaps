@@ -619,7 +619,7 @@
 "type.junction.roundabout" = "Rotonda";
 "type.landuse.cemetery" = "Cemiterio";
 "type.landuse.cemetery.christian" = "Cemiterio cristián";
-"type.landuse.churchyard" = "Camposanto";
+"type.landuse.religious" = "Religious Land";
 "type.landuse.commercial" = "Zona comercial";
 "type.landuse.construction" = "Construción";
 "type.landuse.education" = "Instalacións educativas";
@@ -799,7 +799,6 @@
 "type.power.plant.hydro" = "Planta de enerxía hidroeléctrica";
 "type.power.plant.solar" = "Planta de enerxía solar";
 "type.power.plant.wind" = "Planta eólica";
-"type.power.station" = "Estación eléctrica";
 "type.power.substation" = "Subestación eléctrica";
 "type.power.tower" = "Torre eléctrica";
 "type.power.pole" = "Poste eléctrico";

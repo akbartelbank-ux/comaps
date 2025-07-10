@@ -190,7 +190,7 @@
 "done" = "تم";
 
 /* Prints version number in About dialog */
-"version" = "إصدار الخرائط العضوية: %@";
+"version" = "إصدار CoMaps: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "المسارات";
@@ -200,6 +200,7 @@
 "share_my_location" = "مشاركة موقعي";
 "prefs_group_route" = "الملاحة";
 "pref_zoom_title" = "أزرار التكبير والتصغير";
+"pref_left_button_type" = "Left Main Button";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "المظهر";
@@ -209,6 +210,9 @@
 
 /* Settings "Appearance" category: "Dark" title, should be consistent with the pref_appearance_title translation. */
 "pref_appearance_dark" = "داكن";
+
+/* Generic «Disabled» string */
+"disabled" = "Disabled";
 
 /* Generic «Off» string */
 "off" = "تعطيل";
@@ -229,7 +233,10 @@
 "pref_map_3d_buildings_disabled_summary" = "يتم إيقاف تشغيل المباني ثلاثية الأبعاد في وضع توفير الطاقة";
 
 /* Settings «Route» category: «Tts enabled» title */
-"pref_tts_enable_title" = "تعليمات صوتية";
+"pref_tts_title" = "تعليمات صوتية";
+
+/* Settings «Route» category: «Tts enable» title */
+"pref_tts_enable_title" = "Enable Voice Instructions";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "أعلن أسماء الشوارع";
@@ -528,7 +535,6 @@
 /* OpenStreetMap Profile */
 "osm_profile" = "ملف الشخصي على خريطة الشارع المفتوحة";
 "osm_profile_promt" = "أنشئ حساباً على OpenStreetMap أو سجّل الدخول لنشر تعديلاتك على الخريطة للعالم.";
-"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is a community project to build a free and open map. It's the main source of map data in CoMaps and works similar to Wikipedia. You can add or edit places and they become available to millions of users all over the World.\nJoin the community and help to make a better map for everyone!";
 "osm_profile_login" = "تسجيل الدخول الى OpenStreetMap";
 "osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
 "osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
@@ -537,8 +543,6 @@
 "osm_profile_register_promt" = "ليس لديك حساب في خريطة الشارع المفتوحة؟";
 "osm_profile_register" = "التسجيل في خريطة الشارع المفتوحة";
 "osm_profile_verfied_changes" = "التعديلات التي تم التحقق منها";
-"osm_profile_view_edit_history" = "View Edit History";
-"osm_profile_view_notes" = "View Notes";
 "osm_profile_logout" = "Logout of OpenStreetMap account";
 "osm_profile_delete" = "Delete OpenStreetMap account";
 
@@ -1006,6 +1010,9 @@
 /* Message for the bug report alert. */
 "bugreport_alert_message" = "هل ترغب في إرسال تقرير عن الأخطاء إلى المطورين؟\nنحن نعتمد على مستخدمينا لأن تطبيق CoMaps لا يجمع أي معلومات عن الأخطاء تلقائيًا. شكرًا لك مقدمًا على دعم CoMaps!";
 
+/* Title for the iCloud syncronization setting */
+"icloud_sync" = "iCloud Syncronization (Beta)";
+
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "تمكين مزامنة iCloud";
 
@@ -1078,3 +1085,4 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "المسار فارغ - لا يوجد شيء للحفظ";
 "edit_track" = "تعديل المسار";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) هو مشروع مجتمعي لبناء خريطة مجانية ومفتوحة. إنه المصدر الرئيسي لبيانات الخرائط في CoMaps ويعمل على غرار ويكيبيديا. يمكنك إضافة الأماكن أو تعديلها وتصبح متاحة لملايين المستخدمين في جميع أنحاء العالم.\nنضم إلى المجتمع وساعد في إنشاء خريطة أفضل للجميع!";

@@ -672,7 +672,7 @@
 
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
 "type.landuse.cemetery.christian" = "묘소";
-"type.landuse.churchyard" = "교회 마당";
+"type.landuse.religious" = "Religious Land";
 "type.landuse.commercial" = "Commercial Area";
 "type.landuse.construction" = "Construction Area";
 "type.landuse.education" = "Educational Facility";
@@ -891,7 +891,6 @@
 "type.power.plant.hydro" = "수력 발전소";
 "type.power.plant.solar" = "태양광 발전소";
 "type.power.plant.wind" = "풍력 발전소";
-"type.power.station" = "Power Station";
 "type.power.substation" = "변전소";
 
 /* A tower or pylon carrying high voltage electricity cables. */

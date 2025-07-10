@@ -672,7 +672,7 @@
 
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
 "type.landuse.cemetery.christian" = "Bãi tha ma";
-"type.landuse.churchyard" = "Nhà thờ";
+"type.landuse.religious" = "Religious Land";
 "type.landuse.commercial" = "Commercial Area";
 "type.landuse.construction" = "Construction Area";
 "type.landuse.education" = "Educational Facility";
@@ -891,7 +891,6 @@
 "type.power.plant.hydro" = "Nhà máy thủy điện";
 "type.power.plant.solar" = "Nhà máy điện mặt trời";
 "type.power.plant.wind" = "Nhà máy điện gió";
-"type.power.station" = "Power Station";
 "type.power.substation" = "Trạm biến áp";
 
 /* A tower or pylon carrying high voltage electricity cables. */

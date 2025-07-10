@@ -580,7 +580,6 @@
     <string name="type.landuse.cemetery">Məzarlıq</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Xristian qəbiristanlığı</string>
-    <string name="type.landuse.churchyard">Kilsə rayonu</string>
     <string name="type.landuse.commercial">Kommersiya</string>
     <string name="type.landuse.construction">Struktur</string>
     <string name="type.landuse.farmland">Kənd Təsərrüfatı Torpaqları</string>
@@ -778,7 +777,6 @@
     <string name="type.power.plant.hydro">Su elektrik stansiyası</string>
     <string name="type.power.plant.solar">Günəş Elektrik Stansiyası</string>
     <string name="type.power.plant.wind">Yel deyirmani</string>
-    <string name="type.power.station">Stansiya</string>
     <string name="type.power.substation">Transformator</string>
     <!-- A tower or pylon carrying high voltage electricity cables. -->
     <string name="type.power.tower">Elektrik qülləsi</string>

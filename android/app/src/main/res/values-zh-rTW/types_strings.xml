@@ -82,7 +82,6 @@
     <string name="type.natural.desert">沙漠</string>
     <string name="type.power.generator">發電機</string>
     <string name="type.power.line">輸電線</string>
-    <string name="type.power.station">發電廠</string>
     <string name="type.man_made.utility_pole">公共設施桿</string>
     <string name="type.railway.light_rail">輕軌軌道</string>
     <string name="type.railway.light_rail.bridge">輕軌軌道橋</string>
@@ -174,4 +173,8 @@
     <string name="type.cuisine.japanese">日本料理</string>
     <string name="type.railway.station.subway.qingdao">捷運站</string>
     <string name="type.leisure.hackerspace">黑客空間</string>
+    <string name="type.barrier.retaining_wall">擋土牆</string>
+    <string name="type.barrier.lift_gate">遮斷機</string>
+    <string name="type.barrier.entrance">入口</string>
+    <string name="type.barrier.kissing_gate">窄門</string>
 </resources>

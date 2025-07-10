@@ -576,7 +576,6 @@
     <string name="type.landuse.cemetery">Cimetière</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Cimetière chrétien</string>
-    <string name="type.landuse.churchyard">Cour d\'église</string>
     <string name="type.landuse.commercial">Zone commerciale</string>
     <string name="type.landuse.construction">Chantier de construction</string>
     <string name="type.landuse.education">Établissements éducatifs</string>
@@ -1326,7 +1325,6 @@
     <string name="type.amenity.place_of_worship.hindu">Temple hindou</string>
     <string name="type.amenity.shelter.lean_to">Abri en appentis</string>
     <string name="type.tourism.attraction.specified">Attraction</string>
-    <string name="type.power.station">Centrale électrique</string>
     <string name="type.traffic_calming">Ralentisseur de vitesse</string>
     <string name="type.amenity.place_of_worship.buddhist">Temple bouddhiste</string>
     <string name="type.cuisine.bubble_tea">Bubble tea</string>

@@ -561,7 +561,6 @@
     <string name="type.landuse.cemetery">Begraafplaas</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Christelike begraafplaas</string>
-    <string name="type.landuse.churchyard">Kerkhof</string>
     <string name="type.landuse.commercial">Kommersiële gebied</string>
     <string name="type.landuse.construction">Bouplek</string>
     <string name="type.landuse.education">Opvoedkundige fasiliteit</string>
@@ -761,7 +760,6 @@
     <string name="type.power.plant.hydro">Hidroëlektriese kragsentrale</string>
     <string name="type.power.plant.solar">Sonkragsentrale</string>
     <string name="type.power.plant.wind">Windkragsentrale</string>
-    <string name="type.power.station">Kragstasie</string>
     <string name="type.power.substation">Substasie</string>
     <!-- A tower or pylon carrying high voltage electricity cables. -->
     <string name="type.power.tower">Kragmas</string>

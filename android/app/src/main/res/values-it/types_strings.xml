@@ -586,7 +586,6 @@
     <string name="type.landuse.cemetery">Cimitero</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Cimitero cristiano</string>
-    <string name="type.landuse.churchyard">Sagrato della chiesa</string>
     <string name="type.landuse.commercial">Area commerciale</string>
     <string name="type.landuse.construction">Cantiere</string>
     <string name="type.landuse.education">Strutture didattiche</string>
@@ -1320,7 +1319,6 @@
     <string name="type.landuse.brownfield">Zona industriale</string>
     <string name="type.landuse.village_green">Terra</string>
     <string name="type.leisure.common">Suolo Pubblico</string>
-    <string name="type.power.station">Centralina Elettrica</string>
     <string name="type.power.pole">Palo di alimentazione</string>
     <string name="type.railway.funicular.bridge">Ponte funicolare</string>
     <string name="type.railway.monorail.bridge">Ponte monorotaia</string>

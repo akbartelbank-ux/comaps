@@ -606,9 +606,7 @@ NSString *const kSettingsSegue = @"Map2Settings";
 }
 
 - (void)openDrivingOptions {
-  UIStoryboard *sb = [UIStoryboard instance:MWMStoryboardDrivingOptions];
-  UIViewController *vc = [sb instantiateInitialViewController];
-  [self.navigationController pushViewController:vc animated:YES];
+  [self presentViewController:BridgeControllers.routingOptions animated:YES completion:nil];
 }
 
 - (void)processMyPositionStateModeEvent:(MWMMyPositionMode)mode {

@@ -525,7 +525,6 @@
     <string name="type.landuse.cemetery">Hřbitov</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Hřbitov</string>
-    <string name="type.landuse.churchyard">Nádvoří kostela</string>
     <string name="type.landuse.farmland">Orná půda</string>
     <string name="type.landuse.flowerbed">Záhon</string>
     <string name="type.landuse.forest">Les</string>
@@ -1235,7 +1234,6 @@
     <string name="type.power.line.underground">Podzemní elektrické vedení</string>
     <string name="type.power.pole">Sloup elektrického vedení</string>
     <string name="type.man_made.utility_pole">Užitkový sloup</string>
-    <string name="type.power.station">Elektrostanice</string>
     <string name="type.railway">Železnice</string>
     <string name="type.railway.disused">Nepoužívaná železnice</string>
     <string name="type.railway.funicular.bridge">Most pozemní lanové dráhy</string>

@@ -582,7 +582,6 @@
     <string name="type.landuse.cemetery">Hautausmaa</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Kristillinen hautausmaa</string>
-    <string name="type.landuse.churchyard">Kirkon piha</string>
     <string name="type.landuse.commercial">Kaupallinen alue</string>
     <string name="type.landuse.construction">Rakennustyömaa</string>
     <string name="type.landuse.education">Koulutuslaitos</string>
@@ -1365,7 +1364,6 @@
     <string name="type.leisure.track.area">Juoksurata</string>
     <string name="type.man_made.survey_point">Maanmittauspiste</string>
     <string name="type.man_made.wastewater_plant">Jätevedenpuhdistamo</string>
-    <string name="type.power.station">Voimalaitos</string>
     <string name="type.power.pole">Sähköpylväs</string>
     <string name="type.man_made.crane">Nosturi</string>
     <string name="type.man_made.works">Tehdas</string>

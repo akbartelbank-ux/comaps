@@ -581,7 +581,6 @@
     <string name="type.landuse.cemetery">Cintorín</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Kresťanský cintorín</string>
-    <string name="type.landuse.churchyard">Cintorín</string>
     <string name="type.landuse.commercial">Komerčná oblasť</string>
     <string name="type.landuse.construction">Stavenisko</string>
     <string name="type.landuse.education">Vzdelávacia inštitúcia</string>
@@ -775,7 +774,6 @@
     <string name="type.power.plant.hydro">Vodná elektráreň</string>
     <string name="type.power.plant.solar">Solárna elektráreň</string>
     <string name="type.power.plant.wind">Veterná elektráreň</string>
-    <string name="type.power.station">Elektrická stanica</string>
     <string name="type.power.substation">Rozvodňa</string>
     <!-- A tower or pylon carrying high voltage electricity cables. -->
     <string name="type.power.tower">Stĺp elektrického vedenia</string>

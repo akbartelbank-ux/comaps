@@ -614,7 +614,7 @@
     <string name="type.landuse.cemetery">Cemetery</string>
     <!-- In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. -->
     <string name="type.landuse.cemetery.christian">Christian Cemetery</string>
-    <string name="type.landuse.churchyard">Churchyard</string>
+    <string name="type.landuse.religious">Religious Land</string>
     <string name="type.landuse.commercial">Commercial Area</string>
     <string name="type.landuse.construction">Construction Area</string>
     <string name="type.landuse.education">Educational Facility</string>
@@ -825,7 +825,6 @@
     <string name="type.power.plant.hydro">Hydroelectric Power Plant</string>
     <string name="type.power.plant.solar">Solar Power Plant</string>
     <string name="type.power.plant.wind">Wind Power Plant</string>
-    <string name="type.power.station">Power Station</string>
     <string name="type.power.substation">Substation</string>
     <!-- A tower or pylon carrying high voltage electricity cables. -->
     <string name="type.power.tower">Power Tower</string>
