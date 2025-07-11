@@ -13,7 +13,7 @@
 
 #include "platform/downloader_defines.hpp"
 #include "platform/downloader_utils.hpp"
-#include "platform/local_country_file_utils.hpp"
+m#include "platform/local_country_file_utils.hpp"
 #include "platform/mwm_version.hpp"
 
 #include <functional>
@@ -233,7 +233,7 @@ static void UpdateItem(JNIEnv * env, jobject item, storage::NodeAttrs const & at
   if (attrs.m_downloadingProgress.m_bytesTotal != 0)
   {
     auto const & progress = attrs.m_downloadingProgress;
-    percentage = round((progress.m_bytesDownloaded * kMaxProgress / progress.m_bytesTotal) * 100) / 100;
+    percentage = std::round((progress.m_bytesDownloaded * kMaxProgress / progress.m_bytesTotal) * 100) / 100;
   }
 
   env->SetFloatField(item, ciBuilder.m_Progress, percentage);
@@ -537,7 +537,7 @@ Java_app_organicmaps_downloader_MapManager_nativeGetOverallProgress(JNIEnv * env
 
   jint res = 0;
   if (progress.m_bytesTotal)
-    res = static_cast<jint>(progress.m_bytesDownloaded * kMaxProgressWithoutDiffs / progress.m_bytesTotal);
+    res = static_cast<jint>(Math.round((progress.m_bytesDownloaded * kMaxProgressWithoutDiffs / progress.m_bytesTotal) * 100) / 100);
 
   return res;
 }
