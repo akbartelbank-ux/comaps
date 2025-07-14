@@ -228,8 +228,8 @@ public class NavigationService extends Service implements LocationListener
     Logger.i(TAG, "Starting Navigation Foreground service");
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
       ServiceCompat.startForeground(this, NavigationService.NOTIFICATION_ID, getNotificationBuilder(this).build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
-    else
-      ServiceCompat.startForeground(this, NavigationService.NOTIFICATION_ID, getNotificationBuilder(this).build(), 0);
+    else //TODO: why are users able to reach this on android 14+?
+      startForeground(NavigationService.NOTIFICATION_ID, getNotificationBuilder(this).build());
 
     final LocationHelper locationHelper = LocationHelper.from(this);
 
