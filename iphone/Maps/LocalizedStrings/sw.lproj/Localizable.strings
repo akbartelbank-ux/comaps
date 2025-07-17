@@ -33,16 +33,10 @@
 "country_status_download_without_size" = "Download Map";
 
 /* Text in About screen */
-"about_headline" = "Bure kwa kila mtu, iliyotengenezwa na upendo";
+"about_proposition_1" = "Nje ya mtandao, haraka na rahisi kutumia";
 
 /* Text in About screen */
-"about_proposition_1" = "• Hakuna matangazo, hakuna ufuatiliaji, hakuna mkusanyiko wa data";
-
-/* Text in About screen */
-"about_proposition_2" = "• Hakuna betri kuisha, inafanya kazi nje ya mtandao";
-
-/* Text in About screen */
-"about_proposition_3" = "• Haraka, minimalist, iliyotengenezwa na jumuiya";
+"about_proposition_2" = "Inalenga faragha na bila matangazo";
 "close" = "Close";
 "download" = "Pakua";
 
@@ -170,6 +164,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Nakili kwenye ubao wako wa kunakili";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Copied to clipboard: %@";
 
@@ -181,6 +178,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Toleo la CoMaps: %@";
+"version %@ (%@)" = "Toleo la %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Toleo: %@ (%@)\nData ya Ramani: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Tracks";
@@ -252,6 +251,15 @@
 /* Text in About menu, opens CoMaps news website */
 "news" = "Habari";
 
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "Barua pepe";
+
 /* Text in the editor */
 "fediverse" = "Mastodon";
 
@@ -304,7 +312,7 @@
 "volunteer" = "Kujitolea";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Fuata na uwasiliane nasi:";
+"follow_us" = "Fuata na uwasiliane nasi";
 
 /* Alert text */
 "email_error_body" = "The email client has not been set up. Please configure it or contact us at %@";
@@ -518,7 +526,8 @@
 "add_opening_hours" = "Add opening hours";
 
 /* OpenStreetMap */
-"osm_explanation" = "Data ya OpenStreetMap iliyoundwa na jumuiya kufikia %@. Pata maelezo zaidi kuhusu jinsi ya kuhariri na kusasisha ramani katika OpenStreetMap.org";
+"osm_mapdata" = "Data ya ramani kutoka OpenStreetMap";
+"osm_mapdata_explanation %@" = "Data ya ramani iliyoundwa na jumuiya kufikia *%@*. Pata maelezo zaidi kuhusu jinsi ya kuhariri na kusasisha ramani katika [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "More about OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -526,16 +535,16 @@
 "osm_profile" = "OpenStreetMap profile";
 "osm_profile_promt" = "Fungua akaunti ya OpenStreetMap au ingia ili kuchapisha mabadiliko yako ya ramani kwa ulimwengu.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) ni mradi wa jumuiya wa kujenga ramani isiyolipishwa na iliyo wazi. Ndiyo chanzo kikuu cha data ya ramani katika CoMaps na inafanya kazi sawa na Wikipedia. Unaweza kuongeza au kubadilisha maeneo na yanapatikana kwa mamilioni ya watumiaji kote Ulimwenguni. \nJiunge na jumuiya na usaidie kutengeneza ramani bora kwa kila mtu!";
-"osm_profile_login" = "Ingia kwa OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Ingia kwenye akaunti ya OpenStreetMap";
+"osm_profile_reauthorize_promt" = "Akaunti ya OpenStreetMap imekatwa kutoka kwa programu hii";
+"osm_profile_reauthorize" = "Unganisha tena na OpenStreetMap";
+"osm_profile_remove_promt" = "Kama huwezi au hutaki kuunganisha akaunti yako tena, unaweza kuiondoa tu kutoka kwenye programu hii";
+"osm_profile_remove" = "Ondoa akaunti ya OpenStreetMap";
 "osm_profile_register_promt" = "Don't have an OpenStreetMap account?";
 "osm_profile_register" = "Register at OpenStreetMap";
 "osm_profile_verfied_changes" = "Verified Changes";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Ondoka kwenye akaunti ya OpenStreetMap";
+"osm_profile_delete" = "Futa akaunti ya OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Last upload";
@@ -731,13 +740,7 @@
 "start_from_my_position" = "Anzia";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Tafadhali ingia kwenye OpenStreetMap ili kupakia kiotomatiki hariri zako zote za ramani. Pata maelezo zaidi";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "hapa";
+"saved" = "Imehifadhiwa";
 "core_entrance" = "Kiingilio";
 "error_enter_correct_name" = "Tafadhali, weka jina sahihi";
 "bookmark_lists" = "Orodha";
@@ -931,12 +934,6 @@
 /* edit track screen title */
 "track_title" = "Track";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";
 
@@ -1076,3 +1073,17 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Njia ni tupu - hakuna cha kuhifadhi";
 "edit_track" = "Hariri Njia";
+"osm_profile_view_notes" = "Angalia madokezo";
+"osm_profile_view_edit_history" = "Angalia historia ya uhariri";
+"download_maps" = "Download Maps";
+"about_headline" = "Open project powered by the community";
+"core_my_position" = "My Position";
+"country_status_download_failed" = "Download has failed";
+"about_proposition_3" = "Transparent and not for profit";
+"downloading" = "Downloading…";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";

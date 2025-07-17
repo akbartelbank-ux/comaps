@@ -57,7 +57,7 @@ final class TrackRecordingManager: NSObject {
     let locationManager = LocationManager.self
     var activityManager: TrackRecordingActivityManager? = nil
     #if canImport(ActivityKit)
-    if #available(iOS 16.2, *) {
+    if #available(iOS 16.2, *), !ProcessInfo.processInfo.isiOSAppOnMac {
       activityManager = TrackRecordingLiveActivityManager.shared
     }
     #endif
@@ -134,6 +134,16 @@ final class TrackRecordingManager: NSObject {
       handleError(error)
       completion?(.failure(error))
     }
+  }
+    
+  func stop(completion: ((StopTrackRecordingResult) -> Void)? = nil) {
+    unsubscribeFromTrackRecordingProgressUpdates()
+    trackRecorder.stopTrackRecording()
+    trackRecordingInfo = .empty()
+    activityManager?.stop()
+    notifyObservers()
+
+    completion?(.trackIsEmpty)
   }
 
   func stopAndSave(withName name: String = "", completion: ((StopTrackRecordingResult) -> Void)? = nil) {

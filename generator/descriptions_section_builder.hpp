@@ -33,7 +33,7 @@ public:
 
   DescriptionsCollectionBuilderStat()
   {
-    CHECK_EQUAL(m_langsStat.size(), StringUtf8Multilang::kMaxSupportedLanguages , ());
+    CHECK_EQUAL(m_langsStat.size(), StringUtf8Multilang::kMaxSupportedLanguages, ());
   }
 
   std::string LangStatisticsToString() const;
@@ -67,19 +67,21 @@ class DescriptionsCollector
 public:
   DescriptionsCollector(std::string const & wikipediaDir, std::string const & mwmFile,
                         std::string const & idToWikidataPath = {})
-  : m_wikidataHelper(mwmFile, idToWikidataPath), m_wikipediaDir(wikipediaDir), m_mwmFile(mwmFile)
+    : m_wikidataHelper(mwmFile, idToWikidataPath)
+    , m_wikipediaDir(wikipediaDir)
+    , m_mwmFile(mwmFile)
   {}
 
-  void operator() (FeatureType & ft, uint32_t featureId);
-  void operator() (std::string const & wikiUrl, uint32_t featureId);
+  void operator()(FeatureType & ft, uint32_t featureId);
+  void operator()(std::string const & wikiUrl, uint32_t featureId);
 
   static std::string MakePathForWikipedia(std::string const & wikipediaDir, std::string wikipediaUrl);
   static std::string MakePathForWikidata(std::string const & wikipediaDir, std::string const & wikidataId);
 
   static std::string FillStringFromFile(std::string const & fullPath);
 
-  /// @return -1 If page not found. 0 if page from cache. Size > 0 if page was loaded from disk.
-  int FindPageAndFill(std::string const & wikipediaUrl, descriptions::LangMeta & meta);
+  /// @return Aggregated loaded from disk page's size.
+  size_t FindPageAndFill(std::string const & wikipediaUrl, descriptions::LangMeta & meta);
 
 public:
   DescriptionsCollectionBuilderStat m_stat;

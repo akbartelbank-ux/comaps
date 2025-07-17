@@ -43,16 +43,16 @@
 "country_status_download_failed" = "Ошибка загрузки";
 
 /* Text in About screen */
-"about_headline" = "Бесплатно для всех, сделано с любовью";
+"about_headline" = "Открытый проект, создаваемый сообществом";
 
 /* Text in About screen */
-"about_proposition_1" = "• Без рекламы, без трекинга, без слежки";
+"about_proposition_1" = "Автономный, быстрый и простой в использовании";
 
 /* Text in About screen */
-"about_proposition_2" = "• Не разряжает батарею, работает в автономном режиме";
+"about_proposition_2" = "Ориентированный на конфиденциальность и без рекламы";
 
 /* Text in About screen */
-"about_proposition_3" = "• Быстрый, минималистичный, разработанный сообществом";
+"about_proposition_3" = "Прозрачный и некоммерческий";
 "close" = "Закрыть";
 "download" = "Загрузить";
 
@@ -75,7 +75,7 @@
 "bookmarks_and_tracks" = "Метки и треки";
 
 /* Default bookmark list name */
-"core_my_places" = "Мои Метки";
+"core_my_places" = "Мои метки";
 
 /* Editor title above street and house number, duplicates [type.building.address] in types_strings.txt */
 "address" = "Адрес";
@@ -144,7 +144,7 @@
 "category_police" = "Полиция";
 
 /* Search category for WiFi access; any changes should be duplicated in categories.txt @category_wifi! */
-"category_wifi" = "WiFi";
+"category_wifi" = "Wi-Fi";
 
 /* Search category for recycling; any changes should be duplicated in categories.txt @category_recycling! */
 "category_recycling" = "Переработка";
@@ -180,6 +180,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Скопировать в буфер обмена";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Скопировано в буфер обмена: %@";
 
@@ -191,6 +194,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Версия CoMaps: %@";
+"version %@ (%@)" = "Версия %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Версия: %@ (%@)\nКартографические данные: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Треки";
@@ -200,7 +205,7 @@
 "share_my_location" = "Поделиться местоположением";
 "prefs_group_route" = "Навигация";
 "pref_zoom_title" = "Кнопки масштаба";
-"pref_left_button_type" = "Left Main Button";
+"pref_left_button_type" = "Действие 1-й кнопки";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Оформление";
@@ -212,7 +217,7 @@
 "pref_appearance_dark" = "Темное";
 
 /* Generic «Disabled» string */
-"disabled" = "Disabled";
+"disabled" = "Выключено";
 
 /* Generic «Off» string */
 "off" = "Выключен";
@@ -227,7 +232,7 @@
 "pref_map_3d_title" = "Перспективный вид";
 
 /* Settings «Map» category: «3D buildings» title */
-"pref_map_3d_buildings_title" = "3D здания";
+"pref_map_3d_buildings_title" = "3D-здания";
 
 /* A message in Settings/Preferences explaining why is it not possible to enable 3D buildings when max power saving mode is enabled */
 "pref_map_3d_buildings_disabled_summary" = "3D-здания отключаются в режиме энергосбережения";
@@ -236,7 +241,7 @@
 "pref_tts_title" = "Голосовые инструкции";
 
 /* Settings «Route» category: «Tts enable» title */
-"pref_tts_enable_title" = "Enable Voice Instructions";
+"pref_tts_enable_title" = "Голосовые инструкции";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "Проговаривать названия улиц";
@@ -248,11 +253,11 @@
 "pref_tts_language_title" = "Язык подсказок";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Протестировать голосовые подсказки (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Попробовать голосовые подсказки";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Другой";
-"pref_map_auto_zoom" = "Автозум";
+"pref_map_auto_zoom" = "Автомасштабирование";
 "placepage_distance" = "Расстояние";
 "search_show_on_map" = "Посмотреть на карте";
 
@@ -261,6 +266,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Новости";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "Электронная почта";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +325,10 @@
 "report_incorrect_map_bug" = "Сообщить или исправить неправильные данные на карте";
 
 /* Button in the About screen */
-"volunteer" = "Cтать волонтёром";
+"volunteer" = "Стать добровольцем, чтобы сделать CoMaps лучше";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Подписывайтесь и пишите нам:";
+"follow_us" = "Свяжитесь с нами";
 
 /* Alert text */
 "email_error_body" = "Почтовый клиент не настроен. Настройте его или используйте другие способы для связи. Наш адрес - %@";
@@ -326,7 +340,7 @@
 "pref_calibration_title" = "Калибровка компаса";
 
 /* Toast text when user hides UI with a long tap anywhere on the map */
-"long_tap_toast" = "Долгое нажатие на карту вернёт интерфейс обратно";
+"long_tap_toast" = "Долгое нажатие на карту вернет интерфейс обратно";
 
 /* Update all button text */
 "downloader_update_all_button" = "Обновить все";
@@ -507,10 +521,10 @@
 "editor_done_dialog_1" = "Вы изменили карту мира. Не скрывайте это, расскажите друзьям и редактируйте вместе.";
 "share_with_friends" = "Поделиться с друзьями";
 "editor_report_problem_send_button" = "Отправить";
-"autodownload" = "Автоматическая загрузка";
+"autodownload" = "Автозагрузка карт";
 
 /* Place Page opening hours text */
-"closed_now" = "Сейчас закрыто";
+"closed_now" = "Закрыто";
 
 /* Place Page opening hours text */
 "daily" = "Ежедневно";
@@ -528,7 +542,8 @@
 "add_opening_hours" = "Добавить время работы";
 
 /* OpenStreetMap */
-"osm_explanation" = "Созданные сообществом данные OpenStreetMap по состоянию на %@. Узнайте больше о том, как редактировать и обновлять карту, на сайте OpenStreetMap.org";
+"osm_mapdata" = "Картографические данные из OpenStreetMap";
+"osm_mapdata_explanation %@" = "Созданные сообществом картографические данные по состоянию на *%@*. Узнайте больше о том, как редактировать и обновлять карту, на сайте [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "Подробнее об OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/RU:О_проекте";
 
@@ -536,16 +551,16 @@
 "osm_profile" = "Профиль OpenStreetMap";
 "osm_profile_promt" = "Создайте учетную запись OpenStreetMap или войдите в нее, чтобы опубликовать свои правки на карте для всего мира.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) - это открытый проект сообщества по созданию бесплатной карты. Он является основным источником картографических данных в CoMaps и работает как Википедия. Кто угодно может добавлять или редактировать места, которые позже увидят миллионы пользователей по всему миру. \nПрисоединяйтесь к сообществу и помогите сделать лучшую карту для всех!";
-"osm_profile_login" = "Войти в OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Войти в аккаунт OpenStreetMap";
+"osm_profile_reauthorize_promt" = "Аккаунт OpenStreetMap был отключен от этого приложения";
+"osm_profile_reauthorize" = "Подключиться снова к OpenStreetMap";
+"osm_profile_remove_promt" = "Если вы не можете или не хотите повторно подключать свой аккаунт, вы можете просто Убрать его из этого приложения";
+"osm_profile_remove" = "Убрать аккаунт OpenStreetMap";
 "osm_profile_register_promt" = "Не зарегистрированы в OpenStreetMap?";
 "osm_profile_register" = "Зарегистрироваться";
 "osm_profile_verfied_changes" = "Учтённые правки";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Выйти из аккаунта OpenStreetMap";
+"osm_profile_delete" = "Удалить аккаунт OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Последняя отправка";
@@ -608,7 +623,7 @@
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "Количество этажей не должно превышать %d";
 "editor_zip_code" = "Почтовый индекс";
-"error_enter_correct_zip_code" = "Введите корректный почтовый индекс";
+"error_enter_correct_zip_code" = "Введите валидный почтовый индекс";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Точка на карте";
@@ -711,7 +726,7 @@
 
 /* NOTE to translators: please synchronize your translation with the English one. */
 "mobile_data_description" = "Мобильный интернет требуется для уведомлений об обновлении карты и для отображения более подробной информации о местах и метках.";
-"mobile_data_option_never" = "Никогда не использовать";
+"mobile_data_option_never" = "Никогда";
 "mobile_data_option_ask" = "Всегда спрашивать";
 "traffic_update_maps_text" = "Для отображения пробок необходимо обновить карты.";
 "big_font" = "Увеличить шрифт на карте";
@@ -723,7 +738,7 @@
 "traffic_data_unavailable" = "Данные о пробках недоступны";
 "enable_logging" = "Включить запись логов";
 "log_file_size" = "Размер файла логов: %@";
-"transliteration_title" = "Транслитерировать в Латинский алфавит";
+"transliteration_title" = "Транслитерация в латиницу";
 
 /* Subway exits for public transport marks on the map */
 "core_exit" = "Выход";
@@ -741,19 +756,13 @@
 "start_from_my_position" = "Начать от";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Пожалуйста войдите в аккаунт OpenStreetMap.org, чтобы публиковать ваши изменения карты. Подробности по";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "ссылке";
+"saved" = "Сохранено";
 "core_entrance" = "Вход";
 "error_enter_correct_name" = "Пожалуйста, введите название правильно";
 "bookmark_lists" = "Списки";
 
 /* Do not display all bookmark lists on the map */
-"bookmark_lists_hide_all" = "Спрятать все";
+"bookmark_lists_hide_all" = "Скрыть все";
 "bookmark_lists_show_all" = "Показать все";
 "bookmarks_create_new_group" = "Создать новый список";
 
@@ -782,8 +791,8 @@
 "subway_data_unavailable" = "Карта метро недоступна";
 "title_error_downloading_bookmarks" = "Произошла ошибка";
 "popular_place" = "Популярно";
-"export_file" = "Экспорт KMZ";
-"export_file_gpx" = "Экспорт GPX";
+"export_file" = "Экспортировать в KMZ";
+"export_file_gpx" = "Экспортировать в GPX";
 "delete_list" = "Удалить список";
 "hide_from_map" = "Скрыть с карты";
 "tags_loading_error_subtitle" = "Во время загрузки тегов произошла ошибка, пожалуйста, попробуйте ещё раз";
@@ -802,20 +811,20 @@
 "power_managment_title" = "Режим энергосбережения";
 "power_managment_description" = "Попробовать уменьшить потребление заряда аккумулятора за счёт отключения некоторых функций.";
 "power_managment_setting_never" = "Никогда";
-"power_managment_setting_auto" = "Авто";
-"power_managment_setting_manual_max" = "Максимальное энергосбережение";
-"enable_logging_warning_message" = "Данная настройка включается для записи действий в целях диагностики, чтобы помочь нашей команде выявить проблемы с приложением. Временно включайте эту настройку только для отправки детальной информации о найденной вами проблеме в приложении через кнопку \"Сообщить о проблеме\".";
+"power_managment_setting_auto" = "При низком заряде";
+"power_managment_setting_manual_max" = "Всегда";
+"enable_logging_warning_message" = "Эта настройка включается для записи действий в целях диагностики, чтобы помочь нашей команде выявить проблемы с приложением. Включайте ее только на время для отправки детальной информации о неполадках, обнаруженных в приложении, через кнопку «Сообщить о проблеме». Логи могут включать данные о местоположении.";
 "driving_options_title" = "Настройки объезда";
 
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
 "avoid_tolls" = "Избегать платных дорог";
 
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
-"avoid_unpaved" = "Избегать грунтовые дороги";
+"avoid_unpaved" = "Избегать грунтовых дорог";
 
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
-"avoid_ferry" = "Избегать паромы";
-"avoid_motorways" = "Избегать автомагистрали";
+"avoid_ferry" = "Избегать паромов";
+"avoid_motorways" = "Избегать автомагистралей";
 "unable_to_calc_alert_title" = "Невозможно построить маршрут";
 "unable_to_calc_alert_subtitle" = "Маршрут не найден. Это могло быть спровоцировано вашими настройками прокладки маршрута или неполными данными OpenStreetMap. Пожалуйта, измените ваши настройки прокладки маршрута и попробуйте снова.";
 "define_to_avoid_btn" = "Настроить пути объезда";
@@ -941,12 +950,6 @@
 /* edit track screen title */
 "track_title" = "Трек";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMaps_RU";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/ru/";
 
@@ -1012,7 +1015,7 @@
 "bugreport_alert_message" = "Хотите отправить разработчикам сообщение об ошибке?\nМы полагаемся на наших пользователей, так как CoMaps не собирает информацию об ошибках автоматически. Заранее спасибо за поддержку CoMaps!";
 
 /* Title for the iCloud syncronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "Синхронизация с iCloud (бета)";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "Включить синхронизацию с iCloud";
@@ -1086,3 +1089,11 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Трек пуст - нечего сохранять";
 "edit_track" = "Редактировать маршрут";
+"osm_profile_view_edit_history" = "История правок";
+"osm_profile_view_notes" = "Заметки";
+"pref_mapappearance_title" = "Оформление карты";
+"transliteration_title_disabled_summary" = "Отключено при постоянном использовании местного языка для карты";
+"pref_maplanguage_title" = "Язык карты";
+"pref_maplanguage_local" = "Местный язык";
+"existence_confirmed_time_ago" = "Существование подтверждено %@";
+"hours_confirmed_time_ago" = "Подтверждено %@";

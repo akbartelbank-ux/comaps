@@ -300,7 +300,6 @@ area|z15-[amenity=parking],
 
 area|z15-[landuse=industrial],
 area|z15-[man_made=works],
-area|z15-[landuse=construction],
 area|z15-[landuse=landfill],
 area|z15-[amenity=waste_transfer_station],
 area|z15-[landuse=railway],
@@ -310,6 +309,8 @@ area|z15-[power=substation],
 area|z15-[power=generator],
 {fill-opacity: 1; fill-color: @industrial;}
 
+area|z15-[landuse=construction],
+{fill-opacity: 1; fill-color: @construction_area;}
 
 /* 7.2 Hospital */
 
@@ -339,7 +340,18 @@ area|z16-[landuse=cemetery]
 
 /* 7.5 Pedestrian areas */
 
+/* Generic amenities */
 
+area|z13-[highway=services],
+area|z13-[highway=rest_area],
+area|z13-[landuse=garages],
+
+area|z15-[amenity=charging_station][motorcar?],
+area|z15-[amenity=fuel],
+area|z17-[amenity=vehicle_inspection],
+area|z17-[amenity=car_wash],
+area|z17-[amenity=motorcycle_parking],
+{fill-opacity: 1; fill-color: @general_area;}
 
 /* 7.6 Airports */
 
@@ -453,9 +465,11 @@ area|z16-[waterway=dam],
 
 line|z17-[barrier=fence],
 line|z17-[barrier=wall],
+line|z17-[barrier=yes],
 {color: @fence; width: 1; opacity: 0.5;}
 line|z18-[barrier=fence],
 line|z18-[barrier=wall],
+line|z18-[barrier=yes],
 {width: 1.3; opacity:0.6;}
 
 line|z17-[barrier=guard_rail],

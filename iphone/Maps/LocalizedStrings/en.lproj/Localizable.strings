@@ -47,16 +47,16 @@
 "country_status_download_failed" = "Download has failed";
 
 /* Text in About screen */
-"about_headline" = "Free for everyone, made with love";
+"about_headline" = "Open project powered by the community";
 
 /* Text in About screen */
-"about_proposition_1" = "• No ads, no tracking, no data collection";
+"about_proposition_1" = "Offline, fast and easy to use";
 
 /* Text in About screen */
-"about_proposition_2" = "• No battery drain, works offline";
+"about_proposition_2" = "Privacy-focused and ads-free";
 
 /* Text in About screen */
-"about_proposition_3" = "• Fast, minimalist, developed by the community";
+"about_proposition_3" = "Transparent and not for profit";
 "close" = "Close";
 "download" = "Download";
 
@@ -192,6 +192,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Copy to Clipboard";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Copied to clipboard: %@";
 
@@ -203,6 +206,8 @@
 
 /* Prints version number in About dialog */
 "version" = "CoMaps version: %@";
+"version %@ (%@)" = "Version %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Version: %@ (%@)\nMap Data: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Tracks";
@@ -213,6 +218,15 @@
 "prefs_group_route" = "Navigation";
 "pref_zoom_title" = "Zoom buttons";
 "pref_left_button_type" = "Left Main Button";
+
+/* Settings «Map» category: «Map Language» title */
+"pref_maplanguage_title" = "Map Language";
+
+/* Settings «Map» category: «Map Language» local value */
+"pref_maplanguage_local" = "Local Language";
+
+/* Settings «Map» category: «Map Appearance» title */
+"pref_mapappearance_title" = "Map Appearance";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Appearance";
@@ -260,7 +274,7 @@
 "pref_tts_language_title" = "Voice Language";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Test Voice Directions (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Test Voice Directions";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Other";
@@ -273,6 +287,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "News";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-Mail";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -323,10 +346,10 @@
 "report_incorrect_map_bug" = "Report or fix incorrect map data";
 
 /* Button in the About screen */
-"volunteer" = "Volunteer";
+"volunteer" = "Volunteer and improve CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Follow and contact us:";
+"follow_us" = "Connect with us";
 
 /* Alert text */
 "email_error_body" = "The email client has not been set up. Please configure it or contact us at %@";
@@ -529,6 +552,12 @@
 "editor_report_problem_send_button" = "Send";
 "autodownload" = "Auto-download maps";
 
+
+
+/* Place page confirmation messages and time ago formatting */
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";
+
 /* Place Page opening hours text */
 "closed_now" = "Closed now";
 
@@ -548,7 +577,8 @@
 "add_opening_hours" = "Add opening hours";
 
 /* OpenStreetMap */
-"osm_explanation" = "Community-created OpenStreetMap data as of %@. Learn more about how to edit and update the map at OpenStreetMap.org";
+"osm_mapdata" = "Map data from OpenStreetMap";
+"osm_mapdata_explanation %@" = "Community-created map data as of *%@*. Learn more about how to edit and update the map at [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "More about OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -629,8 +659,8 @@
 
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "The number of floors must non exceed %d";
-"editor_zip_code" = "ZIP Code";
-"error_enter_correct_zip_code" = "Enter a valid ZIP code";
+"editor_zip_code" = "Postal Code";
+"error_enter_correct_zip_code" = "Enter a valid postal code";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Map Point";
@@ -746,6 +776,7 @@
 "enable_logging" = "Enable logging";
 "log_file_size" = "Log file size: %@";
 "transliteration_title" = "Transliterate into Latin alphabet";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
 
 /* Subway exits for public transport marks on the map */
 "core_exit" = "Exit";
@@ -765,11 +796,6 @@
 /* Title for button when a route was saved. */
 "saved" = "Saved";
 
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Please login to OpenStreetMap to automatically upload all your map edits. Learn more";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "here";
 "core_entrance" = "Entrance";
 "error_enter_correct_name" = "Please enter a correct name";
 "bookmark_lists" = "Lists";
@@ -966,12 +992,6 @@
 
 /* edit track screen title */
 "track_title" = "Track";
-
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
 
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";

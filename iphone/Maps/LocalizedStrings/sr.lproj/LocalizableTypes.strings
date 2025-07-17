@@ -190,6 +190,7 @@
 "type.amenity.water_point" = "Чесма";
 "type.amenity.water_point.drinking_water_no" = "Чесма";
 "type.barrier" = "Баријера";
+"type.barrier.yes" = "Баријера";
 "type.barrier.block" = "Блок";
 "type.barrier.bollard" = "Стуб";
 "type.barrier.border_control" = "Гранична контрола";
@@ -465,6 +466,8 @@
 /* These translations are used for all type.highway.*.bridge. */
 "type.highway.pedestrian.bridge" = "Пешачки мост";
 
+"type.highway.pedestrian.square" = "Трг";
+
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.pedestrian.tunnel" = "Пешачки тунел";
 "type.highway.primary" = "Пут прве класе";
@@ -596,8 +599,6 @@
 "type.area_highway.track" = "Макадам";
 "type.area_highway.trunk" = "Улица";
 "type.area_highway.unclassified" = "Некласификовани пут";
-"type.highway.world_level" = "highway-world_level";
-"type.highway.world_towns_level" = "highway-world_towns_level";
 "type.historic" = "Историјски објекат";
 "type.historic.aircraft" = "Историјски авион";
 "type.historic.anchor" = "Историјско сидро";
@@ -644,19 +645,6 @@
 "type.historic.wayside_cross" = "Крст поред пута";
 "type.historic.wayside_shrine" = "Светилиште поред пута";
 "type.historic.wreck" = "Историјски бродолом";
-"type.hwtag" = "hwtag";
-"type.hwtag.bidir_bicycle" = "hwtag-bidir_bicycle";
-"type.hwtag.onedir_bicycle" = "hwtag-onedir_bicycle";
-"type.hwtag.lit" = "hwtag-lit";
-"type.hwtag.nobicycle" = "hwtag-nobicycle";
-"type.hwtag.nocar" = "hwtag-nocar";
-"type.hwtag.nofoot" = "hwtag-nofoot";
-"type.hwtag.oneway" = "hwtag-oneway";
-"type.hwtag.private" = "hwtag-private";
-"type.hwtag.toll" = "hwtag-toll";
-"type.hwtag.yesbicycle" = "hwtag-yesbicycle";
-"type.hwtag.yescar" = "hwtag-yescar";
-"type.hwtag.yesfoot" = "hwtag-yesfoot";
 "type.internet_access" = "Интернет";
 "type.internet_access.wlan" = "Интернет";
 "type.junction" = "Раскрсница";
@@ -672,7 +660,7 @@
 
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
 "type.landuse.cemetery.christian" = "Хришћанско гробље";
-"type.landuse.religious" = "Religious Land";
+"type.landuse.religious" = "Верско земљиште";
 "type.landuse.commercial" = "Кмерцијална област";
 "type.landuse.construction" = "Градилиште";
 "type.landuse.education" = "Образовна установа";
@@ -728,7 +716,7 @@
 "type.leisure.sauna" = "Сауна";
 "type.leisure.slipway" = "Навоз";
 "type.leisure.sports_centre" = "Спортски центар";
-"type.sport.climbing" = "Зид за пењање";
+"type.sport.climbing" = "Вештачка стена";
 "type.sport.yoga" = "Јога студио";
 "type.leisure.stadium" = "Стадион";
 "type.leisure.swimming_pool" = "Базен";
@@ -761,7 +749,7 @@
 "type.man_made.tower.communication" = "Телекомуникациони торањ";
 
 /* A deep hole drilled into the earth to extract oil or gas. */
-"type.man_made.petroleum_well" = "Naftna ili gasna bušotina";
+"type.man_made.petroleum_well" = "Нафтна или гасна бушотина";
 
 /* A tower/mast constructed to burn off excess gas. */
 "type.man_made.flare" = "Газни факел";
@@ -773,8 +761,6 @@
 "type.man_made.water_well.drinking_water_no" = "Бунар";
 "type.man_made.windmill" = "Ветрењача";
 "type.man_made.works" = "Фабрика";
-"type.mapswithme" = "MapsWithMe";
-"type.mapswithme.grid" = "mapswithme-grid";
 "type.military" = "Војска";
 "type.military.bunker" = "Бункер";
 "type.mountain_pass" = "Планински превој";
@@ -901,11 +887,6 @@
 
 /* A single pole supporting various public utilities, such as lighting or telephony. */
 "type.man_made.utility_pole" = "Услужни стуб";
-"type.psurface" = "Површина";
-"type.psurface.paved_bad" = "Лош асфалт";
-"type.psurface.paved_good" = "Добар асфалт";
-"type.psurface.unpaved_bad" = "Лош макадам";
-"type.psurface.unpaved_good" = "Добар макадам";
 "type.public_transport" = "Јавни превоз";
 "type.public_transport.platform" = "Стајалиште јавног превоза";
 "type.railway" = "Железница";
@@ -966,33 +947,33 @@
 "type.railway.station" = "Железничка станица";
 "type.railway.station.funicular" = "Успињача";
 "type.railway.station.light_rail" = "Железничка станица";
-"type.railway.station.light_rail.berlin" = "Стадтбахн станица";
-"type.railway.station.light_rail.london" = "Станица на лакој железници Доклендс";
-"type.railway.station.light_rail.porto" = "Метро станица у Портоу";
+"type.railway.station.light_rail.berlin" = "Железничка станица";
+"type.railway.station.light_rail.london" = "Железничка станица";
+"type.railway.station.light_rail.porto" = "Железничка станица";
 "type.railway.station.monorail" = "Железничка станица";
 "type.railway.station.subway" = "Метро станица";
-"type.railway.station.subway.adana" = "Метро станица у Адани";
+"type.railway.station.subway.adana" = "Метро станица";
 "type.railway.station.subway.algiers" = "Метро станица у Алжиру";
-"type.railway.station.subway.almaty" = "Метро станица у Алмати";
-"type.railway.station.subway.amsterdam" = "Метро станица у Амстердаму";
-"type.railway.station.subway.ankara" = "Метро станица у Анкари";
-"type.railway.station.subway.athens" = "Метро станица у Атини";
-"type.railway.station.subway.baku" = "Метро станица у Бакуу";
-"type.railway.station.subway.bangkok" = "Метро станица у Банкоку";
-"type.railway.station.subway.barcelona" = "Метро станица у Барцелони";
-"type.railway.station.subway.beijing" = "Метро станица у Пекингу";
-"type.railway.station.subway.bengalore" = "Метро станица у Нама";
-"type.railway.station.subway.berlin" = "Метро станица у Берлину";
-"type.railway.station.subway.bilbao" = "Метро станица у Билбау";
-"type.railway.station.subway.brasilia" = "Метро станица у Бразилији";
-"type.railway.station.subway.brescia" = "Метро станица у Бреши";
-"type.railway.station.subway.brussels" = "Метро станица у Бриселу";
-"type.railway.station.subway.bucharest" = "Метро станица у Букурешту";
-"type.railway.station.subway.budapest" = "Метро станица у Будимпешти";
-"type.railway.station.subway.buenos_aires" = "Подземна метро станица у Буенос Ајресу";
-"type.railway.station.subway.bursa" = "Метро станица у Бурсараи";
-"type.railway.station.subway.cairo" = "Метро станица у Каиру";
-"type.railway.station.subway.caracas" = "Метро станица у Каракасу";
+"type.railway.station.subway.almaty" = "Метро станица";
+"type.railway.station.subway.amsterdam" = "Метро станица";
+"type.railway.station.subway.ankara" = "Метро станица";
+"type.railway.station.subway.athens" = "Метро станица";
+"type.railway.station.subway.baku" = "Метро станица";
+"type.railway.station.subway.bangkok" = "Метро станица";
+"type.railway.station.subway.barcelona" = "Метро станица";
+"type.railway.station.subway.beijing" = "Метро станица";
+"type.railway.station.subway.bengalore" = "Метро станица";
+"type.railway.station.subway.berlin" = "Метро станица";
+"type.railway.station.subway.bilbao" = "Метро станица";
+"type.railway.station.subway.brasilia" = "Метро станица";
+"type.railway.station.subway.brescia" = "Метро станица";
+"type.railway.station.subway.brussels" = "Метро станица";
+"type.railway.station.subway.bucharest" = "Метро станица";
+"type.railway.station.subway.budapest" = "Метро станица";
+"type.railway.station.subway.buenos_aires" = "Метро станица";
+"type.railway.station.subway.bursa" = "Метро станица";
+"type.railway.station.subway.cairo" = "Метро станица";
+"type.railway.station.subway.caracas" = "Метро станица";
 "type.railway.station.subway.catania" = "Метро станица";
 "type.railway.station.subway.changchun" = "Метро станица";
 "type.railway.station.subway.chengdu" = "Метро станица";
@@ -1025,7 +1006,7 @@
 "type.railway.station.subway.lille" = "Метро станица";
 "type.railway.station.subway.lima" = "Метро станица";
 "type.railway.station.subway.lisboa" = "Метро станица";
-"type.railway.station.subway.london" = "Метро станица";
+"type.railway.station.subway.london" = "Подземна станица";
 "type.railway.station.subway.lyon" = "Метро станица";
 "type.railway.station.subway.madrid" = "Метро станица";
 "type.railway.station.subway.malaga" = "Метро станица";
@@ -1207,7 +1188,6 @@
 "type.railway.tram_stop" = "Трамвајска станица";
 "type.route" = "Рута";
 "type.route.ferry" = "Трајект";
-"type.route.shuttle_train" = "route-shuttle_train";
 "type.shop" = "Продавница";
 "type.shop.alcohol" = "Продавница пића";
 "type.shop.bakery" = "Пекара";
@@ -1483,11 +1463,29 @@
 
 /* https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall */
 "type.leisure.sports_hall" = "Спортска хала";
-"type.amenity.love_hotel" = "Ljubavni hotel";
-"type.leisure.firepit" = "Ognjište";
-"type.highway.ladder" = "Merdevine";
+"type.amenity.love_hotel" = "Љубавни хотел";
+"type.leisure.firepit" = "Огњиште";
+"type.highway.ladder" = "Мердевине";
 "type.landuse.plant_nursery" = "Расадник";
 "type.sport.diving" = "Слободни скокови";
 "type.amenity.studio" = "Студио";
 "type.barrier.guard_rail" = "Заштитна ограда";
 "type.man_made.crane" = "Кран";
+"type.natural.wetland.mangrove" = "Мангров";
+"type.natural.wetland.fen" = "Тресетна мочвара";
+"type.natural.wetland.reedbed" = "Плавни";
+"type.natural.wetland.tidalflat" = "Блатњави спруд";
+"type.natural.wetland.swamp" = "Мочварна шума";
+"type.natural.wetland.saltmarsh.tidal" = "Слана мочвара у зони плиме";
+"type.natural.wetland.saltmarsh" = "Приморска слана мочвара";
+"type.railway.station.subway.qingdao" = "Метро станица";
+"type.leisure.escape_game" = "Escape Room";
+"type.amenity.luggage_locker" = "Ормар за пртљаг";
+"type.amenity.ranger_station" = "Станица за ренџер";
+"type.amenity.bicycle_parking.covered" = "Покривени паркинг за бицикле";
+"type.post_office.post_partner" = "Поштански партнер";
+"type.barrier.wicket_gate" = "Вратница";
+"type.amenity.animal_shelter" = "Волонтирајте и побољшајте CoMaps";
+"type.office.security" = "Security Guards Office";
+"type.power.portal" = "Power Portal";
+"type.building.guardhouse" = "Security Booth";

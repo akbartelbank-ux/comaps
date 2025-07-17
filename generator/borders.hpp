@@ -1,7 +1,5 @@
 #pragma once
 
-#include "generator/feature_builder.hpp"
-
 #include "storage/storage_defines.hpp"
 
 #include "coding/geometry_coding.hpp"
@@ -11,15 +9,12 @@
 #include "geometry/region2d.hpp"
 #include "geometry/tree4d.hpp"
 
-#include <memory>
-#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <utility>
 #include <vector>
 
-#define BORDERS_DIR "borders/"
+#define BORDERS_DIR       "borders/"
 #define BORDERS_EXTENSION ".poly"
 
 namespace borders
@@ -48,11 +43,10 @@ class CountryPolygons
 {
 public:
   CountryPolygons() = default;
-  explicit CountryPolygons(std::string const & name, PolygonsTree const & regions)
-    : m_name(name)
-    , m_polygons(regions)
-  {
-  }
+  explicit CountryPolygons(std::string && name, PolygonsTree && regions)
+    : m_name(std::move(name))
+    , m_polygons(std::move(regions))
+  {}
 
   std::string const & GetName() const { return m_name; }
   bool IsEmpty() const { return m_polygons.IsEmpty(); }
@@ -67,16 +61,12 @@ public:
     double m_eps, m_squareEps;
 
   public:
-    explicit ContainsCompareFn(double eps) : m_eps(eps), m_squareEps(eps*eps) {}
+    explicit ContainsCompareFn(double eps) : m_eps(eps), m_squareEps(eps * eps) {}
     bool EqualPoints(m2::PointD const & p1, m2::PointD const & p2) const
     {
-      return base::AlmostEqualAbs(p1.x, p2.x, m_eps) &&
-             base::AlmostEqualAbs(p1.y, p2.y, m_eps);
+      return AlmostEqualAbs(p1.x, p2.x, m_eps) && AlmostEqualAbs(p1.y, p2.y, m_eps);
     }
-    bool EqualZeroSquarePrecision(double val) const
-    {
-      return base::AlmostEqualAbs(val, 0.0, m_squareEps);
-    }
+    bool EqualZeroSquarePrecision(double val) const { return AlmostEqualAbs(val, 0.0, m_squareEps); }
   };
 
   static double GetContainsEpsilon() { return 1.0E-4; }
@@ -97,6 +87,8 @@ public:
 
 private:
   std::string m_name;
+
+  /// @todo Is it an overkill to store Tree4D for each country's polygon?
   PolygonsTree m_polygons;
 };
 
@@ -105,12 +97,14 @@ class CountryPolygonsCollection
 public:
   CountryPolygonsCollection() = default;
 
-  void Add(CountryPolygons const & countryPolygons)
+  void Add(CountryPolygons && countryPolygons)
   {
-    auto const it = m_countryPolygonsMap.emplace(countryPolygons.GetName(), countryPolygons);
-    countryPolygons.ForEachPolygon([&](auto const & polygon) {
-      m_regionsTree.Add(it.first->second, polygon.GetRect());
-    });
+    auto const res = m_countryPolygonsMap.emplace(countryPolygons.GetName(), std::move(countryPolygons));
+    CHECK(res.second, ());
+
+    auto const & inserted = res.first->second;
+    inserted.ForEachPolygon([&inserted, this](Polygon const & polygon)
+    { m_regionsTree.Add(inserted, polygon.GetRect()); });
   }
 
   size_t GetSize() const { return m_countryPolygonsMap.size(); }
@@ -119,16 +113,14 @@ public:
   void ForEachCountryInRect(m2::RectD const & rect, ToDo && toDo) const
   {
     std::unordered_set<CountryPolygons const *> uniq;
-    m_regionsTree.ForEachInRect(rect, [&](auto const & countryPolygons) {
-      if (uniq.emplace(&countryPolygons.get()).second)
-        toDo(countryPolygons);
+    m_regionsTree.ForEachInRect(rect, [&](CountryPolygons const & cp)
+    {
+      if (uniq.insert(&cp).second)
+        toDo(cp);
     });
   }
 
-  bool HasRegionByName(std::string const & name) const
-  {
-    return m_countryPolygonsMap.count(name) != 0;
-  }
+  bool HasRegionByName(std::string const & name) const { return m_countryPolygonsMap.count(name) != 0; }
 
   CountryPolygons const & GetRegionByName(std::string const & name) const
   {
@@ -138,25 +130,26 @@ public:
   }
 
 private:
-  m4::Tree<std::reference_wrapper<const CountryPolygons>> m_regionsTree;
+  m4::Tree<std::reference_wrapper<CountryPolygons const>> m_regionsTree;
   std::unordered_map<std::string, CountryPolygons> m_countryPolygonsMap;
 };
 
-/// @return false if borderFile can't be opened
-bool LoadBorders(std::string const & borderFile, std::vector<m2::RegionD> & outBorders);
+using PolygonsList = std::vector<Polygon>;
 
-bool GetBordersRect(std::string const & baseDir, std::string const & country,
-                    m2::RectD & bordersRect);
+/// @return false if borderFile can't be opened
+bool LoadBorders(std::string const & borderFile, PolygonsList & outBorders);
+
+bool GetBordersRect(std::string const & baseDir, std::string const & country, m2::RectD & bordersRect);
 
 bool LoadCountriesList(std::string const & baseDir, CountryPolygonsCollection & countries);
 
 void GeneratePackedBorders(std::string const & baseDir);
 
 template <typename Source>
-std::vector<m2::RegionD> ReadPolygonsOfOneBorder(Source & src)
+PolygonsList ReadPolygonsOfOneBorder(Source & src)
 {
   auto const count = ReadVarUint<uint32_t>(src);
-  std::vector<m2::RegionD> result(count);
+  PolygonsList result(count);
   for (size_t i = 0; i < count; ++i)
   {
     std::vector<m2::PointD> points;
@@ -168,7 +161,7 @@ std::vector<m2::RegionD> ReadPolygonsOfOneBorder(Source & src)
 }
 
 void DumpBorderToPolyFile(std::string const & filePath, storage::CountryId const & mwmName,
-                          std::vector<m2::RegionD> const & polygons);
+                          PolygonsList const & polygons);
 void UnpackBorders(std::string const & baseDir, std::string const & targetDir);
 
 CountryPolygonsCollection const & GetOrCreateCountryPolygonsTree(std::string const & baseDir);

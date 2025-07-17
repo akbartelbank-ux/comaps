@@ -43,17 +43,11 @@
 "country_status_download_failed" = "It-tniżżil falla";
 
 /* Text in About screen */
-"about_headline" = "B' xejn għal kulħadd, magħmul bl-imħabba";
+"about_proposition_1" = "Offline, veloċi u faċli biex tużah";
 
 /* Text in About screen */
-"about_proposition_1" = "• Bla reklami, bla traċċar, bla kollezjoni ta' data";
-
-/* Text in About screen */
-"about_proposition_2" = "• Bla ħela ta' batterija, jaħdem offline";
-
-/* Text in About screen */
-"about_proposition_3" = "• Malajr, minimalista, żvillupat mill-komunità";
-"close" = "Ġħalaq";
+"about_proposition_2" = "Iffukat fuq il-privatezza u mingħajr reklami";
+"close" = "Għalaq";
 "download" = "Niżżel";
 
 /* REMOVE THIS STRING AFTER REFACTORING */
@@ -180,6 +174,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "E-mejl";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Ikkopja lejn il-Klipboard";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Ikkupjat fil-klibbord: %@";
 
@@ -191,6 +188,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Verżjoni ta' CoMaps: %@";
+"version %@ (%@)" = "Verżjoni %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Verżjoni: %@ (%@)\nData tal-Mappa: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Korsa";
@@ -248,7 +247,7 @@
 "pref_tts_language_title" = "Lingwa tal-vuċi";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Ittestja id-Direzzjonijiet tal-vuċi (TTS, Test għad-diskors)";
+"pref_tts_test_voice_title" = "Ittestja id-direzzjonijiet tal-vuċi";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Oħrajn";
@@ -261,6 +260,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Aħbarijiet";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "Imejl";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -290,7 +298,7 @@
 "panoramax_picture" = "Ritratt Panoramax";
 
 /* Text in menu */
-"rate_the_app" = "Għati rata lill-app";
+"rate_the_app" = "Agħti rata lil app";
 
 /* Text in menu */
 "help" = "Għajnuna";
@@ -305,16 +313,16 @@
 "copyright" = "Drittijiet tal-awtur";
 
 /* Text in menu + Button in the main Help dialog */
-"report_a_bug" = "Irrapporta problemi bl-app";
+"report_a_bug" = "Irrapporta problema";
 
 /* Button in the About screen */
 "report_incorrect_map_bug" = "Irrapporta jew sewwi informazzjoni żbaljata tal-mappa";
 
 /* Button in the About screen */
-"volunteer" = "Voluntier";
+"volunteer" = "Agħmel volontarjat u tejjeb CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Segwi u kkuntattjana:";
+"follow_us" = "Segwina";
 
 /* Alert text */
 "email_error_body" = "Il-klijent tal-posta elettronika ma ġiex ikkonfigurat. Jekk jogħġbok ikkonfiguraha jew ikkuntattjana fuq %@";
@@ -326,7 +334,7 @@
 "pref_calibration_title" = "Kalibrazzjoni tal-boxxla";
 
 /* Toast text when user hides UI with a long tap anywhere on the map */
-"long_tap_toast" = "Taptap fit-tul fuq il-mappa għal darb’ oħra biex tara l-interface";
+"long_tap_toast" = "Itteppja fit-tul darb’ oħra fuq il-mappa biex tara l-interface";
 
 /* Update all button text */
 "downloader_update_all_button" = "Aġġorna kollox";
@@ -528,7 +536,7 @@
 "add_opening_hours" = "Add opening hours";
 
 /* OpenStreetMap */
-"osm_explanation" = "Community-created OpenStreetMap data as of %@. Learn more about how to edit and update the map at OpenStreetMap.org";
+"osm_mapdata" = "Dejta tal-mappa minn OpenStreetMap";
 "osm_more_about" = "Aktar dwar OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,16 +544,16 @@
 "osm_profile" = "Profil ta’ OpenStreetMap";
 "osm_profile_promt" = "Oħloq kont OpenStreetMap jew idħol biex tippubblika l-editjar tal-mapep tiegħek fid-dinja.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) huwa proġett komunitarju biex tinbena mappa ħielsa u miftuħa. Huwa s-sors ewlieni tad-dejta tal-mapep fil-CoMaps u xogħlijiet simili għall-Wikipedija. Tista ’żżid jew teditja postijiet u dawn isiru disponibbli għal miljuni ta’ utenti madwar id-dinja kollha. \nIngħaqad mal-komunita’ u għen biex issir mappa aħjar għal kulħadd!";
-"osm_profile_login" = "Illoggja f’ OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Idħol fil-kont ta' OpenStreetMap";
+"osm_profile_reauthorize_promt" = "Il-kont ta' OpenStreetMap ġie skonnettjat minn din l-app";
+"osm_profile_reauthorize" = "Erġa' qabbad ma' OpenStreetMap";
+"osm_profile_remove_promt" = "Jekk ma tistax jew ma tridx terġa' tikkonnettja l-kont tiegħek, tista' sempliċement tneħħih minn din l-app";
+"osm_profile_remove" = "Neħħi l-kont ta' OpenStreetMap";
 "osm_profile_register_promt" = "M’ għandekx kont ta’ OpenStreetMap?";
 "osm_profile_register" = "Irreġistra f’ OpenStreetMap";
 "osm_profile_verfied_changes" = "Bidliet Ivverifikati";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Oħroġ mill-kont ta' OpenStreetMap";
+"osm_profile_delete" = "Ħassar il-kont ta' OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Last upload";
@@ -607,8 +615,8 @@
 
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "In-numru ta’ sulari m’ għandux jaqbeż il-%d";
-"editor_zip_code" = "Kodiċi ZIP";
-"error_enter_correct_zip_code" = "Daħħal kodiċi ZIP validu";
+"editor_zip_code" = "Kodiċi Postali";
+"error_enter_correct_zip_code" = "Daħħal kodiċi postali validu";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Il-Punt tal-Mappa";
@@ -741,13 +749,7 @@
 "start_from_my_position" = "Start from";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Please login to OpenStreetMap to automatically upload all your map edits. Learn more";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "here";
+"saved" = "Salvat";
 "core_entrance" = "Daħla";
 "error_enter_correct_name" = "Daħħal isem korrett";
 "bookmark_lists" = "Listi";
@@ -941,12 +943,6 @@
 /* edit track screen title */
 "track_title" = "Track";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";
 
@@ -1086,3 +1082,14 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Il-Korsija hija vojta - xejn x’ tissejvja";
 "edit_track" = "Editja l-Korsija";
+"osm_profile_view_notes" = "Ara n-noti";
+"osm_profile_view_edit_history" = "Ara l-istorja tal-modifiki";
+"about_headline" = "Proġett miftuħ u imsaħħaħ mill-komunità";
+"about_proposition_3" = "Trasparenti u mhux għal profitt";
+"osm_mapdata_explanation %@" = "Community-created map data as of *%@*. Learn more about how to edit and update the map at [OpenStreetMap.org](https://openstreetmap.org).";
+"pref_mapappearance_title" = "Kif tidher il-Mappa";
+"pref_maplanguage_title" = "Lingwa tal-mapep";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Lingwa Lokali";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";

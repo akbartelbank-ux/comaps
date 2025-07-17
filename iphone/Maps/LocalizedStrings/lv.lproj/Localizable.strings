@@ -43,16 +43,10 @@
 "country_status_download_failed" = "Lejupielāde neizdevās";
 
 /* Text in About screen */
-"about_headline" = "Bezmaksas, pieejama visiem un veidota ar mīlestību";
+"about_proposition_1" = "Bezsaistē, ātri un ērti lietojams";
 
 /* Text in About screen */
-"about_proposition_1" = "• Nesatur reklāmas, izsekošanu un nevāc datus";
-
-/* Text in About screen */
-"about_proposition_2" = "• Neizlādē bateriju, darbojas bez interneta pieslēguma";
-
-/* Text in About screen */
-"about_proposition_3" = "• Ātra, minimālistiska un kopienas izstrādāta";
+"about_proposition_2" = "Konfidencialitātei orientēts un bez reklāmām";
 "close" = "Aizvērt";
 "download" = "Lejupielādēt";
 
@@ -175,10 +169,13 @@
 "bookmark_share_email_subject" = "Hei, apskatiet manu grāmatzīmi CoMaps kartē!";
 
 /* Subject for emailed position */
-"my_position_share_email_subject" = "Hei, apskati manu atrašanās vietu „CoMaps“ kartē!";
+"my_position_share_email_subject" = "Sveiciens! Apskati manu atrašanās vietu CoMaps kartē!";
 
 /* Share by email button text, also used in editor and About. */
 "email" = "E-pasts";
+
+/* Text for message to copy something */
+"copy_to_clipboard" = "Ievietot starpliktuvē";
 
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Nokopēts starpliktuvē: %@";
@@ -191,6 +188,8 @@
 
 /* Prints version number in About dialog */
 "version" = "„CoMaps“ versija: %@";
+"version %@ (%@)" = "%@ (%@) versija";
+"version: %@ (%@)\nmap data: %@" = "Versija: %@ (%@)\nKartes dati: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Ceļi";
@@ -248,7 +247,7 @@
 "pref_tts_language_title" = "Balss valoda";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Pārbaudīt balss norādes (TTS, teksta pārvēršana runā)";
+"pref_tts_test_voice_title" = "Pārbaudīt balss norādes";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Cita";
@@ -261,6 +260,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Jaunumi";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-pasts";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +319,10 @@
 "report_incorrect_map_bug" = "Ziņojiet vai labojiet kļūdainus kartes datus";
 
 /* Button in the About screen */
-"volunteer" = "Brīvprātīgi palīdzēt";
+"volunteer" = "Iesaistīties un uzlabot CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Sekojiet un sazinieties ar mums:";
+"follow_us" = "Savienojies ar mums";
 
 /* Alert text */
 "email_error_body" = "E-pasta klients nav sagatavots darbam. Konfigurējiet to vai sazinieties ar mums: %@";
@@ -497,14 +505,14 @@
 "editor_time_allday" = "Visu dienu (24 stundas)";
 "editor_time_open" = "Atvērts";
 "editor_time_close" = "Slēgts";
-"editor_time_add_closed" = "Pievienot  laiku, kad nestrādā";
+"editor_time_add_closed" = "Pievienot ārpus darba laiku";
 "editor_time_title" = "Darba laiks";
 "editor_time_advanced" = "Paplašinātais režīms";
 "editor_time_simple" = "Parastais režīms";
 "editor_hours_closed" = "Laiks, kad slēgts";
 "editor_example_values" = "Piemēra vērtības";
 "editor_add_select_location" = "Izvēlieties atrašanās vietu";
-"editor_done_dialog_1" = "Jūs nomainījāt pasaules karti! Neturiet izmaiņas pie sevis, bet pastāstiet par tām saviem draugiem un rediģējiet kopā!";
+"editor_done_dialog_1" = "Tu izmainīji pasaules karti. Neturiet izmaiņas pie sevis, bet pastāsti par tām saviem draugiem, un labojiet kopā!";
 "share_with_friends" = "Kopīgot ar draugiem";
 "editor_report_problem_send_button" = "Sūtīt";
 "autodownload" = "Automātiska karšu lejupielāde";
@@ -528,7 +536,8 @@
 "add_opening_hours" = "Pievienot darba laiku";
 
 /* OpenStreetMap */
-"osm_explanation" = "Kopienas veidotie „OpenStreetMap“ dati, %@. Uzziniet vairāk par to, kā piedalīties kartes rediģēšanā un uzlabošanā vietnē „OpenStreetMap.org“.";
+"osm_mapdata" = "Kartes dati no OpenStreetMap";
+"osm_mapdata_explanation %@" = "Kopienas veidoti karšu dati, *%@*. Uzziniet vairāk par to, kā piedalīties kartes rediģēšanā un uzlabošanā vietnē „[OpenStreetMap.org](https://openstreetmap.org)“.";
 "osm_more_about" = "Vairāk par „OpenStreetMap“";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,16 +545,16 @@
 "osm_profile" = "„OpenStreetMap“ profils";
 "osm_profile_promt" = "Izveidojiet OpenStreetMap kontu vai piesakieties, lai publicētu savas kartes rediģējumus visā pasaulē.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) ir kopienas projekts, kura mērķis ir izveidot atvērtajos datos balstītu karti, kura ir pieejama bez maksas. Tas ir CoMaps galvenais karšu datu avots un darbojas līdzīgi kā Vikipēdija. Jūs varat pievienot vai rediģēt vietas, un tās kļūst pieejamas miljoniem lietotāju visā pasaulē.\nPievienojieties kopienai, lai palīdzētu izveidot labāku karti visiem!";
-"osm_profile_login" = "Ierakstīties OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Pieslēgties OpenStreetMap kontam";
+"osm_profile_reauthorize_promt" = "OpenStreetMap konts tika atvienots no šīs lietotnes";
+"osm_profile_reauthorize" = "Atkārtoti izveidot savienojumu ar OpenStreetMap";
+"osm_profile_remove_promt" = "Ja nevarat vai nevēlaties atkārtoti pievienot savu kontu, varat to vienkārši noņemt no šīs lietotnes";
+"osm_profile_remove" = "Noņemt OpenStreetMap kontu";
 "osm_profile_register_promt" = "Vai jums nav „OpenStreetMap“ konta?";
 "osm_profile_register" = "Reģistrējieties „OpenStreetMap“";
 "osm_profile_verfied_changes" = "Apstiprinātas izmaiņas";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Atteikties no OpenStreetMap konta";
+"osm_profile_delete" = "Dzēst OpenStreetMap kontu";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Pēdējo reizi augšupielādēja";
@@ -608,7 +617,7 @@
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "Stāvu skaits nedrīkst pārsniegt %d";
 "editor_zip_code" = "Pasta indekss";
-"error_enter_correct_zip_code" = "Ierakstiet pasta indeksu";
+"error_enter_correct_zip_code" = "Jāievada derīgs pasta kods";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Punkts kartē";
@@ -629,7 +638,7 @@
 "current_location_unknown_error_title" = "Pašreizējā vieta nav zināma.";
 "current_location_unknown_error_message" = "Nosakot jūsu atrašanās vietu, radās kļūda. Pārleicinieties, ka ierīce darbojas korekti un mēģiniet vēlreiz.";
 "location_services_disabled_header" = "Vietas noteikšanas servisi ir izslēgti";
-"location_services_disabled_message" = "Ierīces iestatījumos ieslēdziet pieeju ģeolokācijai.";
+"location_services_disabled_message" = "Ierīces iestatījumos jāiespējo piekļuve ģeolokācijai";
 "location_services_disabled_1" = "1. Atveriet iestatījumus";
 "location_services_disabled_2" = "2. Pieskarieties „Vietai\"";
 
@@ -741,13 +750,7 @@
 "start_from_my_position" = "Sākt no";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Ierakstieties „OpenStreetMap“, lai automātiski augšupielādētu visus kartes rediģējumus. Uzziniet vairāk";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "te";
+"saved" = "Saglabāts";
 "core_entrance" = "Ieeja";
 "error_enter_correct_name" = "Ierakstiet pareizu nosaukumu";
 "bookmark_lists" = "Saraksti";
@@ -786,7 +789,7 @@
 "export_file_gpx" = "Izgūt GPX formātā";
 "delete_list" = "Dzēst sarakstu";
 "hide_from_map" = "Slēpt kartē";
-"tags_loading_error_subtitle" = "Kļūda, ielādējot birkas. Mēģiniet vēlreiz.";
+"tags_loading_error_subtitle" = "Birku ielādēšanā atgadījās kļūda, lūgums mēģināt vēlreiz";
 "download_button" = "Lejupielādēt";
 "speedcams_alert_title" = "Fotoradari";
 "place_description_title" = "Vietas apraksts";
@@ -941,12 +944,6 @@
 /* edit track screen title */
 "track_title" = "Ceļš";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";
 
@@ -1086,3 +1083,13 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Ceļš ir tukšs – nav ko saglabāt";
 "edit_track" = "Labot ceļu";
+"osm_profile_view_edit_history" = "Skatīt labojumu vēsturi";
+"osm_profile_view_notes" = "Skatīt piezīmes";
+"about_headline" = "Atvērts projekts, kuru darbina kopiena";
+"about_proposition_3" = "Caurskatāma un bezpeļņas";
+"pref_mapappearance_title" = "Karšu izskats";
+"pref_maplanguage_title" = "Karšu valoda";
+"transliteration_title_disabled_summary" = "Atspējota, kad kartēs vienmēr izmanto vietējo valodu";
+"pref_maplanguage_local" = "Vietējā valoda";
+"existence_confirmed_time_ago" = "Pastāvēšana apstiprināta %@";
+"hours_confirmed_time_ago" = "Apstiprināts %@";

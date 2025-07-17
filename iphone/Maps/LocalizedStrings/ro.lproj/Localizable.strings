@@ -43,16 +43,10 @@
 "country_status_download_failed" = "Descărcarea a eșuat";
 
 /* Text in About screen */
-"about_headline" = "Gratuit pentru toată lumea, făcut cu dragoste";
+"about_proposition_1" = "Offline, rapid și ușor de utilizat";
 
 /* Text in About screen */
-"about_proposition_1" = "• Fără reclame, fără urmărire, fără colectare de date";
-
-/* Text in About screen */
-"about_proposition_2" = "• Nu consumă baterie, funcționează offline";
-
-/* Text in About screen */
-"about_proposition_3" = "• Rapid, minimalist, dezvoltat de comunitate";
+"about_proposition_2" = "Concentrat pe confidențialitate și fără reclame";
 "close" = "Închide";
 "download" = "Descarcă";
 
@@ -102,7 +96,7 @@
 "category_parking" = "Parcare";
 
 /* Search category for malls/clothes/shoes/gifts/jewellery/sport shops; any changes should be duplicated in categories.txt @category_shopping! */
-"category_shopping" = "Shopping";
+"category_shopping" = "Cumpărături";
 
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "La mâna a doua";
@@ -180,6 +174,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "E-mail";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Copiați în clipboard";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Copiat în notițe: %@";
 
@@ -191,6 +188,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Versiunea CoMaps: %@";
+"version %@ (%@)" = "Versiunea %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Versiunea: %@ (%@)\nDate cartografice: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Trasee";
@@ -248,7 +247,7 @@
 "pref_tts_language_title" = "Limba ghidului vocal";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Testarea indicațiilor vocale (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Testează direcțiile vocale";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Altceva";
@@ -261,6 +260,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Știri";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-Mail";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -314,7 +322,7 @@
 "volunteer" = "Pentru a fi voluntar";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Urmăriți-ne și contactați-ne:";
+"follow_us" = "Urmăriți-ne și contactați-ne";
 
 /* Alert text */
 "email_error_body" = "Aplicația de email nu a fost stabilită. Stabilește-o sau utilizează alt mod de a ne contacta la %@.";
@@ -430,7 +438,7 @@
 "dialog_routing_disclaimer_priority" = "— Condițiile de drum, legile și semnele rutiere sunt mai importante decât indicațiile navigatorului;";
 "dialog_routing_disclaimer_precision" = "— Harta poate conține greșeli, iar traseul sugerat pentru a ajunge la destinație nu e întotdeauna cel mai bun;";
 "dialog_routing_disclaimer_recommendations" = "— Traseele sugerate sunt doar niște recomandări;";
-"dialog_routing_disclaimer_borders" = "— Ai grijă în zonele de graniță: traseele create de aplicația noastră pot trece granița prin locuri nepermise;";
+"dialog_routing_disclaimer_borders" = "— Ai grijă în zonele de graniță: traseele create de aplicația noastră pot trece granița prin locuri nepermise.";
 "dialog_routing_disclaimer_beware" = "Fii vigilent și condu în siguranță!";
 "dialog_routing_check_gps" = "Verifică semnalul GPS";
 "dialog_routing_error_location_not_found" = "Crearea traseului a eșuat. Coordonatele GPS actuale nu au putut fi identificate.";
@@ -528,7 +536,8 @@
 "add_opening_hours" = "Adaugă orele de funcționare";
 
 /* OpenStreetMap */
-"osm_explanation" = "Date OpenStreetMap create de comunitate la data de %@. Aflați mai multe despre cum să editați și să actualizați harta la OpenStreetMap.org";
+"osm_mapdata" = "Datele hărții de la OpenStreetMap";
+"osm_mapdata_explanation %@" = "Date cartografice create de comunitate la data de *%@*. Aflați mai multe despre cum să editați și să actualizați harta la [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "Mai multe despre OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,16 +545,16 @@
 "osm_profile" = "Profil OpenStreetMap";
 "osm_profile_promt" = "Creați un cont OpenStreetMap sau conectați-vă pentru a vă publica edițiile de hartă în întreaga lume.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) este un proiect comunitar pentru construirea unei hărți libere și deschise. Este principala sursă de date cartografice în CoMaps și funcționează similar cu Wikipedia. Puteți adăuga sau edita locuri, iar acestea devin disponibile pentru milioane de utilizatori din întreaga lume. \nAlăturați-vă comunității și ajutați la crearea unei hărți mai bune pentru toată lumea!";
-"osm_profile_login" = "Conectați-vă la OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Conectează-te la contul OpenStreetMap";
+"osm_profile_reauthorize_promt" = "Contul OpenStreetMap a fost deconectat de la această aplicație";
+"osm_profile_reauthorize" = "Reconectează-te cu OpenStreetMap";
+"osm_profile_remove_promt" = "Dacă nu puteți sau nu doriți să vă reconectați contul, îl puteți elimina din această aplicație";
+"osm_profile_remove" = "Elimină contul OpenStreetMap";
 "osm_profile_register_promt" = "Nu ai un cont OpenStreetMap?";
 "osm_profile_register" = "Înregistrați-vă la OpenStreetMap";
 "osm_profile_verfied_changes" = "Modificări confirmate";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Deconectează-te de la contul OpenStreetMap";
+"osm_profile_delete" = "Șterge contul OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Ultima încărcare";
@@ -668,7 +677,7 @@
 "editor_edits_sent_message" = "Nota dvs. va fi trimisă către OpenStreetMap";
 "editor_comment_hint" = "Comentariu…";
 "editor_reset_edits_message" = "Ștergi toate modificările locale?";
-"editor_reset_edits_button" = "Șterge";
+"editor_reset_edits_button" = "Renunță";
 "editor_remove_place_message" = "Elimini locul adăugat?";
 "editor_remove_place_button" = "Elimină";
 "editor_place_doesnt_exist" = "Locul nu există";
@@ -741,13 +750,7 @@
 "start_from_my_position" = "Pornește de la";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Vă rugăm să vă conectați la OpenStreetMap pentru a încărca automat toate modificările aduse hărții. Aflați mai multe";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "aici";
+"saved" = "Salvat";
 "core_entrance" = "Intrare";
 "error_enter_correct_name" = "Introdu un nume corect";
 "bookmark_lists" = "Liste";
@@ -782,7 +785,7 @@
 "subway_data_unavailable" = "Harta de metrou nu este disponibilă";
 "title_error_downloading_bookmarks" = "A apărut o eroare";
 "popular_place" = "Populare";
-"export_file" = "Export KMZ";
+"export_file" = "Exportă KMZ";
 "export_file_gpx" = "Exportați GPX";
 "delete_list" = "Șterge lista";
 "hide_from_map" = "Ascunde de pe hartă";
@@ -941,17 +944,11 @@
 /* edit track screen title */
 "track_title" = "Traseu";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";
 
 /* App Tip #00 */
-"app_tip_00" = "Vă mulțumim că utilizați hărțile create de comunitatea noastră!";
+"app_tip_00" = "Mulțumim că folosești hărțile construite de comunitatea noastră!";
 
 /* App tip #01 */
 "app_tip_01" = "Cu donațiile și sprijinul dumneavoastră, putem crea cele mai bune hărți din lume!";
@@ -1057,7 +1054,7 @@
 "bookmarks_recently_deleted" = "Liste șterse recent";
 
 /* Title for the "Clear" button on the Recently Deleted Lists screen. */
-"clear" = "Șterge";
+"clear" = "Ștergere";
 
 /* Title for the "Delete All" button on the Recently Deleted Lists screen. */
 "delete_all" = "Ștergeți toate";
@@ -1086,3 +1083,13 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Traseul este gol - nu este nimic de salvat";
 "edit_track" = "Editează traseul";
+"osm_profile_view_edit_history" = "Vizualizați istoricul modificărilor";
+"osm_profile_view_notes" = "Vizualizați notițe";
+"about_headline" = "Proiect deschis, susținut de comunitate";
+"about_proposition_3" = "Transparent și non-profit";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"hours_confirmed_time_ago" = "Confirmed %@";
+"existence_confirmed_time_ago" = "Existence confirmed %@";

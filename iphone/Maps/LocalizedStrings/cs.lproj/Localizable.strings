@@ -43,16 +43,16 @@
 "country_status_download_failed" = "Stahování selhalo";
 
 /* Text in About screen */
-"about_headline" = "Zdarma pro všechny, vyrobené s láskou";
+"about_headline" = "Otevřený projekt vyvíjený komunitou";
 
 /* Text in About screen */
-"about_proposition_1" = "• Žádné reklamy, žádné sledování, žádný sběr dat";
+"about_proposition_1" = "Offline, rychlé a snadno použitelné";
 
 /* Text in About screen */
-"about_proposition_2" = "• Žádné vybíjení baterie, funguje offline";
+"about_proposition_2" = "Zaměřeno na soukromí a bez reklam";
 
 /* Text in About screen */
-"about_proposition_3" = "• Rychlé, minimalistické, vyvinuté komunitou";
+"about_proposition_3" = "Transparentní a neziskové";
 "close" = "Zavřít";
 "download" = "Stáhnout";
 
@@ -144,7 +144,7 @@
 "category_police" = "Policie";
 
 /* Search category for WiFi access; any changes should be duplicated in categories.txt @category_wifi! */
-"category_wifi" = "WiFi";
+"category_wifi" = "Wi-Fi";
 
 /* Search category for recycling; any changes should be duplicated in categories.txt @category_recycling! */
 "category_recycling" = "Recyklace";
@@ -180,6 +180,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "E-mail";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Zkopírovat do schránky";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Zkopírováno do schránky: %@";
 
@@ -191,6 +194,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Verze CoMaps: %@";
+"version %@ (%@)" = "Verze %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Verze: %@ (%@)\nMapová data: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Stopy";
@@ -248,7 +253,7 @@
 "pref_tts_language_title" = "Jazyk hlasu";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Otestovat hlasové pokyny (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Otestovat hlasové pokyny";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Ostatní";
@@ -261,6 +266,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Novinky";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-Mail";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +325,10 @@
 "report_incorrect_map_bug" = "Nahlášení nebo oprava nesprávných mapových dat";
 
 /* Button in the About screen */
-"volunteer" = "Dobrovolnictví";
+"volunteer" = "Staňte se dobrovolníkem a vylepšete CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Sledujte nás a kontaktujte nás:";
+"follow_us" = "Spojte se s námi";
 
 /* Alert text */
 "email_error_body" = "Emailový klient nebyl ještě nakonfigurován. Nastavte ho, prosím, nebo použijte jiný způsob k našemu kontaktování na %@";
@@ -434,7 +448,7 @@
 "dialog_routing_disclaimer_beware" = "Na silnici buďte pozorní a chovejte se bezpečně!";
 "dialog_routing_check_gps" = "Zkontrolovat signál GPS";
 "dialog_routing_error_location_not_found" = "Trasu se nepodařilo vytvořit. Nelze zjistit aktuální souřadnice GPS.";
-"dialog_routing_location_turn_wifi" = "Zkontrolujte signál GPS. Povolením připojení WiFi zpřesníte určení vaší polohy.";
+"dialog_routing_location_turn_wifi" = "Zkontrolujte signál GPS. Povolením připojení Wi-Fi zlepšíte přesnost určování vaší polohy.";
 "dialog_routing_location_turn_on" = "Povolit služby určování polohy";
 "dialog_routing_location_unknown_turn_on" = "Aktuální souřadnice GPS se nepodařilo zjistit. Pro výpočet trasy povolte služby určování polohy.";
 "dialog_routing_download_files" = "Stáhnout požadované soubory";
@@ -510,7 +524,7 @@
 "autodownload" = "Automaticky stahovat mapy";
 
 /* Place Page opening hours text */
-"closed_now" = "Nyní je zavřeno";
+"closed_now" = "Zavřeno";
 
 /* Place Page opening hours text */
 "daily" = "Denně";
@@ -528,7 +542,8 @@
 "add_opening_hours" = "Přidat otevírací dobu";
 
 /* OpenStreetMap */
-"osm_explanation" = "Data OpenStreetMap vytvořená komunitou ke dni %@. Další informace o tom, jak upravovat a aktualizovat mapu, najdete na stránkách OpenStreetMap.org";
+"osm_mapdata" = "Mapová data z OpenStreetMap";
+"osm_mapdata_explanation %@" = "Data map vytvořená komunitou ke dni *%@*. Další informace o tom, jak upravovat a aktualizovat mapu, najdete na stránkách [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "Další informace o projektu OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/Cs:Co_je_OpenStreetMap";
 
@@ -536,7 +551,7 @@
 "osm_profile" = "Profil OpenStreetMap";
 "osm_profile_promt" = "Vytvořte si účet OpenStreetMap nebo se přihlaste a zveřejněte své úpravy mapy celému světu.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) je komunitní projekt, jehož cílem je vytvořit svobodnou a otevřenou mapu. Je hlavním zdrojem mapových dat v aplikaci CoMaps a funguje podobně jako Wikipedie. Můžete přidávat nebo upravovat místa a ta se pak stanou dostupná milionům uživatelů po celém světě. \nPřipojte se ke komunitě a pomozte vytvořit lepší mapu pro všechny!";
-"osm_profile_login" = "Přihlásit se do OpenStreetMap";
+"osm_profile_login" = "Přihlásit se k účtu OpenStreetMap";
 "osm_profile_reauthorize_promt" = "Účet OpenStreetMap byl odpojen z této aplikace";
 "osm_profile_reauthorize" = "Znovu připojit pomocí OpenStreetMap";
 "osm_profile_remove_promt" = "Pokud nemůžete nebo nechcete znovu připojit svůj účet, můžete jej jednoduše odebrat z této aplikace";
@@ -608,7 +623,7 @@
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "Opravte počet poschodí, max. %d";
 "editor_zip_code" = "PSČ";
-"error_enter_correct_zip_code" = "Zadejte správné PSČ";
+"error_enter_correct_zip_code" = "Zadejte správné poštovní směrovací číslo";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Bod na mapě";
@@ -742,12 +757,6 @@
 
 /* Title for button when a route was saved. */
 "saved" = "Uloženo";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Přihlaste se do OpenStreetMap, abyste mohli automaticky nahrávat všechny své úpravy mapy. Více informací";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "zde";
 "core_entrance" = "Vstup";
 "error_enter_correct_name" = "Zadejte prosím správný název";
 "bookmark_lists" = "Seznamy";
@@ -941,12 +950,6 @@
 /* edit track screen title */
 "track_title" = "Dráha";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/cs/";
 
@@ -1087,4 +1090,10 @@
 "track_recording_toast_nothing_to_save" = "Trasa je prázdná - není co ukládat";
 "edit_track" = "Upravit trasu";
 "osm_profile_view_notes" = "Zobrazit poznámky";
-"osm_profile_view_edit_history" = "Zorbazit historii úprav";
+"osm_profile_view_edit_history" = "Zobrazit historii úprav";
+"pref_mapappearance_title" = "Vzhled mapy";
+"pref_maplanguage_title" = "Jazyk mapy";
+"transliteration_title_disabled_summary" = "Neaktivní, pokud se pro mapu vždy používá místní jazyk";
+"pref_maplanguage_local" = "Místní jazyk";
+"existence_confirmed_time_ago" = "Existence potvrzena %@";
+"hours_confirmed_time_ago" = "Potvrzeno %@";

@@ -1,5 +1,15 @@
 package app.organicmaps;
 
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_DISK_ERROR;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_DOWNLOAD_ERROR;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_DOWNLOAD_SUCCESS;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_NOT_ENOUGH_FREE_SPACE;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_NO_MORE_FILES;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.ERR_STORAGE_DISCONNECTED;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.nativeCancelCurrentFile;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.nativeGetBytesToDownload;
+import static app.organicmaps.sdk.DownloadResourcesLegacyActivity.nativeStartNextFileDownload;
+
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.ComponentName;
@@ -8,35 +18,32 @@ import android.location.Location;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
-
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.CallSuper;
-import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.base.BaseMwmFragmentActivity;
-import app.organicmaps.downloader.CountryItem;
-import app.organicmaps.downloader.MapManager;
+import app.organicmaps.downloader.MapManagerHelper;
 import app.organicmaps.intent.Factory;
-import app.organicmaps.location.LocationHelper;
-import app.organicmaps.location.LocationListener;
-import app.organicmaps.util.Config;
-import app.organicmaps.util.ConnectionState;
-import app.organicmaps.util.StringUtils;
+import app.organicmaps.sdk.Framework;
+import app.organicmaps.sdk.downloader.CountryItem;
+import app.organicmaps.sdk.downloader.MapManager;
+import app.organicmaps.sdk.location.LocationListener;
+import app.organicmaps.sdk.util.Config;
+import app.organicmaps.sdk.util.ConnectionState;
+import app.organicmaps.sdk.util.StringUtils;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
-
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textview.MaterialTextView;
-
 import java.util.List;
 import java.util.Objects;
 
@@ -44,15 +51,6 @@ import java.util.Objects;
 public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
 {
   private static final String TAG = DownloadResourcesLegacyActivity.class.getSimpleName();
-
-  // Error codes, should match the same codes in JNI
-  private static final int ERR_DOWNLOAD_SUCCESS = 0;
-  private static final int ERR_DISK_ERROR = -1;
-  private static final int ERR_NOT_ENOUGH_FREE_SPACE = -2;
-  private static final int ERR_STORAGE_DISCONNECTED = -3;
-  private static final int ERR_DOWNLOAD_ERROR = -4;
-  private static final int ERR_NO_MORE_FILES = -5;
-  private static final int ERR_FILE_IN_PROGRESS = -6;
 
   private MaterialTextView mTvMessage;
   private LinearProgressIndicator mProgress;
@@ -81,23 +79,9 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
 
   private int mCountryDownloadListenerSlot;
 
-  private interface Listener
-  {
-    // Called by JNI.
-    @Keep
-    @SuppressWarnings("unused")
-    void onProgress(int percent);
-
-    // Called by JNI.
-    @Keep
-    @SuppressWarnings("unused")
-    void onFinish(int errorCode);
-  }
-
-  private final LocationListener mLocationListener = new LocationListener()
-  {
+  private final LocationListener mLocationListener = new LocationListener() {
     @Override
-    public void onLocationUpdated(Location location)
+    public void onLocationUpdated(@NonNull Location location)
     {
       if (mCurrentCountry != null)
         return;
@@ -126,38 +110,37 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
         mChbDownloadCountry.setText(checkBoxText);
       }
 
-      LocationHelper.from(DownloadResourcesLegacyActivity.this).removeListener(this);
+      MwmApplication.from(DownloadResourcesLegacyActivity.this).getLocationHelper().removeListener(this);
     }
   };
 
-  private final Listener mResourcesDownloadListener = new Listener()
-  {
-    @Override
-    public void onProgress(final int percent)
-    {
-      if (!isFinishing())
-        mProgress.setProgressCompat(percent, true);
-    }
+  private final app.organicmaps.sdk.DownloadResourcesLegacyActivity.Listener mResourcesDownloadListener =
+      new app.organicmaps.sdk.DownloadResourcesLegacyActivity.Listener() {
+        @Override
+        public void onProgress(final int bytesDownloaded)
+        {
+          if (!isFinishing())
+            mProgress.setProgressCompat(bytesDownloaded, true);
+        }
 
-    @Override
-    public void onFinish(final int errorCode)
-    {
-      if (isFinishing())
-        return;
+        @Override
+        public void onFinish(final int errorCode)
+        {
+          if (isFinishing())
+            return;
 
-      if (errorCode == ERR_DOWNLOAD_SUCCESS)
-      {
-        final int res = nativeStartNextFileDownload(mResourcesDownloadListener);
-        if (res == ERR_NO_MORE_FILES)
-          finishFilesDownload(res);
-      }
-      else
-        finishFilesDownload(errorCode);
-    }
-  };
+          if (errorCode == ERR_DOWNLOAD_SUCCESS)
+          {
+            final int res = nativeStartNextFileDownload(mResourcesDownloadListener);
+            if (res == ERR_NO_MORE_FILES)
+              finishFilesDownload(res);
+          }
+          else
+            finishFilesDownload(errorCode);
+        }
+      };
 
-  private final MapManager.StorageCallback mCountryDownloadListener = new MapManager.StorageCallback()
-  {
+  private final MapManager.StorageCallback mCountryDownloadListener = new MapManager.StorageCallback() {
     @Override
     public void onStatusChanged(List<MapManager.StorageCallbackData> data)
     {
@@ -174,7 +157,7 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
           return;
 
         case CountryItem.STATUS_FAILED:
-          MapManager.showError(DownloadResourcesLegacyActivity.this, item, null);
+          MapManagerHelper.showError(DownloadResourcesLegacyActivity.this, item, null);
           return;
         }
       }
@@ -235,14 +218,14 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
   {
     super.onResume();
     if (!isFinishing())
-      LocationHelper.from(this).addListener(mLocationListener);
+      MwmApplication.from(this).getLocationHelper().addListener(mLocationListener);
   }
 
   @Override
   protected void onPause()
   {
     super.onPause();
-    LocationHelper.from(this).removeListener(mLocationListener);
+    MwmApplication.from(this).getLocationHelper().removeListener(mLocationListener);
     if (mAlertDialog != null && mAlertDialog.isShowing())
       mAlertDialog.dismiss();
     mAlertDialog = null;
@@ -250,8 +233,7 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
 
   private void setDownloadMessage(int bytesToDownload)
   {
-    mTvMessage.setText(getString(R.string.download_resources,
-                                 StringUtils.getFileSizeString(this, bytesToDownload)));
+    mTvMessage.setText(getString(R.string.download_resources, StringUtils.getFileSizeString(this, bytesToDownload)));
   }
 
   private boolean prepareFilesDownload(boolean showMap)
@@ -271,7 +253,8 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
       setDownloadMessage(bytes);
 
       mProgress.setMax(bytes);
-      mProgress.setProgressCompat(0, true);
+      // Start progress at 1% according to M3 guidelines
+      mProgress.setProgressCompat(bytes/100, true);
     }
     else
       finishFilesDownload(bytes);
@@ -388,11 +371,12 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
         CountryItem item = CountryItem.fill(mCurrentCountry);
         String fileSizeString = StringUtils.getFileSizeString(this, item.totalSize);
         mTvMessage.setText(getString(R.string.downloading_country_can_proceed, item.name, fileSizeString));
-        mProgress.setMax((int)item.totalSize);
-        mProgress.setProgressCompat(0, true);
+        mProgress.setMax((int) item.totalSize);
+        // Start progress at 1% according to M3 guidelines
+        mProgress.setProgressCompat((int) (item.totalSize/100), true);
 
         mCountryDownloadListenerSlot = MapManager.nativeSubscribe(mCountryDownloadListener);
-        MapManager.startDownload(mCurrentCountry);
+        MapManagerHelper.startDownload(mCurrentCountry);
         setAction(PROCEED_TO_MAP);
       }
       else
@@ -412,8 +396,10 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
     if (mAlertDialog != null && mAlertDialog.isShowing())
       return;
 
-    @StringRes final int titleId;
-    @StringRes final int messageId = switch (result)
+    @StringRes
+    final int titleId;
+    @StringRes
+    final int messageId = switch (result)
     {
       case ERR_NOT_ENOUGH_FREE_SPACE ->
       {
@@ -428,8 +414,8 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
       case ERR_DOWNLOAD_ERROR ->
       {
         titleId = R.string.connection_failure;
-        yield (ConnectionState.INSTANCE.isConnected() ? R.string.download_has_failed
-                                                      : R.string.common_check_internet_connection_dialog);
+        yield(ConnectionState.INSTANCE.isConnected() ? R.string.download_has_failed
+                                                     : R.string.common_check_internet_connection_dialog);
       }
       case ERR_DISK_ERROR ->
       {
@@ -439,17 +425,18 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
       default -> throw new AssertionError("Unexpected result code = " + result);
     };
 
-    mAlertDialog = new MaterialAlertDialogBuilder(this, R.style.MwmTheme_AlertDialog)
-        .setTitle(titleId)
-        .setMessage(messageId)
-        .setCancelable(true)
-        .setOnCancelListener((dialog) -> setAction(PAUSE))
-        .setPositiveButton(R.string.try_again, (dialog, which) -> {
-          setAction(TRY_AGAIN);
-          onTryAgainClicked();
-        })
-        .setOnDismissListener(dialog -> mAlertDialog = null)
-        .show();
+        mAlertDialog = new MaterialAlertDialogBuilder(this, R.style.MwmTheme_AlertDialog)
+                           .setTitle(titleId)
+                           .setMessage(messageId)
+                           .setCancelable(true)
+                           .setOnCancelListener((dialog) -> setAction(PAUSE))
+                           .setPositiveButton(R.string.try_again,
+                                              (dialog, which) -> {
+                                                setAction(TRY_AGAIN);
+                                                onTryAgainClicked();
+                                              })
+                           .setOnDismissListener(dialog -> mAlertDialog = null)
+                           .show();
   }
 
   @Override
@@ -458,8 +445,4 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
   {
     return R.style.MwmTheme_DownloadResourcesLegacy;
   }
-
-  private static native int nativeGetBytesToDownload();
-  private static native int nativeStartNextFileDownload(Listener listener);
-  private static native void nativeCancelCurrentFile();
 }

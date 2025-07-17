@@ -2,7 +2,7 @@ import SwiftUI
 
 /// View for the settings
 struct SettingsView: View {
-    // MARK: - Properties
+    // MARK: Properties
     
     /// The dismiss action of the environment
     @Environment(\.dismiss) private var dismiss
@@ -32,8 +32,16 @@ struct SettingsView: View {
     @State private var hasIncreasedFontsize: Bool = false
     
     
+    /// The selected language for the map
+    @State var selectedLanguageForMap: Settings.MapLanguage.ID? = nil
+    
+    
     /// If names should be transliterated to Latin
     @State private var shouldTransliterateToLatin: Bool = true
+    
+    
+    /// The selected map appearance
+    @State private var selectedMapAppearance: Settings.Appearance = .auto
     
     
     /// The selected appearance
@@ -132,15 +140,39 @@ struct SettingsView: View {
                     Toggle("big_font", isOn: $hasIncreasedFontsize)
                         .tint(.accent)
                     
-                    Toggle("transliteration_title", isOn: $shouldTransliterateToLatin)
-                        .tint(.accent)
-                    
-                    Picker(selection: $selectedAppearance) {
-                        ForEach(Settings.Appearance.allCases) { appearance in
-                            Text(appearance.description)
+                    Picker(selection: $selectedLanguageForMap) {
+                        ForEach(Settings.availableLanguagesForMap) { languageForMap in
+                            Text(languageForMap.localizedName)
+                                .tag(languageForMap.id)
+                            
+                            if languageForMap.id == "auto" || languageForMap.id == "default" {
+                                Divider()
+                            }
                         }
                     } label: {
-                        Text("pref_appearance_title")
+                        Text("pref_maplanguage_title")
+                    }
+                    
+                    Toggle(isOn: $shouldTransliterateToLatin) {
+                        VStack(alignment: .leading) {
+                            Text("transliteration_title")
+                            
+                            if selectedLanguageForMap == "default" {
+                                Text("transliteration_title_disabled_summary")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .tint(.accent)
+                    .disabled(selectedLanguageForMap == "default")
+                    
+                    Picker(selection: $selectedMapAppearance) {
+                        ForEach(Settings.Appearance.allCases) { mapAppearance in
+                            Text(mapAppearance.description)
+                        }
+                    } label: {
+                        Text("pref_mapappearance_title")
                     }
                 }
                 
@@ -198,6 +230,14 @@ struct SettingsView: View {
                 }
                 
                 Section {
+                    Picker(selection: $selectedAppearance) {
+                        ForEach(Settings.Appearance.allCases) { appearance in
+                            Text(appearance.description)
+                        }
+                    } label: {
+                        Text("pref_appearance_title")
+                    }
+                    
                     Toggle("pref_calibration_title", isOn: $shouldCalibrateCompass)
                         .tint(.accent)
                     
@@ -235,7 +275,7 @@ struct SettingsView: View {
                     Text("enable_logging_warning_message")
                 }
             }
-            .navigationTitle(String(localized: "settings"))
+            .navigationTitle("settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -255,7 +295,9 @@ struct SettingsView: View {
             has3dBuildings = Settings.has3dBuildings
             hasAutomaticDownload = Settings.hasAutomaticDownload
             hasIncreasedFontsize = Settings.hasIncreasedFontsize
+            selectedLanguageForMap = Settings.languageForMap
             shouldTransliterateToLatin = Settings.shouldTransliterateToLatin
+            selectedMapAppearance = Settings.mapAppearance
             selectedAppearance = Settings.appearance
             shouldSync = Settings.shouldSync
             shouldCalibrateCompass = Settings.shouldCalibrateCompass
@@ -281,8 +323,16 @@ struct SettingsView: View {
         .onChange(of: hasIncreasedFontsize) { changedHasIncreasedFontsize in
             Settings.hasIncreasedFontsize = changedHasIncreasedFontsize
         }
+        .onChange(of: selectedLanguageForMap) { changedSelectedLanguageForMap in
+            if let changedSelectedLanguageForMap {
+                Settings.languageForMap = changedSelectedLanguageForMap
+            }
+        }
         .onChange(of: shouldTransliterateToLatin) { changedShouldTransliterateToLatin in
             Settings.shouldTransliterateToLatin = changedShouldTransliterateToLatin
+        }
+        .onChange(of: selectedMapAppearance) { changedSelectedMapAppearance in
+            Settings.mapAppearance = changedSelectedMapAppearance
         }
         .onChange(of: selectedAppearance) { changedSelectedAppearance in
             Settings.appearance = changedSelectedAppearance

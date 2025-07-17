@@ -1,5 +1,6 @@
 protocol PlacePageInteractorProtocol: AnyObject {
   func viewWillAppear()
+  func viewWillDisappear()
   func updateTopBound(_ bound: CGFloat, duration: TimeInterval)
 }
 
@@ -19,12 +20,11 @@ class PlacePageInteractor: NSObject {
     self.mapViewController = mapViewController
     super.init()
     addToBookmarksManagerObserverList()
-    subscribeOnTrackActivePointUpdates()
+    subscribeOnTrackActivePointUpdatesIfNeeded()
   }
 
   deinit {
     removeFromBookmarksManagerObserverList()
-    unsubscribeFromTrackActivePointUpdates()
   }
 
   private func updatePlacePageIfNeeded() {
@@ -53,7 +53,8 @@ class PlacePageInteractor: NSObject {
     }
   }
 
-  private func subscribeOnTrackActivePointUpdates() {
+  private func subscribeOnTrackActivePointUpdatesIfNeeded() {
+    unsubscribeFromTrackActivePointUpdates()
     guard placePageData.objectType == .track, let trackData = placePageData.trackData else { return }
     bookmarksManager.setElevationActivePointChanged(trackData.trackId) { [weak self] distance in
       self?.trackActivePointPresenter?.updateActivePointDistance(distance)
@@ -65,7 +66,6 @@ class PlacePageInteractor: NSObject {
   }
 
   private func unsubscribeFromTrackActivePointUpdates() {
-    guard placePageData.trackData?.onActivePointChangedHandler != nil else { return }
     bookmarksManager.resetElevationActivePointChanged()
     bookmarksManager.resetElevationMyPositionChanged()
   }
@@ -87,6 +87,10 @@ extension PlacePageInteractor: PlacePageInteractorProtocol {
       return
     }
     updatePlacePageIfNeeded()
+  }
+
+  func viewWillDisappear() {
+    unsubscribeFromTrackActivePointUpdates()
   }
 
   func updateTopBound(_ bound: CGFloat, duration: TimeInterval) {
@@ -210,6 +214,16 @@ extension PlacePageInteractor: PlacePageButtonsViewControllerDelegate {
 // MARK: - PlacePageEditBookmarkOrTrackViewControllerDelegate
 
 extension PlacePageInteractor: PlacePageEditBookmarkOrTrackViewControllerDelegate {
+  func didUpdate(color: UIColor, category: MWMMarkGroupID, for data: PlacePageEditData) {
+    switch data {
+    case .bookmark(let bookmarkData):
+      let bookmarkColor = BookmarkColor.bookmarkColor(from: color) ?? bookmarkData.color
+      MWMPlacePageManagerHelper.updateBookmark(placePageData, color: bookmarkColor, category: category)
+    case .track:
+      MWMPlacePageManagerHelper.updateTrack(placePageData, color: color, category: category)
+    }
+  }
+  
   func didPressEdit(_ data: PlacePageEditData) {
     switch data {
     case .bookmark:
@@ -291,6 +305,10 @@ extension PlacePageInteractor: ActionBarViewControllerDelegate {
         case .trackIsEmpty:
           self?.presenter?.closeAnimated()
         }
+      }
+    case .notSaveTrackRecording:
+      TrackRecordingManager.shared.stop() { [weak self] result in
+          self?.presenter?.closeAnimated()
       }
     @unknown default:
       fatalError()

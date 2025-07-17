@@ -6,7 +6,8 @@ on:
       - main
 
 env:
-  JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64  # Java 17 is required for Android Gradle 8 plugin
+  JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64  # Java 21 is required for Android Gradle 8 plugin
+  SKIP_MAP_DOWNLOAD: true
 
 jobs:
   lint:
@@ -22,9 +23,9 @@ jobs:
         shell: bash
         run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
 
-      - name:  Init boost, generate textures
+      - name: Configure repository
         shell: bash
-        run: ./configure.sh --skip-map-download
+        run: SKIP_GENERATE_SYMBOLS=1 ./configure.sh
 
       - name: Lint
         shell: bash
@@ -65,6 +66,7 @@ jobs:
           libxinerama-dev \
           libxcursor-dev \
           libxi-dev \
+          python3-protobuf \
           zlib1g-dev
 
       - name: Checkout sources
@@ -75,10 +77,6 @@ jobs:
       - name: Parallel submodules checkout
         shell: bash
         run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
-
-      - name:  Init boost, generate textures
-        shell: bash
-        run: ./configure.sh --skip-map-download
 
       - name: Configure ccache
         uses: hendrikmuhs/ccache-action@v1.2
