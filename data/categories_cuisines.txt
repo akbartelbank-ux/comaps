@@ -1058,7 +1058,6 @@ he:מטבח טבעוני
 sk:Vegetariánske jedlá
 sr:Вегетаријанска|Вегетаријанци|Vegetarijanska|Vegetarijanci
 
-# Vegan is also Vegetarian
 cuisine-vegan
 en:Vegan|Vegetarian|veg cafe
 ru:Веганская кухня|Вегетарианская кухня
@@ -2931,3 +2930,174 @@ sr:Веганска|Вегетаријанска|Вегетаријанци|Ве
 # el:Βιετναμέζικη κουζίνα
 # he:מטבח וייטנאמי
 # sk:Vietnamská kuchyňa
+
+cuisine-juice
+en:Juice
+
+cuisine-wings
+en:Wings
+
+cuisine-dessert
+en:Dessert
+
+cuisine-frozen_yogurt
+en:Frozen Yogurt
+
+cuisine-tacos
+en:Tacos
+
+cuisine-dumplings
+en:Dumplings
+
+cuisine-taiwanese
+en:Taiwanese
+
+cuisine-british
+en:British
+
+cuisine-middle_eastern
+en:Middle Eastern
+
+cuisine-shawarma
+en:Shawarma
+
+cuisine-pretzel
+en:Pretzel
+
+cuisine-bistro
+en:Bistro
+
+cuisine-poke
+en:Poke
+
+cuisine-hotpot
+en:Hotpot
+
+cuisine-latin_american
+en:Latin American
+
+cuisine-hawaiian
+en:Hawaiian
+
+cuisine-churro
+en:Churro
+
+cuisine-western
+en:Western
+
+cuisine-french_fries
+en:French Fries
+
+cuisine-fried_food
+en:Fried Food
+
+cuisine-empanada
+en:Empanada
+
+cuisine-piadina
+en:Piadina
+
+cuisine-buffet
+en:Buffet
+
+cuisine-european
+en:European
+
+cuisine-bar_and_grill
+en:Bar and Grill
+
+cuisine-jamaican
+en:Jamaican
+
+cuisine-waffle
+en:Waffle
+
+cuisine-potato
+en:Potato
+
+cuisine-meat
+en:Meat
+
+cuisine-nepalese
+en:Nepalese
+
+cuisine-brunch
+en:Brunch
+
+cuisine-ukrainian
+en:Ukrainian
+
+cuisine-cuban
+en:Cuban
+
+cuisine-uzbek
+en:Uzbek
+
+cuisine-bolivian
+en:Bolivian
+
+cuisine-yakiniku
+en:Yakiniku
+
+cuisine-afghan
+en:Afghan
+
+cuisine-syrian
+en:Syrian
+
+cuisine-cantonese
+en:Cantonese
+
+cuisine-french_tacos
+en:French Tacos
+
+cuisine-snack
+en:Snack
+
+cuisine-danish
+en:Danish
+
+cuisine-soup
+en:Soup
+
+cuisine-swedish
+en:Swedish
+
+cuisine-falafel
+en:Falafel
+
+cuisine-rice_noodle
+en:Rice Noodle
+
+cuisine-czech
+en:Czech
+
+cuisine-teppanyaki
+en:Teppanyaki
+
+cuisine-pakistani
+en:Pakistani
+
+cuisine-colombian
+en:Colombian
+
+cuisine-cajun
+en:Cajun
+
+cuisine-takoyaki
+en:Takoyaki
+
+cuisine-mongolian_grill
+en:Mongolian Grill
+
+cuisine-yakitori
+en:Yakitori
+
+cuisine-southern
+en:Southern
+
+cuisine-pie_and_mash
+en:Pie and Mash
+
+cuisine-venezuelan
+en:Venezuelan

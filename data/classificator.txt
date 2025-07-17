@@ -379,6 +379,63 @@ world  +
         vegan  -
         vegetarian  -
         vietnamese  -
+        juice  -
+        wings  -
+        dessert  -
+        tacos  -
+        dumplings  -
+        taiwanese  -
+        british  -
+        shawarma  -
+        pretzel  -
+        bistro  -
+        poke  -
+        hotpot  -
+        hawaiian  -
+        churro  -
+        western  -
+        empanada  -
+        piadina  -
+        buffet  -
+        european  -
+        jamaican  -
+        waffle  -
+        potato  -
+        meat  -
+        nepalese  -
+        brunch  -
+        ukrainian  -
+        cuban  -
+        uzbek  -
+        bolivian  -
+        yakiniku  -
+        afghan  -
+        syrian  -
+        cantonese  -
+        snack  -
+        danish  -
+        soup  -
+        swedish  -
+        falafel  -
+        czech  -
+        teppanyaki  -
+        pakistani  -
+        colombian  -
+        cajun  -
+        takoyaki  -
+        yakitori  -
+        southern  -
+        venezuelan  -
+        frozen_yogurt  -
+        middle_eastern  -
+        latin_american  -
+        french_fries  -
+        fried_food  -
+        bar_and_grill  -
+        french_tacos  -
+        rice_noodle  -
+        mongolian_grill  -
+        pie_and_mash  -
         {}
     drinking_water  +
         no  -

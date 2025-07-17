@@ -95,10 +95,10 @@ railway|rail;28;
 highway|service|parking_aisle;[highway=service][service=parking_aisle];;name;int_name;29;
 place|hamlet;30;
 moved:highway|road:05.2024;31;highway|road
-deprecated:highway|track|grade2:04.2024;[highway=track][tracktype=grade2];x;name;int_name;32;highway|track
+cuisine|venezuelan;32;
 # ~1.5M usages w/o a more specific wetland=*
 natural|wetland;33;
-deprecated:highway|track|grade3:04.4024;[highway=track][tracktype=grade3];x;name;int_name;34;highway|track
+cuisine|southern;34;
 # ~1M usages.
 power|minor_line;[power=minor_line][!location];;;;35;
 amenity|school;36;
@@ -107,20 +107,20 @@ highway|cycleway;37;
 # ~16M usages.
 power|pole;38;
 moved:amenity|place_of_worship:05.2024;39;amenity|place_of_worship
-deprecated:highway|track|grade1:04.2024;[highway=track][tracktype=grade1];x;name;int_name;40;highway|track
+cuisine|yakitori;40;
 addr:interpolation|odd;41;
 highway|service|driveway;[highway=service][service=driveway];;name;int_name;42;
 addr:interpolation|even;43;
 highway|motorway_link;44;
 waterway|stream|intermittent;[waterway=stream][intermittent=yes];;name;int_name;45;
-deprecated:highway|track|grade4:04.2024;[highway=track][tracktype=grade4];x;name;int_name;46;highway|track
+cuisine|mongolian_grill;46;
 natural|water|pond;[natural=water][water=pond];;name;int_name;47;
 landuse|farmland;48;
 barrier|fence;49;
 natural|water|lake;[natural=water][water=lake];;name;int_name;50;
 # ~3M usages. TODO: consolidate all other footway=link/etc. values into highway-footway-minor.
 highway|footway|crossing;[highway=footway][footway=crossing];;name;int_name;51;
-deprecated:waterway|riverbank:05.2024;52;x
+cuisine|takoyaki;52;
 # 600k+ usages.
 highway|path|bicycle;[highway=path][bicycle=designated];;;;53;
 landuse|meadow;54;
@@ -134,7 +134,7 @@ waterway|ditch;60;
 amenity|restaurant;61;
 # TODO: deprecated, 250k, replace with natural=water + water=reservoir?
 landuse|reservoir;62;
-deprecated:highway|track|grade5:04.2024;[highway=track][tracktype=grade5];x;name;int_name;63;highway|track
+cuisine|cajun;63;
 amenity|bench;64;
 # Branch railway lines include ordinary railway=rail w/o any specific usage= or service=, ~500k usages.
 # Using service= together with usage=branch is a mismapping, but people do it, so exclude explicitly.
@@ -168,8 +168,8 @@ highway|residential|bridge;[highway=residential][bridge?];;name;int_name;81;
 # railway|rail|spur|bridge;...,[railway=rail][!service][usage?][usage!=main|branch|tourism|utility][bridge?];...
 # railway|rail|service|bridge;[railway=rail][service?][service!=spur][bridge?];...
 railway|rail|bridge;[railway=rail][bridge?][dont=match];;name;int_name;82;
-deprecated:boundary|administrative|10:04.2024;[boundary=administrative][admin_level=10];x;name;int_name;83;
-deprecated:boundary|administrative|6:04.2024;[boundary=administrative][admin_level=6];x;name;int_name;84;
+cuisine|colombian;83;
+cuisine|pakistani;84;
 highway|secondary|bridge;[highway=secondary][bridge?];;name;int_name;85;
 highway|tertiary|bridge;[highway=tertiary][bridge?];;name;int_name;86;
 barrier|bollard;87;
@@ -200,7 +200,7 @@ amenity|recycling|container;[amenity=recycling][recycling_type=container];;name;
 leisure|garden;110;
 landuse|commercial;111;
 moved:railway|station:05.2024;112;railway|station
-deprecated:highway|path|hiking:04.2024;[highway=path][route=hiking],[highway=path][sac_scale=hiking];x;name;int_name;113;highway|path
+cuisine|teppanyaki;113;
 # ~200k usages.
 amenity|hospital;114;
 # TODO: merge with "intermittent".
@@ -225,7 +225,7 @@ place|suburb;128;
 landuse|allotments;129;
 landuse|forest|coniferous;[landuse=forest][wood=coniferous],[landuse=forest][leaf_type=coniferous],[natural=wood][wood=coniferous],[natural=wood][leaf_type=coniferous];;name;int_name;130;
 landuse|forest|mixed;[landuse=forest][wood=mixed],[landuse=forest][leaf_type=mixed],[landuse=forest][leaf_cycle=mixed],[natural=wood][wood=mixed],[natural=wood][leaf_type=mixed],[natural=wood][leaf_cycle=mixed];;name;int_name;131;
-deprecated:natural|wood|mixed:01.2020;[natural=wood][wood=mixed],[natural=wood][leaf_type=mixed],[natural=wood][leaf_cycle=mixed];x;name;int_name;132;landuse|forest|mixed
+cuisine|czech;132;
 sport|tennis;133;
 # ~730k usages.
 landuse|vineyard;134;
@@ -242,7 +242,7 @@ highway|motorway_link|bridge;[highway=motorway_link][bridge?];;name;int_name;143
 # but seems like its being used standalone still in which case usefull for e.g. hiking.
 railway|abandoned;144;
 amenity|parking|private;[amenity=parking][access=private];;name;int_name;145;
-deprecated:boundary|administrative|7:04.2024;[boundary=administrative][admin_level=7];x;name;int_name;146;
+cuisine|rice_noodle;146;
 tourism|attraction;147;
 natural|water|reservoir;[natural=water][water=reservoir];;name;int_name;148;
 # ~430k usages.
@@ -251,7 +251,7 @@ railway|tram;150;
 # ~430k usages.
 amenity|toilets;151;
 natural|water|basin;[natural=water][water=basin];;name;int_name;152;
-deprecated:highway|footway|permissive:12.2023;[highway=footway][access=permissive],[highway=footway][foot=permissive];x;name;int_name;153;highway|footway
+cuisine|falafel;153;
 leisure|picnic_table;154;
 landuse|construction;155;
 tourism|viewpoint;156;
@@ -266,13 +266,13 @@ shop|bakery;162;
 highway|construction;163;
 highway|cycleway|bridge;[highway=cycleway][bridge?];;name;int_name;164;
 leisure|sports_centre;165;
-deprecated:highway|path|mountain_hiking:04.2024;[highway=path][sac_scale=mountain_hiking];x;name;int_name;166;highway|path
+cuisine|swedish;166;
 tourism|camp_site;167;
 highway|bridleway;168;
 natural|heath;169;
 landuse|basin;170;
 amenity|library;171;
-deprecated:natural|wood|coniferous:01.2020;[natural=wood][wood=coniferous],[natural=wood][leaf_type=coniferous];x;name;int_name;172;landuse|forest|coniferous
+cuisine|soup;172;
 landuse|recreation_ground;173;
 landuse|village_green;174;
 amenity|drinking_water;175;
@@ -286,7 +286,7 @@ natural|beach;182;
 highway|footway|tunnel;[highway=footway][tunnel?],[highway=footway][location=underground];;name;int_name;183;
 shop|hairdresser;184;
 amenity|hunting_stand;185;
-deprecated:boundary|administrative|9:04.2024;[boundary=administrative][admin_level=9];x;name;int_name;186;
+cuisine|danish;186;
 amenity|fountain;187;
 natural|beach|sand;[natural=beach][surface=sand];;name;int_name;188;
 amenity|bar;189;
@@ -299,12 +299,12 @@ piste:type|nordic;195;
 natural|beach|gravel;[natural=beach][surface=gravel];;name;int_name;196;
 railway|crossing;197;
 boundary|national_park;198;
-deprecated:natural|wood|deciduous:01.2020;[natural=wood][wood=deciduous],[natural=wood][leaf_type=deciduous],[natural=wood][leaf_cycle=deciduous];x;name;int_name;199;landuse|forest|deciduous
+cuisine|snack;199;
 waterway|dam;200;
 amenity|charging_station|motorcar;[amenity=charging_station][motorcar?];;name;int_name;201;
 leisure|golf_course;202;
 highway|service|bridge;[highway=service][bridge?];;name;int_name;203;
-deprecated:power|minor_line:01.2017;204;x
+cuisine|french_tacos;204;
 # Marsh 500K usages, wet_meadow 160K
 natural|wetland|marsh;[natural=wetland][wetland=marsh],[natural=wetland][wetland=wet_meadow],[natural=wetland][wetland=dambo];;;;205;
 leisure|stadium;206;
@@ -321,7 +321,7 @@ place|county;215;
 sport|table_tennis;216;
 sport|beachvolleyball;217;
 sport|volleyball;218;
-deprecated:power|station:07.2025;219;x
+cuisine|cantonese;219;
 sport|swimming;220;
 leisure|track;221;
 sport|skateboard;222;
@@ -331,25 +331,25 @@ sport|baseball;225;
 highway|service|area;[highway=service][area?];;name;int_name;226;
 highway|residential|area;[highway=residential][area?];;name;int_name;227;
 amenity|bus_station;228;
-deprecated:highway|track|permissive:12.2023;[highway=track][access=permissive];x;name;int_name;229;highway|track
+cuisine|syrian;229;
 waterway|drain|tunnel;[waterway=drain][tunnel?];;name;int_name;230;
 landuse|cemetery|christian;[landuse=cemetery][religion=christian];;name;int_name;231;
 highway|cycleway|tunnel;[highway=cycleway][tunnel?];;name;int_name;232;
 amenity|parking|permissive;[amenity=parking][access=permissive];;name;int_name;233;
-deprecated:boundary|administrative|5:04.2024;[boundary=administrative][admin_level=5];x;name;int_name;234;
+cuisine|afghan;234;
 highway|unclassified|tunnel;[highway=unclassified][tunnel?];;name;int_name;235;
 amenity|recycling|centre;[amenity=recycling][recycling_type=centre];;name;int_name;236;
 amenity|recycling;237;
 highway|residential|tunnel;[highway=residential][tunnel?];;name;int_name;238;
 aeroway|helipad;239;
-deprecated:highway|path|permissive:12.2023;[highway=path][access=permissive];x;name;int_name;240;highway|path
+cuisine|yakiniku;240;
 # ~530k usages.
 place|islet;241;
 sport|basketball;242;
 amenity|cinema;243;
 amenity|theatre;244;
 sport|chess;245;
-deprecated:railway|spur:06.2023;246;x
+cuisine|bolivian;246;
 aerialway|station;247;
 landuse|brownfield;248;
 aeroway|apron;249;
@@ -382,7 +382,7 @@ tourism|alpine_hut;275;
 highway|footway|area;[highway=footway][area?];;name;int_name;276;
 tourism|hostel;277;
 waterway|river|tunnel;[waterway=river][tunnel?];;name;int_name;278;
-deprecated:boundary|administrative|county:04.2024;[boundary=administrative][border_type=county];x;name;int_name;279;
+cuisine|uzbek;279;
 highway|road|bridge;[highway=road][bridge?];;name;int_name;280;
 boundary|administrative|3;[boundary=administrative][admin_level=3];;name;int_name;281;
 power|generator|solar;[power=generator][generator:source=solar];;name;int_name;282;
@@ -398,18 +398,18 @@ power|generator|hydro;[power=generator][generator:source=hydro];;name;int_name;2
 railway|subway|tunnel;[railway=subway][tunnel?];;name;int_name;292;
 barrier|city_wall;293;
 place|farm;294;
-deprecated:boundary|administrative|11:04.2024;[boundary=administrative][admin_level=11];x;name;int_name;295;
+cuisine|cuban;295;
 waterway|weir;296;
 highway|secondary|tunnel;[highway=secondary][tunnel?];;name;int_name;297;
 # TODO: its a mismapping likely, if there is a bridge structure still, then it should be railway=disused.
 railway|abandoned|bridge;[railway=abandoned][bridge?];;name;int_name;298;
 man_made|lighthouse;299;
-deprecated:highway|path|demanding_mountain_hiking:04.2024;[highway=path][sac_scale=demanding_mountain_hiking];x;name;int_name;300;highway|path|difficult
+cuisine|ukrainian;300;
 man_made|storage_tank;301;
 man_made|silo;302;
 power|generator;303;
 highway|pedestrian|bridge;[highway=pedestrian][bridge?];;name;int_name;304;
-deprecated:man_made|pipeline|overground:02.2022;[man_made=pipeline][location=overground];x;name;int_name;305;man_made|pipeline
+cuisine|brunch;305;
 natural|saddle;306;
 mountain_pass;[mountain_pass];;name;int_name;307;
 highway|raceway;308;
@@ -418,12 +418,12 @@ highway|primary_link|bridge;[highway=primary_link][bridge?];;name;int_name;310;
 man_made|tower|communication;[man_made=tower][tower:type=communication],[man_made=mast][tower:type=communication];;name;int_name;311;
 sport|equestrian;312;
 tourism|information|office;[tourism=information][information=office];;name;int_name;313;
-deprecated:highway|footway|hiking:04.2024;[highway=footway][sac_scale=hiking];x;name;int_name;314;highway|path
+cuisine|nepalese;314;
 aeroway|gate;315;
 # TODO: railway=preserved is deprecated in OSM, recommended mapping is railway:preserved=yes + railway=*
 railway|preserved;316;
 highway|path|horse;[highway=path][horse?];;name;int_name;317;
-deprecated:landuse|field:06.2025;318;x
+cuisine|meat;318;
 hwtag|nocycleway;319;
 leisure|water_park;320;
 # 1M usages
@@ -435,7 +435,7 @@ amenity|grave_yard|christian;[amenity=grave_yard][religion=christian];;name;int_
 highway|trunk|tunnel;[highway=trunk][tunnel?];;name;int_name;326;
 highway|steps|tunnel;[highway=steps][tunnel?],[highway=steps][location=underground];;name;int_name;327;
 amenity|car_sharing;328;
-deprecated:sport|football:10.2021;329;sport|soccer
+cuisine|potato;329
 highway|steps|bridge;[highway=steps][bridge?];;name;int_name;330;
 highway|track|tunnel;[highway=track][tunnel?];;name;int_name;331;
 highway|pedestrian|tunnel;[highway=pedestrian][tunnel?],[highway=pedestrian][location=underground];;name;int_name;332;
@@ -444,7 +444,7 @@ sport|cricket;334;
 sport|bowls;335;
 highway|path|tunnel;[highway=path][tunnel?],[highway=path][location=underground];;name;int_name;336;
 man_made|breakwater;337;
-deprecated:amenity|parking|permissive|fee:01.2020;[amenity=parking][access=permissive][fee?];x;name;int_name;338;amenity|parking|permissive
+cuisine|waffle;338;
 # -utility includes all usage=industrial/military/test/science/freight (see replaced_tags.txt) incl. w/ service=spur, but not w/ other service= values.
 # TODO: add [key=value1|value2|etc] (and [key!=value1|value2|etc]) support to avoid referring to replaced_tags.txt.
 railway|rail|utility;[railway=rail][usage=utility][!service],[railway=rail][usage=utility][service=spur];;name;int_name;339;
@@ -458,10 +458,10 @@ railway|tram|bridge;[railway=tram][bridge?];;name;int_name;346;
 piste:type|downhill|advanced;[piste:type=downhill][piste:difficulty=advanced];;name;int_name;347;
 sport|shooting;348;
 place|country;349;
-deprecated:highway|path|alpine_hiking:04.2024;[highway=path][sac_scale=alpine_hiking];x;name;int_name;350;highway|path|expert
+cuisine|jamaican;350;
 tourism|zoo|petting;[tourism=zoo][zoo=petting_zoo];;name;int_name;351;
 sport|scuba_diving;352;
-deprecated:highway|cycleway|permissive:12.2023;[highway=cycleway][access=permissive];x;name;int_name;353;highway|cycleway
+cuisine|bar_and_grill;353;
 highway|unclassified|area;[highway=unclassified][area?];;name;int_name;354;
 natural|volcano;355;
 amenity|parking|underground|fee;[amenity=parking][location=underground][fee],[amenity=parking][parking=underground][fee];;name;int_name;356;
@@ -470,8 +470,8 @@ amenity|parking|street_side;[amenity=parking][parking=street_side];;name;int_nam
 amenity|parking|multi-storey;[amenity=parking][parking=multi-storey];;name;int_name;359;
 # TODO: its being replaced by landuse-recreation_ground, merge in there.
 leisure|recreation_ground;360;
-deprecated:highway|footway|mountain_hiking:04.2024;[highway=footway][sac_scale=mountain_hiking];x;name;int_name;361;highway|path
-deprecated:highway|service|driveway|bridge:01.2020;[highway=service][service=driveway][bridge?];x;name;int_name;362;highway|service|driveway
+cuisine|european;361;
+cuisine|buffet;362;
 amenity|parking|multi-storey|fee;[amenity=parking][parking=multi-storey][fee];;name;int_name;363;
 sport|9pin;364;
 sport|10pin;365;
@@ -479,7 +479,7 @@ piste:type|downhill|novice;[piste:type=downhill][piste:difficulty=novice];;name;
 railway|narrow_gauge|bridge;[railway=narrow_gauge][bridge?];;name;int_name;367;
 amenity|parking|lane;[amenity=parking][parking=lane];;name;int_name;368;
 railway|rail|main|tunnel;[railway=rail][usage=main][!highspeed][!service][tunnel?];;name;int_name;369;
-deprecated:highway|bridleway|permissive:12.2023;[highway=bridleway][access=permissive];x;name;int_name;370;highway|bridleway
+cuisine|piadina;372;
 railway|construction;371;
 railway|rail|branch|bridge;[railway=rail][usage=branch][!highspeed][!service][bridge?],[railway=rail][!usage][!service][!highspeed][bridge?];;name;int_name;372;
 landuse|greenhouse_horticulture;373;
@@ -488,14 +488,14 @@ amenity|bureau_de_change;375;
 railway|rail|service|bridge;[railway=rail][service=service][bridge?];;name;int_name;376;
 railway|rail|service|tunnel;[railway=rail][service=service][tunnel?];;name;int_name;377;
 highway|bridleway|bridge;[highway=bridleway][bridge?];;name;int_name;378;
-deprecated:highway|service|driveway|tunnel:01.2020;[highway=service][service=driveway][tunnel?];x;name;int_name;379;highway|service|driveway
+cuisine|empanada;379;
 railway|rail|utility|bridge;[railway=rail][usage=utility][!service][bridge?],[railway=rail][usage=utility][service=spur][bridge?];;name;int_name;380;
 amenity|events_venue;381;
 railway|narrow_gauge|tunnel;[railway=narrow_gauge][tunnel?];;name;int_name;382;
 amenity|loading_dock;383;
 waterway|dock;384;
 railway|rail|utility|tunnel;[railway=rail][usage=utility][!service][tunnel?],[railway=rail][usage=utility][service=spur][tunnel?];;name;int_name;385;
-deprecated:highway|service|driveway|area:01.2020;[highway=service][service=driveway][area?];x;name;int_name;386;highway|service|driveway
+cuisine|fried_food;386;
 railway|rail|spur|bridge;[railway=rail][service=spur][!usage][bridge?];;name;int_name;387;
 place|city|capital;[place=city][capital?];;name;int_name;388;
 aerialway|cable_car;389;
@@ -504,7 +504,7 @@ sport|american_football;391;
 landuse|education;392;
 man_made|cairn;393;
 railway|preserved|bridge;[railway=preserved][bridge?];;name;int_name;394;
-deprecated:highway|path|demanding_alpine_hiking:04.2024;[highway=path][sac_scale=demanding_alpine_hiking];x;name;int_name;395;highway|path|expert
+cuisine|fries;395;
 railway|rail|spur|tunnel;[railway=rail][service=spur][!usage][tunnel?];;name;int_name;396;
 highway|secondary_link|bridge;[highway=secondary_link][bridge?];;name;int_name;397;
 railway|tram|tunnel;[railway=tram][tunnel?];;name;int_name;398;
@@ -516,7 +516,7 @@ piste:type|sled;402;
 leisure|beach_resort;403;
 leisure|dog_park;404;
 aerialway|gondola;405;
-deprecated:historic|museum:10.2021;[historic=museum];x;name;int_name;406;tourism|museum
+cuisine|western;406;
 highway|living_street|bridge;[highway=living_street][bridge?];;name;int_name;407;
 leisure|track|area;[leisure=track][area?];;name;int_name;408;
 railway|monorail;409;
@@ -541,7 +541,7 @@ healthcare|psychotherapist;426;
 # TODO: deprecated, migrate to ford=*
 highway|ford;427;
 area:highway|path;428;
-deprecated:railway|siding:06.2023;429;x
+cuisine|churro;429;
 highway|track|area;[highway=track][area?];;name;int_name;430;
 amenity|sanitary_dump_station;431;
 railway|funicular;432;
@@ -556,15 +556,15 @@ natural|shingle;440;
 aerialway|t-bar;441;
 amenity|parking|lane|fee;[amenity=parking][parking=lane][fee];;name;int_name;442;
 amenity|parking|street_side|fee;[amenity=parking][parking=street_side][fee];;name;int_name;443;
-deprecated:highway|path|difficult_alpine_hiking:04.2024;[highway=path][sac_scale=difficult_alpine_hiking];x;name;int_name;444;highway|path|expert
+cuisine|hawaiian;444;
 earthquake:damage|spontaneous_camp;445;
 natural|water|drain;[natural=water][water=drain];;name;int_name;446;
-deprecated:railway|yard:06.2023;447;x
+cuisine|latin_american;447;
 natural|water|ditch;[natural=water][water=ditch];;name;int_name;448;
 natural|water|moat;[natural=water][water=moat];;name;int_name;449;
 natural|water|wastewater;[natural=water][water=wastewater];;name;int_name;450;
-deprecated:railway|razed:06.2023;451;x
-deprecated:highway|footway|demanding_mountain_hiking:04.2024;[highway=footway][sac_scale=demanding_mountain_hiking];x;name;int_name;452;highway|path|difficult
+cuisine|hotpot;449;
+cuisine|poke;450;
 amenity|shelter|basic_hut;[amenity=shelter][shelter_type=basic_hut];;name;int_name;453;
 amenity|shelter|lean_to;[amenity=shelter][shelter_type=lean_to];;name;int_name;454;
 landuse|orchard;455;
@@ -577,7 +577,7 @@ boundary|administrative|4;[boundary=administrative][admin_level=4];;;;459;
 # ~100k usages.
 railway|station;460;
 sport|handball;461;
-deprecated:boundary|administrative|city:04.2024;[boundary=administrative][border_type=city];x;name;int_name;462;
+cuisine|bistro;462;
 piste:type|downhill|freeride;[piste:type=downhill][piste:difficulty=freeride],[piste:type=downhill][piste:grooming=backcountry][!piste:difficulty];;name;int_name;463;
 # _path_grade is a surrogate tag which combines sac_scale and trail_visibility, see osm2type.cpp
 highway|path|difficult;[highway=path][_path_grade=difficult];;name;int_name;464;
@@ -608,28 +608,28 @@ boundary|protected_area|6;[boundary=protected_area][protect_class=6];;name;int_n
 leisure|park|permissive;[leisure=park][access=permissive];;name;int_name;487;
 highway|bridleway|tunnel;[highway=bridleway][tunnel?];;name;int_name;488;
 highway|motorway_link|tunnel;[highway=motorway_link][tunnel?];;name;int_name;489;
-deprecated|deprecated;490;x
-deprecated|deprecated;491;x
-deprecated|deprecated;492;x
+cuisine|shawarma;490;
+cuisine|middle_eastern;491;
+cuisine|british;492;
 highway|tertiary_link|bridge;[highway=tertiary_link][bridge?];;name;int_name;493;
 tourism|information|visitor_centre;[tourism=information][information=visitor_centre];;name;int_name;494;
 amenity|parking|park_and_ride;[amenity=parking][parking=park_and_ride];;name;int_name;495;
 waterway|fish_pass;496;
 waterway|fish_pass|tunnel;[waterway=fish_pass][tunnel?];;name;int_name;497;
 natural|water|lock;[natural=water][water=lock];;name;int_name;498;
-deprecated:waterway|lock:06.2022;499;waterway|canal
+cuisine|taiwanese;499;
 fee|yes;[fee?];;name;int_name;500;
 fee|no;[fee=no];;name;int_name;501;
 toilets|yes;502;
 highway|trunk_link|tunnel;[highway=trunk_link][tunnel?];;name;int_name;503;
 drinking_water|yes;[drinking_water=yes],[drinking_water=treated],[drinking_water:refill=yes];;;;504;
 drinking_water|no;505;
-deprecated|deprecated;506;x
-deprecated|deprecated;507;x
-deprecated|deprecated;508;x
-deprecated:railway|spur|bridge:06.2023;509;x
-deprecated|deprecated;510;x
-deprecated|deprecated;511;x
+cuisine|dumplings;506;
+cuisine|juice;507;
+cuisine|wings;508;
+cuisine|dessert;509;
+cuisine|frozen_yogurt;510;
+cuisine|tacos;511;
 deprecated|deprecated;512;x
 sport|curling;513;
 deprecated|deprecated;514;x
@@ -1443,7 +1443,7 @@ cuisine|savory_pancakes;1318;
 cuisine|moroccan;1319;
 cuisine|peruvian;1320;
 cuisine|fine_dining;1321;
-cuisine|tea;1322;
+cuisine|tea;[cuisine=tea],[cuisine=tea_house],[cuisine=tea_room];;name;int_name;1322;
 natural|geyser;1323;
 cuisine|bubble_tea;1324;
 natural|hot_spring;1325;
