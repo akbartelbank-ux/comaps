@@ -1058,7 +1058,6 @@ he:מטבח טבעוני
 sk:Vegetariánske jedlá
 sr:Вегетаријанска|Вегетаријанци|Vegetarijanska|Vegetarijanci
 
-# Vegan is also Vegetarian
 cuisine-vegan
 en:Vegan|Vegetarian|veg cafe
 ru:Веганская кухня|Вегетарианская кухня
