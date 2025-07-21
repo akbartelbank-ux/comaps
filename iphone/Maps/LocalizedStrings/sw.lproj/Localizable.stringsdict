@@ -12,8 +12,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
+			<key>one</key>
+			<string>%d bookmark</string>
 			<key>other</key>
-			<string>%d alamisho</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -27,9 +31,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Faili %d ilipatikana. Utaiona baada ya uongofu.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>other</key>
-			<string>Files %d zimepatikana. Utaziona baada ya uongofu.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -43,9 +47,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Njia %d</string>
+			<string>%d track</string>
 			<key>other</key>
-			<string>Njia %d</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

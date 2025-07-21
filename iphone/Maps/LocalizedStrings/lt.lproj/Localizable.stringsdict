@@ -12,12 +12,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>one</key>
-			<string>%d žymė</string>
+			<string>%d bookmark</string>
 			<key>few</key>
-			<string>%d žymės</string>
+			<string>%d bookmarks</string>
 			<key>other</key>
-			<string>%d žymių</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -31,11 +33,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Aptiktas %d failas. Jį (juos) galėsite pamatyti, atlikus konvertavimą.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>few</key>
-			<string>Aptikti %d failai. Juos galėsite pamatyti, atlikus konvertavimą.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 			<key>other</key>
-			<string>Aptikta %d failų. Juos galėsite pamatyti, atlikus konvertavimą.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -49,11 +51,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d trasa</string>
+			<string>%d track</string>
 			<key>few</key>
-			<string>%d trasos</string>
+			<string>%d tracks</string>
 			<key>other</key>
-			<string>%d trasų</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

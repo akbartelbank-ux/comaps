@@ -29,7 +29,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>%d files were found. You can see them after conversion.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -43,7 +43,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>%d các chặng đường</string>
+			<string>%d track</string>
 		</dict>
 	</dict>
 </dict>

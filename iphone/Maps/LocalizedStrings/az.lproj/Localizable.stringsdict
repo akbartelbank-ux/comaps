@@ -12,10 +12,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>one</key>
-			<string>%d əlfəcin</string>
+			<string>%d bookmark</string>
 			<key>other</key>
-			<string>%d əlfəcinlər</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -29,9 +31,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d fayl tapıldı. Onu dönüşümdən sonra görəcəksiniz.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>other</key>
-			<string>%d fayl tapıldı. Onları dönüşümdən sonra görəcəksiniz.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -45,9 +47,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d istiqamət</string>
+			<string>%d track</string>
 			<key>other</key>
-			<string>%d istiqamətlər</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

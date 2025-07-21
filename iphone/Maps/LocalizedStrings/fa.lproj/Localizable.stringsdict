@@ -12,10 +12,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>one</key>
-			<string>%d نشانه</string>
+			<string>%d bookmark</string>
 			<key>other</key>
-			<string>%d نشانه‌ها</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -29,9 +31,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d فایل پیدا شد. بعد از تبدیل آن را خواهید دید.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>other</key>
-			<string>%d فایل پیدا شد. بعد از تبدیل آنها را خواهید دید.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -45,9 +47,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d رد</string>
+			<string>%d track</string>
 			<key>other</key>
-			<string>%d رد</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

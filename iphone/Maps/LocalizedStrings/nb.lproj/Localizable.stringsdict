@@ -12,10 +12,12 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>one</key>
-			<string>%d bokmerke</string>
+			<string>%d bookmark</string>
 			<key>other</key>
-			<string>%d bokmerker</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -29,9 +31,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d fil funnet. Du vil se den etter konverteringen.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>other</key>
-			<string>%d filer funnet. Du vil se dem etter konverteringen.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -44,8 +46,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>one</key>
+			<string>%d track</string>
 			<key>other</key>
-			<string>%d spor?</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

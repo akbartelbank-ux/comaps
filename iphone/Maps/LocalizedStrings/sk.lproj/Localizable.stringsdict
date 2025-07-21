@@ -12,10 +12,14 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>one</key>
-			<string>%d záložka</string>
+			<string>%d bookmark</string>
+			<key>few</key>
+			<string>%d bookmarks</string>
 			<key>other</key>
-			<string>%d záložiek</string>
+			<string>%d bookmarks</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -29,11 +33,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Bol nájdený %d súbor. Uvidíte ho po konverzii.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 			<key>few</key>
-			<string>Boli nájdené %d súbory. Uvidíte ich po konverzii.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 			<key>other</key>
-			<string>Bolo nájdených %d súborov. Uvidíte ich po konverzii.</string>
+			<string>%d files were found. You can see them after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -47,9 +51,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d sledovanie</string>
+			<string>%d track</string>
+			<key>few</key>
+			<string>%d tracks</string>
 			<key>other</key>
-			<string>%d sledovania</string>
+			<string>%d tracks</string>
 		</dict>
 	</dict>
 </dict>

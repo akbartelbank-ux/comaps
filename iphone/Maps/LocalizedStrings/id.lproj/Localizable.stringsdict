@@ -12,8 +12,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
 			<key>other</key>
-			<string>%d markah</string>
+			<string>%d bookmark</string>
 		</dict>
 	</dict>
 	<key>bookmarks_detect_message</key>
@@ -27,7 +29,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>%d file ditemukan. Anda akan melihatnya setelah konversi.</string>
+			<string>%d file was found. You can see it after conversion.</string>
 		</dict>
 	</dict>
 	<key>tracks</key>
@@ -41,7 +43,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>other</key>
-			<string>%d trek</string>
+			<string>%d track</string>
 		</dict>
 	</dict>
 </dict>

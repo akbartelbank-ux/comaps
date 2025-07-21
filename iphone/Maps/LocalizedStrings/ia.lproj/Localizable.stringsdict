@@ -10,8 +10,10 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>one</key>
+			<string>%d track</string>
 			<key>other</key>
-			<string>%d tracks?</string>
+			<string>%d tracks</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>tracks</string>
@@ -20,11 +22,35 @@
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>bookmarks_detect_message</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d file was found. You can see it after conversion.</string>
+			<key>other</key>
+			<string>%d files were found. You can see them after conversion.</string>
+		</dict>
 	</dict>
 	<key>bookmarks_places</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>bookmarks_places</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>Zero bookmarks</string>
+			<key>one</key>
+			<string>%d bookmark</string>
+			<key>other</key>
+			<string>%d bookmarks</string>
+		</dict>
 	</dict>
 </dict>
 </plist>
