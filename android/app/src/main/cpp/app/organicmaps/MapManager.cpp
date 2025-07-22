@@ -537,7 +537,7 @@ Java_app_organicmaps_downloader_MapManager_nativeGetOverallProgress(JNIEnv * env
 
   jint res = 0;
   if (progress.m_bytesTotal)
-    res = static_cast<jint>(Math.round((progress.m_bytesDownloaded * kMaxProgressWithoutDiffs / progress.m_bytesTotal) * 100) / 100);
+    res = static_cast<jint>(std::round((progress.m_bytesDownloaded * kMaxProgressWithoutDiffs / progress.m_bytesTotal) * 100) / 100);
 
   return res;
 }
