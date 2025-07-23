@@ -3519,12 +3519,6 @@ en:coffeeshop
 cuisine-steamed_eel_rice
 en:steamed_eel_rice
 
-cuisine-Cachapas_y_Queso
-en:Cachapas_y_Queso
-
-cuisine-Tacos
-en:Tacos
-
 cuisine-bakso
 en:bakso
 
@@ -3551,9 +3545,6 @@ en:tempura
 
 cuisine-grilled_chicken
 en:grilled_chicken
-
-cuisine-Cevicheria
-en:Cevicheria
 
 cuisine-healthy
 en:healthy
@@ -3639,9 +3630,6 @@ en:corn_dog
 cuisine-jiaozi
 en:jiaozi
 
-cuisine-South_Indian
-en:South_Indian
-
 cuisine-californian
 en:californian
 
@@ -3716,9 +3704,6 @@ en:tofu
 
 cuisine-flammkuchen
 en:flammkuchen
-
-cuisine-Pancit_Malabon
-en:Pancit_Malabon
 
 cuisine-uruguayan
 en:uruguayan
@@ -3864,9 +3849,6 @@ en:tajik
 cuisine-draft_beer
 en:draft_beer
 
-cuisine-Andhra
-en:Andhra
-
 cuisine-maltese
 en:maltese
 
@@ -3896,9 +3878,6 @@ en:cachapa
 
 cuisine-milk_tea
 en:milk_tea
-
-cuisine-Bakery
-en:Bakery
 
 cuisine-streetfood
 en:streetfood
@@ -3951,9 +3930,6 @@ en:biriyani
 cuisine-casera
 en:casera
 
-cuisine-Bakso
-en:Bakso
-
 cuisine-shoarma
 en:shoarma
 
@@ -3975,9 +3951,6 @@ en:vlaai
 cuisine-himalayan
 en:himalayan
 
-cuisine-Byrektore
-en:Byrektore
-
 cuisine-dining_hall
 en:dining_hall
 
@@ -3992,9 +3965,6 @@ en:roast_beef
 
 cuisine-cretan
 en:cretan
-
-cuisine-Brasserie
-en:Brasserie
 
 cuisine-shabushabu
 en:shabushabu
@@ -4043,9 +4013,6 @@ en:tea_house
 
 cuisine-onigiri
 en:onigiri
-
-cuisine-South
-en:South
 
 cuisine-burek
 en:burek
@@ -4097,9 +4064,6 @@ en:greasy_spoon
 
 cuisine-tuscan
 en:tuscan
-
-cuisine-North_Indian
-en:North_Indian
 
 cuisine-west_african
 en:west_african
@@ -4166,9 +4130,6 @@ en:pastries
 
 cuisine-escalope
 en:escalope
-
-cuisine-Imbiss
-en:Imbiss
 
 cuisine-soft_drugs
 en:soft_drugs
