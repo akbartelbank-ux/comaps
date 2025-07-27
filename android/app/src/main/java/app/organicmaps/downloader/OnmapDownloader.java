@@ -142,10 +142,10 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
 
         if (progress)
         {
+          int roundedProgress = Math.round(mCurrentCountry.progress);
           mProgress.setPending(false);
-          mProgress.setProgress(Math.round(mCurrentCountry.progress));
-          double roundedProgressFraction = Math.round(mCurrentCountry.progress) / 100.0f;
-          sizeText = mActivity.getString(R.string.downloader_downloading) + " " + StringUtils.formatPercent(roundedProgressFraction);
+          mProgress.setProgress(roundedProgress);
+          sizeText = mActivity.getString(R.string.downloader_downloading) + " " + StringUtils.formatPercent(roundedProgress / 100.0);
         }
         else
         {
