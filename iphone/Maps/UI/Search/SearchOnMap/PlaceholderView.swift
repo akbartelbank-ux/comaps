@@ -78,7 +78,6 @@ final class PlaceholderView: UIView {
     subtitleLabel.textAlignment = .center
     subtitleLabel.isHidden = subtitle == nil
     subtitleLabel.numberOfLines = 0
-    
 
     stackView.axis = .vertical
     stackView.alignment = .fill
