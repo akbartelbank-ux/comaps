@@ -98,7 +98,7 @@ ScreenBase const ShrinkInto(ScreenBase const & screen, m2::RectD const & boundRe
 
   res.SetOrg(clipRect.Center());
 
-  // This assert fails near x = 180 (Philipines).
+  // This assert fails near x = 180 (Philippines).
   //ASSERT ( boundRect.IsRectInside(res.ClipRect()), (clipRect, res.ClipRect()) );
   return res;
 }

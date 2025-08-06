@@ -32,7 +32,7 @@ template <class Source> void Load(Source & src, RoadAccess::Type & ac)
   CHECK_LESS(res, uint8_t(RoadAccess::Type::Count), ());
   ac = static_cast<RoadAccess::Type>(res);
 }
-} // namspace routing
+} // namespace routing
 
 namespace routing_builder
 {

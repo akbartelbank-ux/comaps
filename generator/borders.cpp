@@ -222,7 +222,7 @@ void DumpBorderToPolyFile(std::string const & targetDir, storage::CountryId cons
   std::ofstream poly(filePath);
   CHECK(poly.good(), ());
 
-  // Used to have fixed precicion with 6 digits. And Alaska has 4 digits after comma :) Strange, but as is.
+  // Used to have fixed precision with 6 digits. And Alaska has 4 digits after comma :) Strange, but as is.
   poly << std::setprecision(6) << std::fixed;
 
   poly << mwmName << std::endl;

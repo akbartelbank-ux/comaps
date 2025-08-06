@@ -110,7 +110,7 @@ class Processor
 public:
   generator::SrtmTileManager & m_srtmManager;
   std::set<RoughPoint> m_uniqueRoadPoints;
-  /// Key is an altitude difference for a feature in meters. If a feature goes up the key is greater then 0.
+  /// Key is an altitude difference for a feature in meters. If a feature goes up the key is greater than 0.
   /// Value is a number of features.
   std::map<geometry::Altitude, uint32_t> m_altitudeDiffs;
   /// Key is a length of a feature in meters. Value is a number of features.
@@ -239,14 +239,14 @@ public:
       auto const segAltDiff = pointAltitudes[i + 1] - pointAltitudes[i];
       if (altitudeDiff >= 0)
       {
-        // If the feature goes up generaly calculates how many meters it's necessary
+        // If the feature goes up generally calculates how many meters it's necessary
         // to go up following the feature.
         if (segAltDiff > 0)
           climb += segAltDiff;
       }
       else
       {
-        // If the feature goes down generaly calculates how many meters it's necessary
+        // If the feature goes down generally calculates how many meters it's necessary
         // to go down following the feature.
         if (segAltDiff < 0)
           climb += segAltDiff;
@@ -318,7 +318,7 @@ int main(int argc, char ** argv)
 {
   using namespace feature_segments_checker;
 
-  gflags::SetUsageMessage("This tool extracts some staticstics about features and its altitudes.");
+  gflags::SetUsageMessage("This tool extracts some statistics about features and its altitudes.");
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 
   LOG(LINFO, ("srtm_dir_path =", FLAGS_srtm_dir_path));

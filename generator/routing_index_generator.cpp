@@ -246,7 +246,7 @@ public:
   template <typename Vertex>
   RouteWeight HeuristicCostEstimate(Vertex const & /* from */, m2::PointD const & /* to */)
   {
-    CHECK(false, ("This method should not be use, it is just for compatibility with "
+    CHECK(false, ("This method should not be used, it is just for compatibility with "
                   "IndexGraphStarterJoints."));
 
     return GetAStarWeightZero<RouteWeight>();
@@ -273,7 +273,7 @@ public:
 };
 
 /// \brief Fills |transitions| for osm id case. That means |Transition::m_roadMask| for items in
-/// |transitions| will be combination of |VehicleType::Pedestrian|, |VehicleType::Bicycle|
+/// |transitions| will be a combination of |VehicleType::Pedestrian|, |VehicleType::Bicycle|
 /// and |VehicleType::Car|.
 void CalcCrossMwmTransitions(
     string const & mwmFile, string const & intermediateDir, string const & mappingFile,
@@ -390,7 +390,7 @@ void CalcCrossMwmTransitionsExperimental(
     FilesContainerR cont(mwmFile);
     if (!cont.IsExist(TRANSIT_FILE_TAG))
     {
-      LOG(LINFO, ("Experimental transit cross mwm section is not generated because there is no "
+      LOG(LINFO, ("Experimental transit cross mwm section is not generated, because there is no "
                   "experimental transit section in mwm:",
                   mwmFile));
       return;
@@ -490,7 +490,7 @@ void CalcCrossMwmConnectors(
   else
   {
     CHECK(edgeIdToFeatureId.empty(),
-          ("Edge id to feature id must not be filled for subway vesion of transit section."));
+          ("Edge id to feature id must not be filled for subway version of transit section."));
     CalcCrossMwmTransitions(mwmFile, intermediateDir, mappingFile, borders, country,
                             countryParentNameGetterFn, builder);
   }

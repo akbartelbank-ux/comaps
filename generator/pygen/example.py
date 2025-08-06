@@ -79,7 +79,7 @@ def example__working_with_features(path):
     print(
         "types:",
         ft.types(),
-        "redable types:",
+        "readable types:",
         [classif.readable_type(t) for t in ft.types()],
     )
     print("metadata:", ft.metadata())

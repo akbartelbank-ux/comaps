@@ -37,11 +37,11 @@ namespace generator
 void SetLastError(std::string error);
 void ErrorHandler(int signum);
 
-/// \brief This class is wrapper around |DataSource| if only one mwm is registered in DataSource.
+/// \brief This class is a wrapper around |DataSource| if only one mwm is registered in DataSource.
 class SingleMwmDataSource
 {
 public:
-  /// \param mwmPath is a path to mwm which should be registerd in DataSource.
+  /// \param mwmPath is a path to mwm which should be registered in DataSource.
   explicit SingleMwmDataSource(std::string const & mwmPath);
 
   DataSource & GetDataSource() { return m_dataSource; }

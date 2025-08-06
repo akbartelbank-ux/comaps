@@ -64,7 +64,7 @@ void ErrorHandler(int signum)
     std::cerr << "Unknown exception." << std::endl;
   }
 
-  // Print this fuction address to calculate BASE loading address for raw crash dump.
+  // Print this function address to calculate BASE loading address for raw crash dump.
   std::cerr << "ErrorHandler ptr: " << reinterpret_cast<void *>(&ErrorHandler) << std::endl;
 
   // Print stack.

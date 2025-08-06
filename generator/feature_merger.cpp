@@ -195,7 +195,7 @@ void FeatureMergeProcessor::DoMerge(FeatureEmitterIFace & emitter)
     CHECK(!vS.empty(), ());
     MergedFeatureBuilder * p = vS.front();  // may be 'back' is better
 
-    // Remove next processing type. If it's a last type - remove from map.
+    // Remove next processing type. If it's a last type, then remove from map.
     uint32_t type;
     bool isRemoved = false;
     if (p->PopAnyType(type))
@@ -228,7 +228,7 @@ void FeatureMergeProcessor::DoMerge(FeatureEmitterIFace & emitter)
           if (pTest->HasType(type))
           {
             double const pr = pTest->GetSquaredLength();
-            // It's not necessery assert, because it's possible in source data
+            // It's not necessary to assert, because it's possible in source data
             // TODO(pastk) : likely caused by degenerate closed lines.
             // ASSERT_GREATER(pr, 0.0, ());
             if (pr < bestPr)

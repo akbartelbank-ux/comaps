@@ -167,7 +167,7 @@ bool DoesBuildingConsistOfParts(FeatureBuilder const & fbBuilding,
         m2::MultiRegionI rgns;
         m2::AddRegion(building, rgns);
         if (rgns.size() != 1)
-          LOG(LWARNING, ("Degenerated polygon splitted:", rgns.size(), fbBuilding.DebugPrintIDs()));
+          LOG(LWARNING, ("Degenerated polygon split:", rgns.size(), fbBuilding.DebugPrintIDs()));
 
         if (!rgns.empty())
         {

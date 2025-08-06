@@ -49,7 +49,7 @@ bool IsComplex(tree_node::types::Ptr<HierarchyEntry> const & tree);
 // Returns country id of hierarchy.
 storage::CountryId GetCountry(tree_node::types::Ptr<HierarchyEntry> const & tree);
 
-// Returns initilized ComplexLoader by filename.
+// Returns initialized ComplexLoader by filename.
 // It loads only at the time of the first call.
 ComplexLoader const & GetOrCreateComplexLoader(std::string const & filename);
 

@@ -78,7 +78,7 @@ class MetadataTagProcessor : private MetadataTagProcessorImpl
     bool m_enAdded = false;
   };
 
-  /// @todo Make operator and brand multilangual like description.
+  /// @todo Make operator and brand multilingual like description.
   LangFlags m_operatorF, m_brandF;
 
 public:
