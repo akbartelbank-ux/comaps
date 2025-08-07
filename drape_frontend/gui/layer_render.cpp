@@ -246,7 +246,7 @@ drape_ptr<LayerRenderer> LayerCacher::RecacheDebugLabels(ref_ptr<dp::GraphicsCon
   auto const vs = static_cast<float>(df::VisualParams::Instance().GetVisualScale());
   DebugInfoLabels debugLabels = DebugInfoLabels(Position(m2::PointF(10.0f * vs, 50.0f * vs), dp::Center));
 
-  debugLabels.AddLabel(textures, "visible: km2, read: km2, ratio:",
+  debugLabels.AddLabel(textures, "visible: km2, readed: km2, ratio:",
                        [](ScreenBase const & screen, string & content) -> bool
   {
     double const sizeX = screen.PixelRectIn3d().SizeX();
@@ -273,7 +273,7 @@ drape_ptr<LayerRenderer> LayerCacher::RecacheDebugLabels(ref_ptr<dp::GraphicsCon
     std::ostringstream out;
     out << std::fixed << std::setprecision(2)
         << "visible: " << areaG / 1000000.0 << " km2"
-        << ", read: " << areaGTotal / 1000000.0 << " km2"
+        << ", readed: " << areaGTotal / 1000000.0 << " km2"
         << ", ratio: " << areaGTotal / areaG;
     content.assign(out.str());
     return true;

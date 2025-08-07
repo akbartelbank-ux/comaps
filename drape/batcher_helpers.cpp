@@ -502,7 +502,7 @@ TriangleFanBatch::TriangleFanBatch(BatchCallbacks & callbacks) : TBase(callbacks
  *
  * If we have not enough memory we broke data on parts.
  * On first iteration we create CPUBuffer for each separate attribute
- * in params and copy to it to the first vertex of fan. This vertex will be needed
+ * in params and copy to it the first vertex of fan. This vertex will be needed
  * when we upload second part of data.
  *
  * Than we copy vertex data on GPU as much as we can and move params cursor on
