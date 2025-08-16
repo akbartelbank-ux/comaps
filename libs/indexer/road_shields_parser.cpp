@@ -447,6 +447,7 @@ public:
   {
   }
 };
+
 class RussiaRoadShieldParser : public DefaultTypeRoadShieldParser
 {
 public:
