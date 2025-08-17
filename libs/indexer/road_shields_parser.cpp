@@ -441,6 +441,83 @@ public:
   }
 };
 
+class BelgiumRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit BelgiumRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_White},
+                                              {"N", RoadShieldType::Generic_Blue},
+                                              {"N", RoadShieldType::Generic_Blue}})
+  {
+  }
+};
+
+class GreeceRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit GreeceRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green},
+                                              {"E", RoadShieldType::Generic_Blue}})
+  {
+  }
+};
+
+class IrelandRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit IrelandRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"M", RoadShieldType::Generic_Blue},
+                                              {"N", RoadShieldType::Generic_Green},
+                                              {"R", RoadShieldType::Generic_White},
+                                              {"L", RoadShieldType::Generic_White}})
+  {
+  }
+};
+
+class ItalyRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit ItalyRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green},
+                                              {"SS", RoadShieldType::Generic_Blue},
+                                              {"SR", RoadShieldType::Generic_Blue},
+                                              {"SP", RoadShieldType::Generic_Blue}})
+  {
+  }
+};
+
+class LativaRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit ItalyRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {"A", RoadShieldType::Generic_Red},
+                                              {"P", RoadShieldType::Generic_Blue}})
+  {
+  }
+};
+
+class MoldovaRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit MoldovaRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"M", RoadShieldType::Generic_Red},
+                                              {"R", RoadShieldType::Generic_Blue}})
+  {
+  }
+};
+
+class PortugalRoadShieldParser : public SimpleRoadShieldParser
+{
+public:
+  explicit PortugalRoadShieldParser(std::string const & baseRoadNumber)
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Blue},
+                                              {"EN", RoadShieldType::Generic_White},
+											  {"EM", RoadShieldType::Generic_Orange},
+											  {"CM", RoadShieldType::Generic_Orange}})
+  {
+  }
+};
+
 class RussiaRoadShieldParser : public DefaultTypeRoadShieldParser
 {
 public:
@@ -655,6 +732,20 @@ RoadShieldsSetT GetRoadShields(std::string const & mwmName, std::string const & 
     return IndiaRoadShieldParser(roadNumber).GetRoadShields();
   if (mwmName == "Austria")
     return AustriaRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Belgium")
+    return BelgiumRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Greece")
+    return GreeceRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Ireland")
+    return IrelandRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Italy")
+    return ItalyRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Lativa")
+    return LativaRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Moldova")
+    return MoldovaRoadShieldParser(roadNumber).GetRoadShields();
+  if (mwmName == "Portugal")
+    return PortugalRoadShieldParser(roadNumber).GetRoadShields();
   if (mwmName == "Russia")
     return RussiaRoadShieldParser(roadNumber).GetRoadShields();
   if (mwmName == "France")
