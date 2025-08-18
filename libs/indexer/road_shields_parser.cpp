@@ -490,7 +490,7 @@ class LativaRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit LativaRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {"A", RoadShieldType::Generic_Red},
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Red},
                                               {"P", RoadShieldType::Generic_Blue}})
   {
   }
