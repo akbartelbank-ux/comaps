@@ -467,7 +467,7 @@ class IrelandRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit IrelandRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"M", RoadShieldType::Generic_Blue},
-                                              {"N", RoadShieldType::Generic_Green},
+                                              {"N", RoadShieldType::UK_Highway},
                                               {"R", RoadShieldType::Generic_White},
                                               {"L", RoadShieldType::Generic_White}})
   {
@@ -523,8 +523,8 @@ class RomaniaRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit RomaniaRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green},
-                                              {"DN", RoadShieldType::Generic_Green},
-                                              {"DJ", RoadShieldType::Generic_Red},
+                                              {"DN", RoadShieldType::Generic_Red},
+                                              {"DJ", RoadShieldType::Generic_Blue},
                                               {"DC", RoadShieldType::Generic_Blue}})
   {
   }
