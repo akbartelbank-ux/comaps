@@ -513,7 +513,7 @@ public:
                                               {"N", RoadShieldType::Generic_White}
                                               {"EN", RoadShieldType::Generic_White},
                                               {"R", RoadShieldType::Generic_Orange},
-											                        {"EM", RoadShieldType::Generic_Orange}
+											                        {"EM", RoadShieldType::Generic_Orange},
                                               {"CM", RoadShieldType::Generic_Orange}})
   {
   }
