@@ -456,7 +456,7 @@ class GreeceRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit GreeceRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green},
-                                              {"E", RoadShieldType::Generic_Blue}})
+                                              {"Ε", RoadShieldType::Generic_Blue}})
   {
   }
 };
