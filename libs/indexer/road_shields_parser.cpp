@@ -437,28 +437,25 @@ public:
                                               {"S", RoadShieldType::Generic_Blue},
                                               {"B", RoadShieldType::Generic_Blue},
                                               {"L", RoadShieldType::Generic_White}})
-  {
-  }
+  {}
 };
 
 class BelgiumRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit BelgiumRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_White},
-                                              {"N", RoadShieldType::Generic_Blue}})
-  {
-  }
+    : SimpleRoadShieldParser(baseRoadNumber,
+                             {{"A", RoadShieldType::Generic_White}, {"N", RoadShieldType::Generic_Blue}})
+  {}
 };
 
 class GreeceRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit GreeceRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {{"Α", RoadShieldType::Generic_Green},
-                                              {"Ε", RoadShieldType::Generic_Blue}})
-  {
-  }
+    : SimpleRoadShieldParser(baseRoadNumber,
+                             {{"Α", RoadShieldType::Generic_Green}, {"Ε", RoadShieldType::Generic_Blue}})
+  {}
 };
 
 class IrelandRoadShieldParser : public SimpleRoadShieldParser
@@ -469,8 +466,7 @@ public:
                                               {"N", RoadShieldType::UK_Highway},
                                               {"R", RoadShieldType::Generic_White},
                                               {"L", RoadShieldType::Generic_White}})
-  {
-  }
+  {}
 };
 
 class ItalyRoadShieldParser : public SimpleRoadShieldParser
@@ -481,28 +477,23 @@ public:
                                               {"SS", RoadShieldType::Generic_Blue},
                                               {"SR", RoadShieldType::Generic_Blue},
                                               {"SP", RoadShieldType::Generic_Blue}})
-  {
-  }
+  {}
 };
 
 class LativaRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit LativaRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Red},
-                                              {"P", RoadShieldType::Generic_Blue}})
-  {
-  }
+    : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Red}, {"P", RoadShieldType::Generic_Blue}})
+  {}
 };
 
 class MoldovaRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit MoldovaRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {{"M", RoadShieldType::Generic_Red},
-                                              {"R", RoadShieldType::Generic_Blue}})
-  {
-  }
+    : SimpleRoadShieldParser(baseRoadNumber, {{"M", RoadShieldType::Generic_Red}, {"R", RoadShieldType::Generic_Blue}})
+  {}
 };
 
 class PortugalRoadShieldParser : public SimpleRoadShieldParser
@@ -510,13 +501,12 @@ class PortugalRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit PortugalRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Blue},
-                                              {"N", RoadShieldType::Generic_White}
+                                              {"N", RoadShieldType::Generic_White},
                                               {"EN", RoadShieldType::Generic_White},
                                               {"R", RoadShieldType::Generic_Orange},
-											                        {"EM", RoadShieldType::Generic_Orange},
+                                              {"EM", RoadShieldType::Generic_Orange},
                                               {"CM", RoadShieldType::Generic_Orange}})
-  {
-  }
+  {}
 };
 
 class RomaniaRoadShieldParser : public SimpleRoadShieldParser
@@ -527,8 +517,7 @@ public:
                                               {"DN", RoadShieldType::Generic_Red},
                                               {"DJ", RoadShieldType::Generic_Blue},
                                               {"DC", RoadShieldType::Generic_Blue}})
-  {
-  }
+  {}
 };
 
 class SerbiaRoadShieldParser : public SimpleRoadShieldParser
@@ -536,18 +525,15 @@ class SerbiaRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit SerbiaRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green}})
-  {
-  }
+  {}
 };
 
 class SlovakiaRoadShieldParser : public SimpleRoadShieldParser
 {
 public:
   explicit SlovakiaRoadShieldParser(std::string const & baseRoadNumber)
-    : SimpleRoadShieldParser(baseRoadNumber, {{"D", RoadShieldType::Generic_Red},
-                                              {"R", RoadShieldType::Generic_Red}})
-  {
-  }
+    : SimpleRoadShieldParser(baseRoadNumber, {{"D", RoadShieldType::Generic_Red}, {"R", RoadShieldType::Generic_Red}})
+  {}
 };
 
 class SloveniaRoadShieldParser : public SimpleRoadShieldParser
@@ -555,8 +541,7 @@ class SloveniaRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit SloveniaRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Green}})
-  {
-  }
+  {}
 };
 
 class SwitzerlandRoadShieldParser : public SimpleRoadShieldParser
@@ -564,8 +549,7 @@ class SwitzerlandRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit SwitzerlandRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Red}})
-  {
-  }
+  {}
 };
 
 class LiechtensteinRoadShieldParser : public SimpleRoadShieldParser
@@ -573,8 +557,7 @@ class LiechtensteinRoadShieldParser : public SimpleRoadShieldParser
 public:
   explicit LiechtensteinRoadShieldParser(std::string const & baseRoadNumber)
     : SimpleRoadShieldParser(baseRoadNumber, {{"A", RoadShieldType::Generic_Red}})
-  {
-  }
+  {}
 };
 
 class RussiaRoadShieldParser : public DefaultTypeRoadShieldParser
@@ -714,11 +697,11 @@ public:
                                               {"LF.", RoadShieldType::Generic_White},  // Blue font.
                                               {"İK.", RoadShieldType::Generic_White},  // Blue font.
                                                                                        // South Cyprus.
-                                              {"A", RoadShieldType::Generic_Green},  // Yellow font. Hexagon.
-                                              {"B", RoadShieldType::Generic_Blue},   // Yellow font.
-                                              {"E", RoadShieldType::Generic_Blue},   // Yellow font.
-                                              {"F", RoadShieldType::Generic_Blue},   // Yellow font.
-                                              {"U", RoadShieldType::Generic_Blue}})  // Yellow font.
+                                              {"A", RoadShieldType::Generic_Green},    // Yellow font. Hexagon.
+                                              {"B", RoadShieldType::Generic_Blue},     // Yellow font.
+                                              {"E", RoadShieldType::Generic_Blue},     // Yellow font.
+                                              {"F", RoadShieldType::Generic_Blue},     // Yellow font.
+                                              {"U", RoadShieldType::Generic_Blue}})    // Yellow font.
   {}
 };
 
