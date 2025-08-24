@@ -251,9 +251,8 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
   std::string brand{ft.GetMetadata(feature::Metadata::FMD_BRAND)};
   if (!brand.empty())
     brand = platform::GetLocalizedBrandName(brand);
-
-  if (name.find(brand) != std::string::npos)
-    brand.clear();
+    if (name.find(brand) != std::string::npos)
+      brand.clear();
 
   std::string branch{ft.GetMetadata(feature::Metadata::FMD_BRANCH)};
   if (!branch.empty() && name.find(branch) != std::string::npos)
