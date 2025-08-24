@@ -351,7 +351,7 @@ void RoutePointsLayout::RemovePassedPoints()
 {
     for (auto markId : m_manager.GetUserMarkIds(UserMark::Type::ROUTING)) {
         auto * mark = m_editSession.GetMarkForEdit<RouteMarkPoint>(markId);
-        if (mark->IsPassed())
+        if (mark && mark->IsPassed())
             m_editSession.DeleteUserMark(mark->GetId());
     }
 }
