@@ -255,6 +255,10 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
   if (name.find(brand) != std::string::npos)
     brand.clear();
 
+  std::string branch{ft.GetMetadata(feature::Metadata::FMD_BRANCH)};
+  if (!branch.empty() && name.find(branch) != std::string::npos)
+    branch.clear();
+
   /// @todo Avoid temporary string when OpeningHours (boost::spirit) will allow string_view.
   std::string const openHours(ft.GetMetadata(feature::Metadata::FMD_OPEN_HOURS));
   if (!openHours.empty())
@@ -313,6 +317,7 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
   append(airportIata);
   append(roadShield);
   append(brand);
+  append(branch);
   append(elevation);
   append(cuisine);
   append(recycling);

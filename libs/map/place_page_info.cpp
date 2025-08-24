@@ -176,6 +176,15 @@ std::string Info::FormatSubtitle(bool withTypes, bool withMainType) const
       append(locBrand);
   }
 
+  // Branch.
+  auto const branch = GetMetadata(MetadataID::FMD_BRANCH);
+  if (!branch.empty())
+  {
+    // Do not duplicate if branch is already in title or secondary title.
+    if (m_uiTitle.find(branch) == std::string::npos && m_uiSecondaryTitle.find(branch) == std::string::npos)
+      append(branch);
+  }
+
   // Elevation.
   auto const eleStr = feature::FormatElevation(GetMetadata(MetadataID::FMD_ELE));
   if (!eleStr.empty())
