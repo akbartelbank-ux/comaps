@@ -252,7 +252,7 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
   if (!brand.empty())
     brand = platform::GetLocalizedBrandName(brand);
 
-  if (name == brand)
+  if (name.find(brand) != std::string::npos)
     brand.clear();
 
   /// @todo Avoid temporary string when OpeningHours (boost::spirit) will allow string_view.
