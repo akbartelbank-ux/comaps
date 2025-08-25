@@ -44,6 +44,14 @@ jobs:
         with:
           fetch-depth: 1
 
+      - uses: https://github.com/actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: https://github.com/android-actions/setup-android@v3
+
       - name: Parallel submodules checkout
         shell: bash
         run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
