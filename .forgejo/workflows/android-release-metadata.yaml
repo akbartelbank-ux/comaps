@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Checkout sources
         # TODO: use shallow (and sparse?) checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
 #      - name: Parallel submodules checkout
 #        shell: bash
