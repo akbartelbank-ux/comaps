@@ -16,7 +16,9 @@ import app.organicmaps.MwmApplication;
 import app.organicmaps.sdk.downloader.CountryItem;
 import app.organicmaps.sdk.downloader.MapManager;
 import app.organicmaps.sdk.util.log.Logger;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class DownloaderService extends Service implements MapManager.StorageCallback
 {
@@ -24,6 +26,8 @@ public class DownloaderService extends Service implements MapManager.StorageCall
 
   private final DownloaderNotifier mNotifier = new DownloaderNotifier(this);
   private int mSubscriptionSlot;
+  private final Map<String, Long> downloadByteTotals = new HashMap<>();
+  private final Map<String, Long> downloadByteProgress = new HashMap<>();
 
   @Override
   public void onCreate()
@@ -105,8 +109,12 @@ public class DownloaderService extends Service implements MapManager.StorageCall
       Logger.w(TAG, "Permission POST_NOTIFICATIONS is not granted, skipping notification");
       return;
     }
-
-    mNotifier.notifyProgress(countryId, (int) bytesTotal, (int) bytesDownloaded);
+    downloadByteTotals.put(countryId, bytesTotal);
+    downloadByteProgress.put(countryId, bytesDownloaded);
+    long sumTotal = downloadByteTotals.values().stream().mapToLong(Long::longValue).sum();
+    long sumProgress = downloadByteProgress.values().stream().mapToLong(Long::longValue).sum();
+    int percent = (int) ((100L * sumProgress) / sumTotal);
+    mNotifier.notifyProgress("ALL_DOWNLOADS", 100, percent);
   }
 
   @Override

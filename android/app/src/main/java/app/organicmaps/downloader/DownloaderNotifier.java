@@ -114,7 +114,7 @@ public class DownloaderNotifier
     var builder = getNotificationBuilder(countryId);
     ///  @todo Doesn't work properly .. Bad input sizes?
     // builder.setProgress(maxProgress, progress, maxProgress == 0);
-    builder.setProgress(maxProgress, progress, true);
+    builder.setProgress(maxProgress, progress, false);
     return builder.build();
   }
 
