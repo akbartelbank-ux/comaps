@@ -113,7 +113,7 @@ public class DownloaderService extends Service implements MapManager.StorageCall
     downloadByteProgress.put(countryId, bytesDownloaded);
     long sumTotal = downloadByteTotals.values().stream().mapToLong(Long::longValue).sum();
     long sumProgress = downloadByteProgress.values().stream().mapToLong(Long::longValue).sum();
-    int percent = (int) ((100L * sumProgress) / sumTotal);
+    int percent = Math.round((100.0f * sumProgress) / sumTotal);
     mNotifier.notifyProgress("ALL_DOWNLOADS", 100, percent);
   }
 
