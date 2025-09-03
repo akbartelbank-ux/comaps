@@ -69,7 +69,7 @@ Diff() {
 }
 
 
-echo "Cloning/updating submodules..."
+echo "Checking submodules..."
 git submodule update --init --recursive --depth 1
 
 if [ ! -d 3party/boost/boost ]; then
