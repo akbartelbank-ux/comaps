@@ -16,7 +16,10 @@ import app.organicmaps.MwmApplication;
 import app.organicmaps.sdk.downloader.CountryItem;
 import app.organicmaps.sdk.downloader.MapManager;
 import app.organicmaps.sdk.util.log.Logger;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,8 +29,9 @@ public class DownloaderService extends Service implements MapManager.StorageCall
 
   private final DownloaderNotifier mNotifier = new DownloaderNotifier(this);
   private int mSubscriptionSlot;
-  private final Map<String, Long> downloadByteTotals = new HashMap<>();
-  private final Map<String, Long> downloadByteProgress = new HashMap<>();
+  private final Map<String, Long> downloadByteTotals = new LinkedHashMap<>();
+  private final Map<String, Long> downloadByteProgress = new LinkedHashMap<>();
+  private int countryIdIndex = 0;
 
   @Override
   public void onCreate()
@@ -114,7 +118,13 @@ public class DownloaderService extends Service implements MapManager.StorageCall
     long sumTotal = downloadByteTotals.values().stream().mapToLong(Long::longValue).sum();
     long sumProgress = downloadByteProgress.values().stream().mapToLong(Long::longValue).sum();
     int percent = Math.round((100.0f * sumProgress) / sumTotal);
-    mNotifier.notifyProgress("ALL_DOWNLOADS", 100, percent);
+    int currentCountryIdIndex = new ArrayList<>(downloadByteTotals.keySet()).indexOf(countryId);
+    int numberOfCountryIds = downloadByteTotals.keySet().size();
+
+    if(currentCountryIdIndex > countryIdIndex){
+      countryIdIndex = currentCountryIdIndex;
+    }
+    mNotifier.notifyProgress("ALL_DOWNLOADS", 100, percent, numberOfCountryIds, countryIdIndex);
   }
 
   @Override

@@ -71,7 +71,6 @@ public class DownloaderNotifier
                                           .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                                           .setSmallIcon(R.drawable.ic_logo_small)
                                           .setColor(ContextCompat.getColor(mContext, R.color.notification))
-                                          .setContentTitle(title)
                                           .setContentText(content)
                                           .setShowWhen(true)
                                           .setTicker(getTicker(mContext, title, content))
@@ -86,10 +85,10 @@ public class DownloaderNotifier
 
   public void notifyProgress()
   {
-    notifyProgress(null, 0, 0);
+    notifyProgress(null, 0, 0, 0, 0);
   }
 
-  public void notifyProgress(@Nullable String countryId, int maxProgress, int progress)
+  public void notifyProgress(@Nullable String countryId, int maxProgress, int progress, int maxRegionProgress, int regionProgress)
   {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         && ContextCompat.checkSelfPermission(mContext, POST_NOTIFICATIONS) != PERMISSION_GRANTED)
@@ -99,22 +98,26 @@ public class DownloaderNotifier
     }
 
     NotificationManagerCompat.from(mContext).notify(NOTIFICATION_ID,
-                                                    buildProgressNotification(countryId, maxProgress, progress));
+                                                    buildProgressNotification(countryId, maxProgress, progress, maxRegionProgress, regionProgress));
   }
 
   @NonNull
   public Notification buildProgressNotification()
   {
-    return buildProgressNotification(null, 0, 0);
+    return buildProgressNotification(null, 0, 0, 0, 0);
   }
 
   @NonNull
-  public Notification buildProgressNotification(@Nullable String countryId, int maxProgress, int progress)
+  public Notification buildProgressNotification(@Nullable String countryId, int maxProgress, int progress, int maxRegionProgress, int regionProgress)
   {
     var builder = getNotificationBuilder(countryId);
     ///  @todo Doesn't work properly .. Bad input sizes?
     // builder.setProgress(maxProgress, progress, maxProgress == 0);
     builder.setProgress(maxProgress, progress, false);
+
+    if(maxRegionProgress > 0){
+      builder.setContentText(mContext.getString(R.string.downloader_downloading_region, regionProgress + 1, maxRegionProgress));
+    }
     return builder.build();
   }
 
@@ -124,7 +127,6 @@ public class DownloaderNotifier
     if (mProgressNotificationBuilder == null || !Objects.equals(countryId, mNotificationCountryId))
     {
       mNotificationCountryId = countryId;
-      final String countryName = countryId != null ? MapManager.nativeGetName(countryId) : "";
 
       mProgressNotificationBuilder =
           new NotificationCompat.Builder(mContext, CHANNEL_ID)
@@ -133,9 +135,7 @@ public class DownloaderNotifier
               .setSmallIcon(R.drawable.ic_logo_small)
               .setColor(ContextCompat.getColor(mContext, R.color.notification))
               .setShowWhen(true)
-              .setContentTitle(mContext.getString(R.string.app_name))
               .setContentIntent(getNotificationPendingIntent(countryId))
-              .setContentText(mContext.getString(R.string.downloader_downloading) + " " + countryName)
               .setSound(null);
     }
     return mProgressNotificationBuilder;
