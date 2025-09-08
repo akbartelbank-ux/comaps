@@ -309,7 +309,7 @@ et:Ostud
 eu:4Erosketak
 fa:فروشگاه|خرید کردن
 fi:Ostokset
-fr:4Shopping|Magasins
+fr:4Magasins|4Shopping
 he:קניות
 hi:4खरीदारी
 hu:Bevásárlás
