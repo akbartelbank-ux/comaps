@@ -43,16 +43,13 @@
 "country_status_download_failed" = "Allalaadimine ei õnnestunud";
 
 /* Text in About screen */
-"about_headline" = "Tasuta ja vaba kõigi jaoks, tehtud armastusega";
+"about_headline" = "Avatud projekt, mida toetab toimekas kogukond";
 
 /* Text in About screen */
-"about_proposition_1" = "• Pole reklaame, jälitamist ega andmekogumist";
+"about_proposition_1" = "Töötab ilma võrguühenduseta, kiire ja hõlpsasti kasutatav";
 
 /* Text in About screen */
-"about_proposition_2" = "• Ei tühjenda akut, töötab võrguühenduseta";
-
-/* Text in About screen */
-"about_proposition_3" = "• Kiire, minimalistlik, kogukonna poolt väljatöötatud";
+"about_proposition_2" = "Privaatsusele orienteeritud ja reklaamivaba";
 "close" = "Sulge";
 "download" = "Laadi alla";
 
@@ -157,7 +154,7 @@
 "share_bookmarks_email_body" = "Tere!\n\nManuses on minu järjehoidjad rakendusest CoMaps. Palun ava need kui Sul on CoMaps paigaldatud. Või kui ei ole, laadi rakendus alla oma iOS või Android seadmesse, järgides seda linki: https:omaps.appget?kmz\n\nNaudi reisimist CoMapsiga!";
 
 /* message title of loading file */
-"load_kmz_title" = "Järjehoidjate laadimine";
+"load_kmz_title" = "Laadin järjehoidjaid";
 
 /* Kmz file successful loading */
 "load_kmz_successful" = "Järjehoidjad edukalt laaditud! Leiad need kaardil või järjehoidjate halduri vaates.";
@@ -180,6 +177,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "E-post";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Kopeeri lõikelauale";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Kopeeritud lõikelauale: %@";
 
@@ -191,6 +191,8 @@
 
 /* Prints version number in About dialog */
 "version" = "CoMapsi versioon: %@";
+"version %@ (%@)" = "Versioon %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Versioon: %@ (%@)\nKaardiandmed: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Rajad";
@@ -248,7 +250,7 @@
 "pref_tts_language_title" = "Hääljuhiste keel";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Testi hääljuhised (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Testi hääljuhised";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Muu";
@@ -261,6 +263,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Uudised";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-kiri";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +322,10 @@
 "report_incorrect_map_bug" = "Paranda vigaseid kaardiandmeid või teata neist";
 
 /* Button in the About screen */
-"volunteer" = "Vabatahtlik kaastöö";
+"volunteer" = "Osale ühistöös CoMapsi täiendamisel";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Jälgi ja võta meiega ühendust:";
+"follow_us" = "Suhtle meiega";
 
 /* Alert text */
 "email_error_body" = "E-posti klienti ei ole seadistatud. Palun seadista see või kasuta mõnda muud võimalust meiega ühenduse võtmiseks aadressil %@";
@@ -528,7 +539,8 @@
 "add_opening_hours" = "Lisa tööaeg";
 
 /* OpenStreetMap */
-"osm_explanation" = "Kogukonna loodud OpenStreetMapi andmed seisuga %@. Lisateavet kaardi muutmise ja uuendamise kohta leiad OpenStreetMap.org saidist";
+"osm_mapdata" = "OpenStreetMapi kaardiandmed";
+"osm_mapdata_explanation %@" = "Kogukonna loodud kaardiandmed seisuga *%@*. Lisateavet kaardi muutmise ja uuendamise kohta leiad [OpenStreetMap.org](https://openstreetmap.org) saidist.";
 "osm_more_about" = "Lisateave OpenStreetMapi kohta";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,7 +548,7 @@
 "osm_profile" = "OpenStreetMapi profiil";
 "osm_profile_promt" = "Loo OpenStreetMapi konto või logi sisse, et avaldada oma kaardimuudatused kogu maailmale.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) on kogukonna projekt, mille eesmärk on luua tasuta ja avatud kaart. See on CoMapsi peamine kaardiandmete allikas ja toimib sarnaselt Vikipeediaga. Saad lisada või muuta kohti ja need muutuvad kättesaadavaks miljonitele kasutajatele üle kogu maailma.\nLiitu kogukonnaga ja aita luua kõigi jaoks paremat kaarti!";
-"osm_profile_login" = "Logi sisse OpenStreetMappi";
+"osm_profile_login" = "Logi sisse OpenStreetMapi kasutajakontole";
 "osm_profile_reauthorize_promt" = "OpenStreetMap kasutajakonto ühendus on siit rakendusest katkestatud";
 "osm_profile_reauthorize" = "Loo uuesti ühendus OpenStreetMapiga";
 "osm_profile_remove_promt" = "Kui sa ei saa või ei taha ühendust uuesti luua, siis võid kasutajakonto rakendusest eemaldada";
@@ -743,12 +755,6 @@
 
 /* Title for button when a route was saved. */
 "saved" = "Salvestatud";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Oma kaardimuudatuste automaatseks üleslaadimiseks palun logi sisse OpenStreetMappi. Lisateave";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "kuskil siin";
 "core_entrance" = "Sissepääs";
 "error_enter_correct_name" = "Palun sisesta korrektne nimi";
 "bookmark_lists" = "Loendid";
@@ -942,12 +948,6 @@
 /* edit track screen title */
 "track_title" = "Rada";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/et/";
 
@@ -1087,4 +1087,11 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Rada on tühi - ei ole midagi salvestada";
 "edit_track" = "Muuda rada";
-"osm_profile_view_notes" = "Vaata märkmeid";
+"osm_profile_view_notes" = "Vaata märkused";
+"about_proposition_3" = "Läbipaistev ja kasumit mittetaotlev";
+"pref_mapappearance_title" = "Kaardi välimus";
+"pref_maplanguage_title" = "Kaardi keel";
+"transliteration_title_disabled_summary" = "Kui kaardil on alati kasutusel kohalik keel, siis see eelistus on välja lülitatud";
+"pref_maplanguage_local" = "Kohalik keel";
+"existence_confirmed_time_ago" = "Olemasolu on kontrollitud %@";
+"hours_confirmed_time_ago" = "Kontrollitud %@";

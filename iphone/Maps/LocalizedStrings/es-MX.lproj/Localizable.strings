@@ -43,16 +43,16 @@
 "country_status_download_failed" = "Error durante la descarga";
 
 /* Text in About screen */
-"about_headline" = "Gratis para todos, hecho con amor";
+"about_headline" = "Proyecto abierto impulsado por la comunidad";
 
 /* Text in About screen */
-"about_proposition_1" = "• Sin anuncios, sin rastreo, sin recopilación de datos";
+"about_proposition_1" = "No necesita conexión a internet, rápido y fácil de usar";
 
 /* Text in About screen */
-"about_proposition_2" = "• Consumo de batería mínimo, funciona sin conexión";
+"about_proposition_2" = "Centrado en la privacidad y sin publicidad";
 
 /* Text in About screen */
-"about_proposition_3" = "• Rápido, minimalista, desarrollado por la comunidad";
+"about_proposition_3" = "Transparente y sin fines de lucro";
 "close" = "Cerrar";
 "download" = "Descargar";
 
@@ -180,6 +180,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Copiar al portapapeles";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Copiado en el portapapeles: %@";
 
@@ -191,6 +194,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Versión de CoMaps: %@";
+"version %@ (%@)" = "Versión %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Versión: %@ (%@)\nDatos del mapa: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Rutas";
@@ -262,6 +267,15 @@
 /* Text in About menu, opens CoMaps news website */
 "news" = "Noticias";
 
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "Correo electrónico";
+
 /* Text in the editor */
 "fediverse" = "Mastodon";
 
@@ -314,7 +328,7 @@
 "volunteer" = "Para ser voluntario";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Síguenos y contáctanos:";
+"follow_us" = "Síguenos y contáctanos";
 
 /* Alert text */
 "email_error_body" = "No se ha configurado el cliente de correo electrónico. Por favor, configúrelo o utilice alguna otra forma de ponerse en contacto con nosotros en %@";
@@ -528,18 +542,19 @@
 "add_opening_hours" = "Añadir horarios de apertura";
 
 /* OpenStreetMap */
-"osm_explanation" = "Datos de OpenStreetMap creados por la comunidad a partir de %@. Obtenga más información sobre cómo editar y actualizar el mapa en OpenStreetMap.org";
+"osm_mapdata" = "Datos de mapas de OpenStreetMap";
+"osm_mapdata_explanation %@" = "Datos de mapas creados por la comunidad a partir de *%@*. Obtenga más información sobre cómo editar y actualizar el mapa en [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "Más acerca de OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/ES:Acerca_de_OpenStreetMap";
 
 /* OpenStreetMap Profile */
 "osm_profile" = "Perfil de OpenStreetMap";
 "osm_profile_promt" = "Cree una cuenta OpenStreetMap o inicie sesión para publicar sus ediciones de mapas en todo el mundo.";
-"osm_profile_login" = "Iniciar sesión en OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Iniciar sesión en la cuenta de OpenStreetMap";
+"osm_profile_reauthorize_promt" = "La cuenta de OpenStreetMap se desconectó de esta aplicación";
+"osm_profile_reauthorize" = "Reconectar con OpenStreetMap";
+"osm_profile_remove_promt" = "Si no puedes o no quieres reconectar tu cuenta, simplemente puedes quitarla de esta aplicación";
+"osm_profile_remove" = "Quitar cuenta de OpenStreetMap";
 "osm_profile_register_promt" = "¿No tiene cuenta en OpenStreetMap?";
 "osm_profile_register" = "Registrarse en OpenStreetMap";
 "osm_profile_verfied_changes" = "Cambios verificados";
@@ -738,13 +753,7 @@
 "start_from_my_position" = "Empezar desde";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Inicie sesión en OpenStreetMap para cargar automáticamente todas las ediciones de su mapa. Obtenga más información";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "aquí";
+"saved" = "Guardado";
 "core_entrance" = "Entrada";
 "error_enter_correct_name" = "Introduzca el nombre correcto";
 "bookmark_lists" = "Listas";
@@ -938,12 +947,6 @@
 /* edit track screen title */
 "track_title" = "Ruta";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/es/";
 
@@ -1083,3 +1086,14 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "La ruta está vacía - no hay nada que guardar";
 "edit_track" = "Editar traza";
+"osm_profile_view_notes" = "Ver notas";
+"osm_profile_delete" = "Eliminar cuenta de OpenStreetMap";
+"osm_profile_logout" = "Cerrar sesión de la cuenta de OpenStreetMap";
+"osm_profile_view_edit_history" = "Ver historial de ediciones";
+"osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) is a community project to build a free and open map. It's the main source of map data in CoMaps and works similar to Wikipedia. You can add or edit places and they become available to millions of users all over the World.\nJoin the community and help to make a better map for everyone!";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";

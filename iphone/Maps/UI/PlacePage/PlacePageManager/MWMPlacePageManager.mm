@@ -42,6 +42,9 @@ using namespace storage;
     [MWMRouter stopRouting];
   }
 
+  [MWMSearch clear];
+  [[[MapViewController sharedController] searchManager] close];
+
   if ([MWMMapOverlayManager transitEnabled]) {
     [MWMRouter setType:MWMRouterTypePublicTransport];
   }
@@ -180,11 +183,25 @@ using namespace storage;
   [data updateBookmarkStatus];
 }
 
+- (void)updateBookmark:(PlacePageData *)data color:(MWMBookmarkColor)color category:(MWMMarkGroupID)category {
+  MWMBookmarksManager * bookmarksManager = [MWMBookmarksManager sharedManager];
+  [bookmarksManager updateBookmark:data.bookmarkData.bookmarkId setGroupId:category title:data.previewData.title color:color description:data.bookmarkData.bookmarkDescription];
+  [MWMFrameworkHelper updatePlacePageData];
+  [data updateBookmarkStatus];
+}
+
 - (void)removeBookmark:(PlacePageData *)data
 {
   auto &f = GetFramework();
   f.GetBookmarkManager().GetEditSession().DeleteBookmark(data.bookmarkData.bookmarkId);
   [MWMFrameworkHelper updateAfterDeleteBookmark];
+  [data updateBookmarkStatus];
+}
+
+- (void)updateTrack:(PlacePageData *)data color:(UIColor *)color category:(MWMMarkGroupID)category {
+  MWMBookmarksManager * bookmarksManager = [MWMBookmarksManager sharedManager];
+  [bookmarksManager updateTrack:data.trackData.trackId setGroupId:category color:color title:data.previewData.title];
+  [MWMFrameworkHelper updatePlacePageData];
   [data updateBookmarkStatus];
 }
 
@@ -208,9 +225,11 @@ using namespace storage;
   [[MapViewController sharedController].navigationController pushViewController:editBookmarkController animated:YES];
 }
 
-- (void)editTrack:(PlacePageData *)data {
-  if (data.objectType != PlacePageObjectTypeTrack) {
-    ASSERT_FAIL("editTrack called for non-track object");
+- (void)editTrack:(PlacePageData *)data
+{
+  if (data.objectType != PlacePageObjectTypeTrack)
+  {
+    LOG(LERROR, ("editTrack called for non-track object"));
     return;
   }
   EditTrackViewController * editTrackController = [[EditTrackViewController alloc] initWithTrackId:data.trackData.trackId editCompletion:^(BOOL edited) {

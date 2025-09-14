@@ -43,16 +43,13 @@
 "country_status_download_failed" = "Atsiuntimas nepavyko";
 
 /* Text in About screen */
-"about_headline" = "Nemokama visiems, sukurta su meile";
+"about_headline" = "Atviras projektas, kurį kuria bendruomenė";
 
 /* Text in About screen */
-"about_proposition_1" = "• Jokių reklamų, sekimo, duomenų rinkimo";
+"about_proposition_1" = "Veikia sparčiai, paprasta naudoti ir be interneto";
 
 /* Text in About screen */
-"about_proposition_2" = "• Neiškrauna akumuliatoriaus, nes veikia neprisijungus prie interneto";
-
-/* Text in About screen */
-"about_proposition_3" = "• Sparti, minimalistinė, vystoma bendruomenės";
+"about_proposition_2" = "Orientuotas į privatumą ir be reklamų";
 "close" = "Užverti";
 "download" = "Atsiųsti";
 
@@ -180,6 +177,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "El. paštas";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Koipjuoti į iškarpinę";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Nukopijuota į iškarpinę: %@";
 
@@ -191,6 +191,8 @@
 
 /* Prints version number in About dialog */
 "version" = "„CoMaps“ versija: %@";
+"version %@ (%@)" = "%@ (%@) versija";
+"version: %@ (%@)\nmap data: %@" = "Versija: %@ (%@)\nŽemėlapio duomenys: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Trasos";
@@ -200,7 +202,7 @@
 "share_my_location" = "Bendrinti mano vietą";
 "prefs_group_route" = "Navigacija";
 "pref_zoom_title" = "Mastelio mygtukai";
-"pref_left_button_type" = "Left Main Button";
+"pref_left_button_type" = "Kairysis pagrindinis mygtukas";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Išvaizda";
@@ -212,7 +214,7 @@
 "pref_appearance_dark" = "Tamsi";
 
 /* Generic «Disabled» string */
-"disabled" = "Disabled";
+"disabled" = "Išjungta";
 
 /* Generic «Off» string */
 "off" = "Išjungti";
@@ -236,7 +238,7 @@
 "pref_tts_title" = "Balso instrukcijos";
 
 /* Settings «Route» category: «Tts enable» title */
-"pref_tts_enable_title" = "Enable Voice Instructions";
+"pref_tts_enable_title" = "Įgalinti balso instrukcijas";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "Sakyti gatvių pavadinimus";
@@ -248,7 +250,7 @@
 "pref_tts_language_title" = "Balso instrukcijų kalba";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Išbandyti balso instrukcijas (kalbos sintezę)";
+"pref_tts_test_voice_title" = "Išbandyti balso instrukcijas";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Kita";
@@ -261,6 +263,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Naujienos";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "El. paštas";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +322,10 @@
 "report_incorrect_map_bug" = "Ištaisyti arba pranešti apie neteisingus duomenis žemėlapyje";
 
 /* Button in the About screen */
-"volunteer" = "Prisidėti";
+"volunteer" = "Prisidėti prie „CoMaps“ tobulinimo";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Sekite ar susisiekite su mumis:";
+"follow_us" = "Palaikykime ryšį";
 
 /* Alert text */
 "email_error_body" = "El. pašto programa nenustatyta. Sukonfigūruokite ją arba susisiekite su mumis adresu %@";
@@ -528,7 +539,8 @@
 "add_opening_hours" = "Pridėti darbo valandas";
 
 /* OpenStreetMap */
-"osm_explanation" = "Bendruomenės surinkti „OpenStreetMap“ duomenys %@ dienai. Sužinokite, kaip redaguoti ir atnaujinti žemėlapį, apsilankydami OpenStreetMap.org svetainėje";
+"osm_mapdata" = "Žemėlapio duomenys iš „OpenStreetMap“";
+"osm_mapdata_explanation %@" = "Bendruomenės surinkti žemėlapių duomenys *%@* dienai. Sužinokite, kaip redaguoti ir atnaujinti žemėlapį, apsilankydami [OpenStreetMap.org](https://openstreetmap.org) svetainėje.";
 "osm_more_about" = "Plačiau apie „OpenStreetMap“";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,16 +548,16 @@
 "osm_profile" = "„OpenStreetMap“ profilis";
 "osm_profile_promt" = "Susikurkite „OpenStreetMap“ paskyrą arba prisijunkite, kad galėtumėte skelbti savo žemėlapio pakeitimus pasauliui.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) – tai bendruomenės projektas, kuriuo siekiama sukurti laisvą ir atvirą žemėlapį. Tai – pagrindinis „CoMaps“ žemėlapių duomenų šaltinis, veikiantis panašiu principu, kaip „Vikipedija“. Galite pridėti ar taisyti vietas, o jos tampa prieinamos milijonams naudotojų visame pasaulyje. \nPrisijunkite prie bendruomenės ir padėkite kurti geresnį žemėlapį visiems!";
-"osm_profile_login" = "Prisijungti prie „OpenStreetMap“";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Prisijungti prie „OpenStreetMap“ paskyros";
+"osm_profile_reauthorize_promt" = "„OpenStreetMap“ paskyra buvo atjungta nuo šios programėlės";
+"osm_profile_reauthorize" = "Iš naujo prisijungti prie „OpenStreetMap“";
+"osm_profile_remove_promt" = "Jei negalite arba nenorite iš naujo prijungti savo paskyros, galite ją tiesiog pašalinti iš šios programėlės";
+"osm_profile_remove" = "Pašalinti „OpenStreetMap“ paskyrą";
 "osm_profile_register_promt" = "Neturite „OpenStreetMap“ paskyros?";
 "osm_profile_register" = "Registruotis „OpenStreetMap“";
 "osm_profile_verfied_changes" = "Patvirtinti pakeitimai";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Atsijungti nuo „OpenStreetMap“ paskyros";
+"osm_profile_delete" = "Ištrinti „OpenStreetMap“ paskyrą";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Paskutinis įkėlimas";
@@ -741,13 +753,7 @@
 "start_from_my_position" = "Pradėti iš";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Prisijunkite prie „OpenStreetMap“, kad galėtumėte automatiškai įkelti visus savo žemėlapio pakeitimus. Išsamesnė informacija –";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "čia";
+"saved" = "Išsaugota";
 "core_entrance" = "Įėjimas";
 "error_enter_correct_name" = "Įveskite teisingą pavadinimą";
 "bookmark_lists" = "Sąrašai";
@@ -941,12 +947,6 @@
 /* edit track screen title */
 "track_title" = "Trasa";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/";
 
@@ -1012,7 +1012,7 @@
 "bugreport_alert_message" = "Ar norite išsiųsti pranešimą apie klaidą programos kūrėjams?\nTokių pranešimų mes tikimės iš savo naudotojų, nes „CoMaps“ nerenka jokios informacijos apie klaidas automatiškai. Iš anksto dėkojame, kad prisidedate prie „CoMaps“ tobulinimo!";
 
 /* Title for the iCloud syncronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "„iCloud“ sinchronizavimas (Beta)";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "„iCloud“ sinchronizavimo įjungimas";
@@ -1086,3 +1086,12 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Trasa tuščia – nėra ką įrašyti";
 "edit_track" = "Redaguoti trasą";
+"osm_profile_view_notes" = "Peržiūrėti pastabas";
+"osm_profile_view_edit_history" = "Peržiūrėti keitimų istoriją";
+"about_proposition_3" = "Skaidrus ir nesiekiantis pelno";
+"pref_mapappearance_title" = "Žemėlapio išvaizda";
+"pref_maplanguage_title" = "Žemėlapio kalba";
+"transliteration_title_disabled_summary" = "Negalima, kai žemėlapyje visuomet naudojama vietos kalba";
+"pref_maplanguage_local" = "Vietos kalba";
+"existence_confirmed_time_ago" = "Egzistavimas patvirtintas %@";
+"hours_confirmed_time_ago" = "Patvirtinta %@";

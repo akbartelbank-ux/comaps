@@ -357,9 +357,10 @@ railway-subway_entrance-moscow                      # icon z15- (also has captio
 railway-subway_entrance-spb                         # icon z15- (also has caption(optional) z16-)
 === 4450
 
+amenity-ranger_station                              # icon z15- (also has caption(optional) z15-, area z13-)
 historic-monument                                   # icon z13- (also has caption(optional) z13-)
-tourism-information-office                          # icon z15- (also has caption(optional) z15-)
-tourism-information-visitor_centre                  # icon z15- (also has caption(optional) z15-)
+tourism-information-office                          # icon z15- (also has caption(optional) z15-, area z15-)
+tourism-information-visitor_centre                  # icon z15- (also has caption(optional) z15-, area z13-)
 === 4400
 
 amenity-community_centre                            # icon z15- (also has caption(optional) z15-)
@@ -576,6 +577,7 @@ area:highway-pedestrian                             # caption z15- (also has are
 highway-pedestrian                                  # pathtext z14- (also has line z13-)
 highway-pedestrian-area                             # pathtext z14- (also has line z13-, area z14-)
 highway-pedestrian-bridge                           # pathtext z14- (also has line z13-, line::bridgeblack z14-, line::bridgewhite z13-)
+highway-pedestrian-square                           # pathtext z14- (also has line z13-, area z14-)
 highway-pedestrian-tunnel                           # pathtext z14- (also has line z13-, line(casing) z16-)
 highway-tertiary                                    # pathtext z12- (also has shield::shield z13-, line z11-)
 highway-tertiary-bridge                             # pathtext z12- (also has shield::shield z13-, line z11-, line::bridgeblack z14-, line::bridgewhite z14-)
@@ -606,8 +608,8 @@ historic-ship                                       # icon z15- (also has captio
 historic-tank                                       # icon z16- (also has caption(optional) z16-)
 historic-wreck                                      # icon z16- (also has caption(optional) z16-)
 landuse-allotments                                  # caption z15- (also has area z12-)
-landuse-cemetery                                    # icon z15- (also has caption(optional) z15-, area z14-)
-landuse-cemetery-christian                          # icon z15- (also has caption(optional) z15-, area z14-)
+landuse-cemetery                                    # icon z15- (also has caption(optional) z15-, area z10-)
+landuse-cemetery-christian                          # icon z15- (also has caption(optional) z15-, area z10-)
 man_made-water_tap                                  # icon z16- (also has caption(optional) z18-)
 man_made-water_well                                 # icon z16- (also has caption(optional) z18-)
 man_made-windmill                                   # icon z16- (also has caption(optional) z16-)
@@ -753,7 +755,7 @@ tourism-hotel                                       # icon z16- (also has captio
 
 amenity-arts_centre                                 # icon z17- (also has caption(optional) z17-)
 amenity-bank                                        # icon z16- (also has caption(optional) z16-)
-amenity-library                                     # icon z18- (also has caption(optional) z18-)
+amenity-library                                     # icon z17- (also has caption(optional) z17-)
 amenity-marketplace                                 # icon z16- (also has caption(optional) z16-, area z15-)
 amenity-pharmacy                                    # icon z16- (also has caption(optional) z17-)
 shop-convenience                                    # icon z16- (also has caption(optional) z16-)
@@ -820,6 +822,7 @@ landuse-plant_nursery                               # icon z17- (also has captio
 leisure-bowling_alley                               # icon z17- (also has caption(optional) z17-)
 leisure-garden                                      # icon z16- (also has caption(optional) z16-, area z12-)
 leisure-swimming_pool                               # icon z17- (also has caption(optional) z17-, area z13-)
+office-diplomatic                                   # icon z17- (also has caption(optional) z17-, area z15-)
 tourism-zoo-petting                                 # icon z15- (also has caption(optional) z15-)
 === 2450
 
@@ -873,6 +876,8 @@ barrier-lift_gate                                   # icon z16- (also has captio
 barrier-stile                                       # icon z16- (also has caption(optional) z16-)
 barrier-swing_gate                                  # icon z16- (also has caption(optional) z16-)
 barrier-turnstile                                   # icon z16- (also has caption(optional) z16-)
+barrier-wicket_gate                                 # icon z17- (also has caption(optional) z17-)
+barrier-yes                                         # icon z16- (also has caption(optional) z16-, line z16-)
 leisure-dog_park                                    # icon z16- (also has caption(optional) z16-, area z15-)
 === 2300
 
@@ -912,14 +917,15 @@ railway-level_crossing                              # icon z17-
 railway-platform                                    # caption z16- (also has area z16-)
 === 1650
 
+amenity-animal_shelter                              # icon z17- (also has caption(optional) z17-)
 amenity-car_wash                                    # icon z17- (also has caption(optional) z17-, area z15-)
 amenity-childcare                                   # icon z17- (also has caption(optional) z17-, area z13-)
 amenity-doctors                                     # icon z17- (also has caption(optional) z17-, area z15-)
-amenity-driving_school                              # icon z17- (also has caption(optional) z19-)
-amenity-language_school                             # icon z17- (also has caption(optional) z19-)
+amenity-driving_school                              # icon z17- (also has caption(optional) z17-)
+amenity-language_school                             # icon z17- (also has caption(optional) z17-)
 amenity-money_transfer                              # icon z17- (also has caption(optional) z18-)
-amenity-music_school                                # icon z17- (also has caption(optional) z19-)
-amenity-recycling-centre                            # icon z17- (also has caption(optional) z19-, area z15-)
+amenity-music_school                                # icon z17- (also has caption(optional) z17-)
+amenity-recycling-centre                            # icon z17- (also has caption(optional) z18-, area z15-)
 amenity-veterinary                                  # icon z16- (also has caption(optional) z16-)
 craft-electrician                                   # icon z17- (also has caption(optional) z18-)
 craft-electronics_repair                            # icon z17- (also has caption(optional) z18-)
@@ -932,6 +938,7 @@ healthcare-laboratory                               # icon z17- (also has captio
 healthcare-optometrist                              # icon z17- (also has caption(optional) z17-)
 healthcare-physiotherapist                          # icon z17- (also has caption(optional) z17-)
 healthcare-sample_collection                        # icon z17- (also has caption(optional) z17-)
+leisure-escape_game                                 # icon z17- (also has caption(optional) z17-)
 leisure-fitness_centre                              # icon z17- (also has caption(optional) z17-)
 leisure-hackerspace                                 # icon z17- (also has caption(optional) z17-)
 leisure-sauna                                       # icon z17- (also has caption(optional) z17-)
@@ -1071,7 +1078,7 @@ leisure-sports_hall                                 # icon z17- (also has captio
 amenity-compressed_air                              # icon z18- (also has caption(optional) z19-)
 amenity-parcel_locker                               # icon z17- (also has caption(optional) z17-)
 amenity-payment_terminal                            # icon z17- (also has caption(optional) z17-)
-amenity-recycling                                   # icon z17- (also has caption(optional) z19-)
+amenity-recycling                                   # icon z17- (also has caption(optional) z18-)
 amenity-vending_machine-fuel                        # icon z18- (also has caption(optional) z18-)
 amenity-vending_machine-parking_tickets             # icon z17- (also has caption(optional) z17-)
 amenity-vending_machine-public_transport_tickets    # icon z17- (also has caption(optional) z17-)
@@ -1087,15 +1094,16 @@ isoline-step_10                                     # pathtext z17- (also has li
 isoline-zero                                        # pathtext z17- (also has line z15-)
 === 1000
 
-amenity-grave_yard                                  # icon z17- (also has caption(optional) z17-, area z14-)
-amenity-grave_yard-christian                        # icon z17- (also has caption(optional) z17-, area z14-)
+amenity-grave_yard                                  # icon z17- (also has caption(optional) z17-, area z10-)
+amenity-grave_yard-christian                        # icon z17- (also has caption(optional) z17-, area z10-)
 amenity-nursing_home                                # icon z17- (also has caption(optional) z17-)
 amenity-prison                                      # icon z17- (also has caption(optional) z17-, area z12-)
 amenity-social_facility                             # icon z17- (also has caption(optional) z17-, area z15-)
-amenity-waste_transfer_station                      # icon z17- (also has caption(optional) z19-, area z13-)
-highway-ladder                                      # icon z17- (also has caption(optional) z17-)
+amenity-waste_transfer_station                      # icon z17- (also has caption(optional) z18-, area z13-)
+highway-ladder                                      # icon z17- and pathtext z17- (also has line z15-)
 historic-ruins                                      # icon z17- (also has caption(optional) z17-)
 landuse-farmland                                    # caption z15- (also has area z10-)
+landuse-garages                                     # caption z15- (also has area z13-)
 landuse-orchard                                     # caption z15- (also has area z12-)
 landuse-vineyard                                    # caption z15- (also has area z12-)
 leisure-ice_rink                                    # icon z17- (also has caption(optional) z17-)
@@ -1122,7 +1130,7 @@ amenity-brothel                                     # icon z18- (also has captio
 amenity-casino                                      # icon z17- (also has caption(optional) z17-)
 amenity-fire_station                                # icon z18- (also has caption(optional) z18-, area z15-)
 amenity-gambling                                    # icon z17- (also has caption(optional) z17-)
-amenity-internet_cafe                               # icon z18- (also has caption(optional) z19-)
+amenity-internet_cafe                               # icon z18- (also has caption(optional) z18-)
 amenity-love_hotel                                  # icon z18- (also has caption(optional) z18-)
 amenity-police                                      # icon z17- (also has caption(optional) z17-, area z15-)
 amenity-stripclub                                   # icon z18- (also has caption(optional) z18-)
@@ -1148,7 +1156,6 @@ healthcare-speech_therapist                         # icon z17- (also has captio
 leisure-adult_gaming_centre                         # icon z17- (also has caption(optional) z17-)
 leisure-amusement_arcade                            # icon z17- (also has caption(optional) z17-)
 office-company                                      # icon z18- (also has caption(optional) z18-)
-office-diplomatic                                   # icon z17- (also has caption(optional) z17-, area z15-)
 office-ngo                                          # icon z18- (also has caption(optional) z18-)
 office-telecommunication                            # icon z18- (also has caption(optional) z18-)
 shop-agrarian                                       # icon z18- (also has caption(optional) z18-)
@@ -1179,10 +1186,13 @@ amenity-shower                                      # icon z17- (also has captio
 amenity-toilets                                     # icon z18- (also has caption(optional) z18-)
 man_made-embankment                                 # pathtext z18- (also has line z16-)
 office                                              # icon z18- (also has caption(optional) z18-)
+office-security                                     # icon z18- (also has caption(optional) z18-)
+post_office-post_partner                            # icon z18- (also has caption(optional) z18-)
 shop                                                # icon z18- (also has caption(optional) z18-)
 === 470
 
 amenity-bbq                                         # icon z18- (also has caption(optional) z18-)
+amenity-luggage_locker                              # icon z17- (also has caption(optional) z19-)
 amenity-public_bookcase                             # icon z18- (also has caption(optional) z18-)
 cemetery-grave                                      # icon z17- (also has caption(optional) z17-)
 leisure-firepit                                     # icon z18- (also has caption(optional) z18-)
@@ -1191,6 +1201,7 @@ man_made-mast                                       # icon z16-
 man_made-silo                                       # icon z16- (also has caption(optional) z18-)
 man_made-storage_tank                               # icon z16- (also has caption(optional) z18-)
 man_made-water_tower                                # icon z16- (also has caption(optional) z18-)
+power-portal                                        # icon z19-
 power-tower                                         # icon z19-
 === 450
 
@@ -1203,16 +1214,18 @@ amenity-parking-underground                         # icon z16- (also has captio
 amenity-parking-underground-fee                     # icon z16- (also has caption(optional) z18-)
 === 300
 
-amenity-bicycle_parking                             # icon z17- (also has caption(optional) z17-)
-amenity-motorcycle_parking                          # icon z17- (also has caption(optional) z17-)
+amenity-bicycle_parking                             # icon z17- (also has caption(optional) z17-, area z15-)
+amenity-bicycle_parking-covered                     # icon z17- (also has caption(optional) z17-, area z15-)
+amenity-motorcycle_parking                          # icon z17- (also has caption(optional) z17-, area z15-)
 amenity-parking-permissive                          # icon z16- (also has caption(optional) z18-, area z15-)
 amenity-parking_entrance                            # icon z17- (also has caption(optional) z19-)
 amenity-parking_entrance-permissive                 # icon z17- (also has caption(optional) z19-)
-emergency-emergency_ward_entrance                   # icon z18- (also has caption(optional) z18-)
+emergency-emergency_ward_entrance                   # icon z16- (also has caption(optional) z18-)
 === 250
 
 building                                            # caption z16- (also has area z14-)
 building-garage                                     # caption z16- (also has area z14-)
+building-guardhouse                                 # icon z18- (also has caption(optional) z18-, area z14-)
 building-has_parts                                  # caption z16- (also has area z14-)
 power-plant                                         # icon z17- (also has area z13-)
 power-plant-coal                                    # icon z17- (also has area z13-)
@@ -1223,7 +1236,7 @@ power-plant-wind                                    # icon z15- (also has captio
 === 230
 
 barrier-entrance                                    # icon z16- (also has caption(optional) z16-)
-entrance-main                                       # icon z18- (also has caption(optional) z18-)
+entrance-main                                       # icon z16- (also has caption(optional) z18-)
 === 220
 
 highway-traffic_signals                             # icon z19-
@@ -1235,8 +1248,8 @@ historic-memorial-plaque                            # icon z18- (also has captio
 historic-stone                                      # icon z18- (also has caption(optional) z18-)
 === 210
 
-amenity-post_box                                    # icon z18- (also has caption(optional) z18-)
-amenity-recycling-container                         # icon z17- (also has caption(optional) z19-)
+amenity-post_box                                    # icon z18-
+amenity-recycling-container                         # icon z17- (also has caption(optional) z18-)
 historic-memorial-stolperstein                      # icon z19- (also has caption(optional) z19-)
 === 200
 
@@ -1246,7 +1259,7 @@ amenity-parking-street_side                         # icon z18- (also has captio
 amenity-parking-street_side-fee                     # icon z18- (also has caption(optional) z18-, area z17-)
 === 150
 
-landuse-commercial                                  # caption z17-
+landuse-commercial                                  # caption z16-
 landuse-construction                                # caption z15- (also has area z13-)
 landuse-farmyard                                    # caption z15- (also has area z10-)
 landuse-industrial                                  # caption z15- (also has area z13-)
@@ -1255,6 +1268,7 @@ landuse-landfill                                    # icon z15- (also has captio
 landuse-quarry                                      # icon z15- (also has caption(optional) z15-, area z13-)
 landuse-railway                                     # caption z15- (also has area z13-)
 landuse-residential                                 # caption z17-
+landuse-retail                                      # caption z16- (also has area z13-)
 leisure-common                                      # caption z17-
 leisure-slipway                                     # caption z17-
 leisure-track                                       # caption z16- (also has line z15-)
@@ -1509,9 +1523,10 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # railway-subway_entrance-spb                       # caption(optional) z16- (also has icon z15-)
 # === -5550
 
+# amenity-ranger_station                            # caption(optional) z15- (also has icon z15-, area z13-)
 # historic-monument                                 # caption(optional) z13- (also has icon z13-)
-# tourism-information-office                        # caption(optional) z15- (also has icon z15-)
-# tourism-information-visitor_centre                # caption(optional) z15- (also has icon z15-)
+# tourism-information-office                        # caption(optional) z15- (also has icon z15-, area z15-)
+# tourism-information-visitor_centre                # caption(optional) z15- (also has icon z15-, area z13-)
 # === -5600
 
 # amenity-community_centre                          # caption(optional) z15- (also has icon z15-)
@@ -1714,8 +1729,8 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # historic-ship                                     # caption(optional) z15- (also has icon z15-)
 # historic-tank                                     # caption(optional) z16- (also has icon z16-)
 # historic-wreck                                    # caption(optional) z16- (also has icon z16-)
-# landuse-cemetery                                  # caption(optional) z15- (also has icon z15-, area z14-)
-# landuse-cemetery-christian                        # caption(optional) z15- (also has icon z15-, area z14-)
+# landuse-cemetery                                  # caption(optional) z15- (also has icon z15-, area z10-)
+# landuse-cemetery-christian                        # caption(optional) z15- (also has icon z15-, area z10-)
 # man_made-water_tap                                # caption(optional) z18- (also has icon z16-)
 # man_made-water_well                               # caption(optional) z18- (also has icon z16-)
 # man_made-windmill                                 # caption(optional) z16- (also has icon z16-)
@@ -1731,7 +1746,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 
 # amenity-arts_centre                               # caption(optional) z17- (also has icon z17-)
 # amenity-bank                                      # caption(optional) z16- (also has icon z16-)
-# amenity-library                                   # caption(optional) z18- (also has icon z18-)
+# amenity-library                                   # caption(optional) z17- (also has icon z17-)
 # amenity-marketplace                               # caption(optional) z16- (also has icon z16-, area z15-)
 # amenity-pharmacy                                  # caption(optional) z17- (also has icon z16-)
 # shop-convenience                                  # caption(optional) z16- (also has icon z16-)
@@ -1794,6 +1809,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # leisure-bowling_alley                             # caption(optional) z17- (also has icon z17-)
 # leisure-garden                                    # caption(optional) z16- (also has icon z16-, area z12-)
 # leisure-swimming_pool                             # caption(optional) z17- (also has icon z17-, area z13-)
+# office-diplomatic                                 # caption(optional) z17- (also has icon z17-, area z15-)
 # tourism-zoo-petting                               # caption(optional) z15- (also has icon z15-)
 # === -7550
 
@@ -1847,6 +1863,8 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # barrier-stile                                     # caption(optional) z16- (also has icon z16-)
 # barrier-swing_gate                                # caption(optional) z16- (also has icon z16-)
 # barrier-turnstile                                 # caption(optional) z16- (also has icon z16-)
+# barrier-wicket_gate                               # caption(optional) z17- (also has icon z17-)
+# barrier-yes                                       # caption(optional) z16- (also has icon z16-, line z16-)
 # leisure-dog_park                                  # caption(optional) z16- (also has icon z16-, area z15-)
 # === -7700
 
@@ -1864,14 +1882,15 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # tourism-picnic_site                               # caption(optional) z16- (also has icon z16-)
 # === -8200
 
+# amenity-animal_shelter                            # caption(optional) z17- (also has icon z17-)
 # amenity-car_wash                                  # caption(optional) z17- (also has icon z17-, area z15-)
 # amenity-childcare                                 # caption(optional) z17- (also has icon z17-, area z13-)
 # amenity-doctors                                   # caption(optional) z17- (also has icon z17-, area z15-)
-# amenity-driving_school                            # caption(optional) z19- (also has icon z17-)
-# amenity-language_school                           # caption(optional) z19- (also has icon z17-)
+# amenity-driving_school                            # caption(optional) z17- (also has icon z17-)
+# amenity-language_school                           # caption(optional) z17- (also has icon z17-)
 # amenity-money_transfer                            # caption(optional) z18- (also has icon z17-)
-# amenity-music_school                              # caption(optional) z19- (also has icon z17-)
-# amenity-recycling-centre                          # caption(optional) z19- (also has icon z17-, area z15-)
+# amenity-music_school                              # caption(optional) z17- (also has icon z17-)
+# amenity-recycling-centre                          # caption(optional) z18- (also has icon z17-, area z15-)
 # amenity-veterinary                                # caption(optional) z16- (also has icon z16-)
 # craft-electrician                                 # caption(optional) z18- (also has icon z17-)
 # craft-electronics_repair                          # caption(optional) z18- (also has icon z17-)
@@ -1884,6 +1903,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # healthcare-optometrist                            # caption(optional) z17- (also has icon z17-)
 # healthcare-physiotherapist                        # caption(optional) z17- (also has icon z17-)
 # healthcare-sample_collection                      # caption(optional) z17- (also has icon z17-)
+# leisure-escape_game                               # caption(optional) z17- (also has icon z17-)
 # leisure-fitness_centre                            # caption(optional) z17- (also has icon z17-)
 # leisure-hackerspace                               # caption(optional) z17- (also has icon z17-)
 # leisure-sauna                                     # caption(optional) z17- (also has icon z17-)
@@ -2019,7 +2039,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-compressed_air                            # caption(optional) z19- (also has icon z18-)
 # amenity-parcel_locker                             # caption(optional) z17- (also has icon z17-)
 # amenity-payment_terminal                          # caption(optional) z17- (also has icon z17-)
-# amenity-recycling                                 # caption(optional) z19- (also has icon z17-)
+# amenity-recycling                                 # caption(optional) z18- (also has icon z17-)
 # amenity-vending_machine-fuel                      # caption(optional) z18- (also has icon z18-)
 # amenity-vending_machine-parking_tickets           # caption(optional) z17- (also has icon z17-)
 # amenity-vending_machine-public_transport_tickets  # caption(optional) z17- (also has icon z17-)
@@ -2030,13 +2050,12 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # natural-spring-drinking_water_no                  # caption(optional) z15- (also has icon z14-)
 # === -8800
 
-# amenity-grave_yard                                # caption(optional) z17- (also has icon z17-, area z14-)
-# amenity-grave_yard-christian                      # caption(optional) z17- (also has icon z17-, area z14-)
+# amenity-grave_yard                                # caption(optional) z17- (also has icon z17-, area z10-)
+# amenity-grave_yard-christian                      # caption(optional) z17- (also has icon z17-, area z10-)
 # amenity-nursing_home                              # caption(optional) z17- (also has icon z17-)
 # amenity-prison                                    # caption(optional) z17- (also has icon z17-, area z12-)
 # amenity-social_facility                           # caption(optional) z17- (also has icon z17-, area z15-)
-# amenity-waste_transfer_station                    # caption(optional) z19- (also has icon z17-, area z13-)
-# highway-ladder                                    # caption(optional) z17- (also has icon z17-)
+# amenity-waste_transfer_station                    # caption(optional) z18- (also has icon z17-, area z13-)
 # historic-ruins                                    # caption(optional) z17- (also has icon z17-)
 # leisure-ice_rink                                  # caption(optional) z17- (also has icon z17-)
 # leisure-pitch                                     # caption(optional) z17- (also has icon z17-, area z15-)
@@ -2054,7 +2073,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-casino                                    # caption(optional) z17- (also has icon z17-)
 # amenity-fire_station                              # caption(optional) z18- (also has icon z18-, area z15-)
 # amenity-gambling                                  # caption(optional) z17- (also has icon z17-)
-# amenity-internet_cafe                             # caption(optional) z19- (also has icon z18-)
+# amenity-internet_cafe                             # caption(optional) z18- (also has icon z18-)
 # amenity-love_hotel                                # caption(optional) z18- (also has icon z18-)
 # amenity-police                                    # caption(optional) z17- (also has icon z17-, area z15-)
 # amenity-stripclub                                 # caption(optional) z18- (also has icon z18-)
@@ -2080,7 +2099,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # leisure-adult_gaming_centre                       # caption(optional) z17- (also has icon z17-)
 # leisure-amusement_arcade                          # caption(optional) z17- (also has icon z17-)
 # office-company                                    # caption(optional) z18- (also has icon z18-)
-# office-diplomatic                                 # caption(optional) z17- (also has icon z17-, area z15-)
 # office-ngo                                        # caption(optional) z18- (also has icon z18-)
 # office-telecommunication                          # caption(optional) z18- (also has icon z18-)
 # shop-agrarian                                     # caption(optional) z18- (also has icon z18-)
@@ -2110,10 +2128,13 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-shower                                    # caption(optional) z17- (also has icon z17-)
 # amenity-toilets                                   # caption(optional) z18- (also has icon z18-)
 # office                                            # caption(optional) z18- (also has icon z18-)
+# office-security                                   # caption(optional) z18- (also has icon z18-)
+# post_office-post_partner                          # caption(optional) z18- (also has icon z18-)
 # shop                                              # caption(optional) z18- (also has icon z18-)
 # === -9530
 
 # amenity-bbq                                       # caption(optional) z18- (also has icon z18-)
+# amenity-luggage_locker                            # caption(optional) z19- (also has icon z17-)
 # amenity-public_bookcase                           # caption(optional) z18- (also has icon z18-)
 # cemetery-grave                                    # caption(optional) z17- (also has icon z17-)
 # leisure-firepit                                   # caption(optional) z18- (also has icon z18-)
@@ -2131,19 +2152,21 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-parking-underground-fee                   # caption(optional) z18- (also has icon z16-)
 # === -9700
 
-# amenity-bicycle_parking                           # caption(optional) z17- (also has icon z17-)
-# amenity-motorcycle_parking                        # caption(optional) z17- (also has icon z17-)
+# amenity-bicycle_parking                           # caption(optional) z17- (also has icon z17-, area z15-)
+# amenity-bicycle_parking-covered                   # caption(optional) z17- (also has icon z17-, area z15-)
+# amenity-motorcycle_parking                        # caption(optional) z17- (also has icon z17-, area z15-)
 # amenity-parking-permissive                        # caption(optional) z18- (also has icon z16-, area z15-)
 # amenity-parking_entrance                          # caption(optional) z19- (also has icon z17-)
 # amenity-parking_entrance-permissive               # caption(optional) z19- (also has icon z17-)
-# emergency-emergency_ward_entrance                 # caption(optional) z18- (also has icon z18-)
+# emergency-emergency_ward_entrance                 # caption(optional) z18- (also has icon z16-)
 # === -9750
 
+# building-guardhouse                               # caption(optional) z18- (also has icon z18-, area z14-)
 # power-plant-wind                                  # caption(optional) z16- (also has icon z15-, area z13-)
 # === -9770
 
 # barrier-entrance                                  # caption(optional) z16- (also has icon z16-)
-# entrance-main                                     # caption(optional) z18- (also has icon z18-)
+# entrance-main                                     # caption(optional) z18- (also has icon z16-)
 # === -9780
 
 # historic-anchor                                   # caption(optional) z18- (also has icon z18-)
@@ -2152,8 +2175,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # historic-stone                                    # caption(optional) z18- (also has icon z18-)
 # === -9790
 
-# amenity-post_box                                  # caption(optional) z18- (also has icon z18-)
-# amenity-recycling-container                       # caption(optional) z19- (also has icon z17-)
+# amenity-recycling-container                       # caption(optional) z18- (also has icon z17-)
 # historic-memorial-stolperstein                    # caption(optional) z19- (also has icon z19-)
 # === -9800
 
@@ -2191,7 +2213,7 @@ tourism-information-map                             # icon z16- (also has captio
 
 amenity                                             # caption z19-
 amenity-telephone                                   # icon z17- (also has caption(optional) z19-)
-entrance                                            # icon z19- (also has caption(optional) z19-)
+entrance                                            # icon z17- (also has caption(optional) z19-)
 === -9960
 
 amenity-parking_space                               # caption z19-
@@ -2220,12 +2242,12 @@ emergency-phone                                     # icon z17-
 
 amenity-waste_basket                                # icon z18- (also has caption(optional) z19-)
 emergency-fire_hydrant                              # icon z19- (also has caption(optional) z19-)
-power-substation                                    # icon z19- (also has caption(optional) z19-, area z13-)
+power-substation                                    # icon z17- (also has caption(optional) z18-, area z13-)
 === -9990
 
 # amenity-bench                                     # caption(optional) z19- (also has icon z18-)
-amenity-loading_dock                                # icon z19- (also has caption(optional) z19-)
-# amenity-loading_dock                              # caption(optional) z19- (also has icon z19-)
+amenity-loading_dock                                # icon z18- (also has caption(optional) z19-)
+# amenity-loading_dock                              # caption(optional) z19- (also has icon z18-)
 # amenity-parking_space-disabled                    # caption(optional) z19- (also has icon z18-)
 # amenity-telephone                                 # caption(optional) z19- (also has icon z17-)
 # amenity-vending_machine                           # caption(optional) z18- (also has icon z18-)
@@ -2242,12 +2264,12 @@ amenity-loading_dock                                # icon z19- (also has captio
 # emergency-assembly_point                          # caption(optional) z18- (also has icon z18-)
 # emergency-defibrillator                           # caption(optional) z18- (also has icon z18-)
 # emergency-fire_hydrant                            # caption(optional) z19- (also has icon z19-)
-# entrance                                          # caption(optional) z19- (also has icon z19-)
-entrance-exit                                       # icon z19- (also has caption(optional) z19-)
-# entrance-exit                                     # caption(optional) z19- (also has icon z19-)
+# entrance                                          # caption(optional) z19- (also has icon z17-)
+entrance-exit                                       # icon z17- (also has caption(optional) z19-)
+# entrance-exit                                     # caption(optional) z19- (also has icon z17-)
 # man_made-cairn                                    # caption(optional) z19- (also has icon z19-)
 # man_made-survey_point                             # caption(optional) z18- (also has icon z18-)
-# power-substation                                  # caption(optional) z19- (also has icon z19-, area z13-)
+# power-substation                                  # caption(optional) z18- (also has icon z17-, area z13-)
 # tourism-information                               # caption(optional) z16- (also has icon z16-)
 # tourism-information-board                         # caption(optional) z16- (also has icon z16-)
 # tourism-information-guidepost                     # caption(optional) z16- (also has icon z16-)

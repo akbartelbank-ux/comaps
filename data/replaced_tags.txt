@@ -162,6 +162,7 @@ recycling:plastic_packaging=yes : recycling:plastic=yes
 recycling:glass=yes             : recycling:glass_bottles=yes
 recycling:organic=yes           : recycling:green_waste=yes
 recycling:garden_waste=yes      : recycling:green_waste=yes
+recycling:food_waste=yes        : recycling:green_waste=yes
 
 recycling:paper_packaging=yes   : recycling:paper=yes
 recycling:newspaper=yes         : recycling:paper=yes
@@ -196,3 +197,5 @@ attraction=train : attraction=amusement_ride
 attraction=swing_carousel : attraction=amusement_ride
 attraction=drop_tower : attraction=amusement_ride
 attraction=dark_ride : attraction=amusement_ride
+
+amenity=left_luggage : amenity=luggage_locker

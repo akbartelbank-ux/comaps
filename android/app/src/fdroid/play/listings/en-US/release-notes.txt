@@ -1,7 +1,9 @@
-• OpenStreetMap data as of June 22
-• a setting for automatic bookmarks and tracks backup
-• added 100m-step altitude isolines to all regions that had worse or no isolines
-• display vegetation and playground color fills earlier, add fills to camp sites and some amenities
-• paths & tracks appear on the map later by default - still appear earlier in the outdoor style
-• hide active custom button action from the hamburger menu, move there About & Help from the settings
-• update map transport icons
+• OpenStreetMap data as of August 22
+• New current speed indicator, display track info
+• Improved dark map style, added coloured labels
+• Display when places & opening hours were last checked
+• Routing now considers turns, stop signs, lights & conditional restrictions
+• Prefer GPS bearing over compass and increase location poll rate
+• Enable adding standalone addresses & notes in the editor
+• Various UI element & map style improvements
+Check our Codeberg release notes for more changes!

@@ -30,7 +30,7 @@ There are some other files not mentioned here.
 
 ### Map features / classificator
 
-- `mapcss-mapping.csv` - mapping between OSM tags and OM types.
+- `mapcss-mapping.csv` - mapping between OSM tags and CoMaps types.
 - `replaced_tags.txt` - merging similar OSM tags.
 - `mixed_tags.txt` - pedestrian streets of high popularity.
 
@@ -38,18 +38,19 @@ There are some other files not mentioned here.
 - `config.xsd` - XML schema for `editor.config`.
 
 Automatically generated:
-- `classificator.txt` - hierarchical list of all OM types.
+- `classificator.txt` - hierarchical list of all CoMaps types.
 - `types.txt`
 
 ### Styles and icons
 
-- `resources-default/` -
-- `resources-svg/` - social networks icons
+- `symbols/` - symbols for different screen DPIs
+- `symbols/default/` - default resources used on all sceen DPIs
+- `symbols-svg/` - social networks icons
 - `search-icons/svg/` - source SVG files for search categories icons
 - `styles/` - map [style files](STYLES.md#files)
 
 Automatically [generated](STYLES.md#technical-details):
-- `resources-*/` - icons skin files in various resolutions for `dark` and `clear` (light) themes.
+- `symbols/` - icons skin files in various resolutions for `dark` and `light` themes.
 - `drules_proto*` - binary drawing rules files.
 - `colors.txt`,`patterns.txt`,`visibility.txt`
 

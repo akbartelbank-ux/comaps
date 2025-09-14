@@ -46,13 +46,10 @@
 "about_headline" = "Hər kəs üçün ödənişsiz və sevgi ilə hazırlanmış xəritə";
 
 /* Text in About screen */
-"about_proposition_1" = "• Reklam yoxdur, izləmə yoxdur, məlumatların toplanması yoxdur";
+"about_proposition_1" = "Oflayn, sürətli və istifadəsi asan";
 
 /* Text in About screen */
-"about_proposition_2" = "• Batareyanın boşalması yoxdur, oflayn işləyir";
-
-/* Text in About screen */
-"about_proposition_3" = "• Sürətli, minimalist, icma tərəfindən hazırlanmışdır";
+"about_proposition_2" = "Məxfiliyə yönəlmiş və reklamsız";
 "close" = "Yaxın";
 "download" = "Yüklə";
 
@@ -180,6 +177,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "E-poçt";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "Buferə kopyalayın";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Buferə kopyalandı: %@";
 
@@ -191,6 +191,8 @@
 
 /* Prints version number in About dialog */
 "version" = "CoMaps versiyası: %@";
+"version %@ (%@)" = "Versiya %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Versiya: %@ (%@)\nXəritə Data: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Marşrutlari";
@@ -262,6 +264,15 @@
 /* Text in About menu, opens CoMaps news website */
 "news" = "Xəbərlər";
 
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "Elektron poçt";
+
 /* Text in the editor */
 "fediverse" = "Mastodon";
 
@@ -314,7 +325,7 @@
 "volunteer" = "Könüllü olmaq";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "İzləyin və bizimlə əlaqə saxlayın:";
+"follow_us" = "İzləyin və bizimlə əlaqə saxlayın";
 
 /* Alert text */
 "email_error_body" = "E-poçt müştəri xidməti hələ quraşdırılmayıb. Zəhmət olmasa e-poçt müştəri xidmətini konfiqurasiya edin və ya %@ vasitəsilə bizimlə əlaqə saxlayın";
@@ -528,7 +539,8 @@
 "add_opening_hours" = "Açılış saatlarını əlavə edin";
 
 /* OpenStreetMap */
-"osm_explanation" = "%@ tarixinə icma tərəfindən yaradılmış OpenStreetMap datası. OpenStreetMap.org saytında xəritəni necə redaktə etmək və yeniləmək haqqında ətraflı məlumat əldə edin";
+"osm_mapdata" = "OpenStreetMap-dan xəritə məlumatları";
+"osm_mapdata_explanation %@" = "*%@* tarixinə icma tərəfindən yaradılmış xəritə məlumatları. [OpenStreetMap.org](https://openstreetmap.org) saytında xəritəni necə redaktə etmək və yeniləmək haqqında ətraflı məlumat əldə edin.";
 "osm_more_about" = "OpenStreetMap haqqında əlavə məlumat";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/Az:Layihə_haqqında";
 
@@ -536,16 +548,16 @@
 "osm_profile" = "OpenStreetMap profili";
 "osm_profile_promt" = "OpenStreetMap hesabı yaradın və ya xəritə redaktələrinizi dünyada dərc etmək üçün daxil olun.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) pulsuz və açıq xəritə yaratmaq üçün icma layihəsidir. O, CoMaps xəritə məlumatlarının əsas mənbəyidir və Vikipediyaya oxşar işləyir. Siz yerlər əlavə edə və ya redaktə edə bilərsiniz və onlar bütün dünyada milyonlarla istifadəçi üçün əlçatan olur. \nİcmaya qoşulun və hər kəs üçün daha yaxşı xəritə yaratmağa kömək edin!";
-"osm_profile_login" = "OpenStreetMap-a daxil olun";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "OpenStreetMap hesabına daxil olun";
+"osm_profile_reauthorize_promt" = "OpenStreetMap hesabının bu proqramla əlaqəsi kəsildi";
+"osm_profile_reauthorize" = "OpenStreetMap ilə yenidən əlaqə qurun";
+"osm_profile_remove_promt" = "Hesabınızı yenidən qoşa bilmirsinizsə və ya istəmirsinizsə, onu bu proqramdan silə bilərsiniz";
+"osm_profile_remove" = "OpenStreetMap hesabını bu proqramdan silin";
 "osm_profile_register_promt" = "OpenStreetMap hesabınız yoxdur?";
 "osm_profile_register" = "OpenStreetMap üçün qeydiyyatdan keçin";
 "osm_profile_verfied_changes" = "Təsdiqlənmiş Dəyişikliklər";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "OpenStreetMap hesabından çıxın";
+"osm_profile_delete" = "OpenStreetMap hesabını silin";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Son yükləmə";
@@ -741,13 +753,7 @@
 "start_from_my_position" = "Buradan başlayın";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Bütün xəritə redaktələrinizi avtomatik yükləmək üçün OpenStreetMap-a daxil olun";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "burada";
+"saved" = "Saxlandı";
 "core_entrance" = "Giriş";
 "error_enter_correct_name" = "Düzgün ad daxil edin";
 "bookmark_lists" = "Siyahılar";
@@ -941,12 +947,6 @@
 /* edit track screen title */
 "track_title" = "Yol qeydi";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/tr/";
 
@@ -1062,3 +1062,20 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Marşrut boşdur - saxlamaq üçün heç nə yoxdur";
 "edit_track" = "Marşrutu redaktə edin";
+"osm_profile_view_edit_history" = "Redaktə tarixçəsinə baxın";
+"osm_profile_view_notes" = "Qeydlərə baxın";
+"app_tip_09" = "Our main goal is to build fast, privacy-focused, easy-to-use maps that you will love.";
+"app_tip_05" = "Did you know that your current location on the map can be selected?";
+"app_tip_03" = "If you know a software developer, you can ask him or her to implement a feature that you need.";
+"about_proposition_3" = "Transparent and not for profit";
+"app_tip_08" = "You can easily fix and improve the map data.";
+"app_tip_07" = "Our app is developed by a few enthusiasts and the community.";
+"app_tip_06" = "You can help to translate our app into your language.";
+"app_tip_02" = "Do you like our app? Please donate to support the development! Don't like it yet? Please let us know why, and we will fix it!";
+"app_tip_01" = "With your donations and support, we can create the best maps in the World!";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";

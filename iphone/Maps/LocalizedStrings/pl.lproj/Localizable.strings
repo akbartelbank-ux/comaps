@@ -43,16 +43,13 @@
 "country_status_download_failed" = "Nie udało się pobrać";
 
 /* Text in About screen */
-"about_headline" = "Darmowa dla wszystkich, wykonana z miłością";
+"about_headline" = "Otwarty projekt tworzony przez społeczność";
 
 /* Text in About screen */
-"about_proposition_1" = "• Bez reklam, bez śledzenia, bez gromadzenia danych";
+"about_proposition_1" = "Offline, szybki i łatwy w użyciu";
 
 /* Text in About screen */
-"about_proposition_2" = "• Nie zużywa baterii, działa w trybie offline";
-
-/* Text in About screen */
-"about_proposition_3" = "• Szybki, minimalistyczny, opracowany przez społeczność";
+"about_proposition_2" = "Skupiony na prywatności i bez reklam";
 "close" = "Zamknij";
 "download" = "Pobierz";
 
@@ -154,7 +151,7 @@
 
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
 "category_rv" = "Kamper";
-"share_bookmarks_email_body" = "Cześć!\n\nZałączam moje zakładki z aplikacji CoMaps. Proszę otwórz je jeżeli masz zaintalowane CoMaps. Lub, jeżeli nie masz, pobierz aplikację na swoje urządzenie iOS/Android za pomocą tego linka: https://www.comaps.app/download/\n\nMiłego podróżowania z CoMaps!";
+"share_bookmarks_email_body" = "Cześć!\n\nZałączam moje zakładki z aplikacji CoMaps. Proszę otwórz je jeżeli masz zaintalowane CoMaps. Jeżeli nie masz, możesz pobrać ją tutaj: https://www.comaps.app/download/\n\nMiłego podróżowania z CoMaps!";
 
 /* message title of loading file */
 "load_kmz_title" = "Wczytywanie zakładek";
@@ -175,10 +172,13 @@
 "bookmark_share_email_subject" = "Hej, spójrz na mój znacznik w CoMaps!";
 
 /* Subject for emailed position */
-"my_position_share_email_subject" = "Zobacz moją aktualną lokalizację na mapie przy użyciu CoMaps";
+"my_position_share_email_subject" = "Hej, sprawdź moją aktualną lokalizację na mapie CoMaps!";
 
 /* Share by email button text, also used in editor and About. */
 "email" = "Email";
+
+/* Text for message to copy something */
+"copy_to_clipboard" = "Skopiuj do schowka";
 
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "Skopiowano do schowka: %@";
@@ -191,6 +191,8 @@
 
 /* Prints version number in About dialog */
 "version" = "Wersja CoMaps: %@";
+"version %@ (%@)" = "Wersja %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "Wersja: %@ (%@)\nDane mapy: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "Trasy";
@@ -200,7 +202,7 @@
 "share_my_location" = "Udostępnij aktualne położenie";
 "prefs_group_route" = "Nawigacja";
 "pref_zoom_title" = "Przyciski przybliżania";
-"pref_left_button_type" = "Left Main Button";
+"pref_left_button_type" = "Lewy przycisk główny";
 
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Wygląd";
@@ -236,7 +238,7 @@
 "pref_tts_title" = "Komunikaty głosowe";
 
 /* Settings «Route» category: «Tts enable» title */
-"pref_tts_enable_title" = "Enable Voice Instructions";
+"pref_tts_enable_title" = "Komunikaty głosowe";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "Wymawiaj nazwy ulic";
@@ -248,7 +250,7 @@
 "pref_tts_language_title" = "Język komunikatów";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Testuj wskazówki głosowe (TTS, Text-To-Speech)";
+"pref_tts_test_voice_title" = "Testuj wskazówki głosowe";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Inny";
@@ -261,6 +263,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "Wiadomości";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "E-Mail";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,13 +322,13 @@
 "report_incorrect_map_bug" = "Zgłoś lub napraw nieprawidłowe dane mapy";
 
 /* Button in the About screen */
-"volunteer" = "Wolontariusz";
+"volunteer" = "Wspomóż i ulepsz CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "Śledź nas i skontaktuj się z nami:";
+"follow_us" = "Skontaktuj się z nami";
 
 /* Alert text */
-"email_error_body" = "Klient pocztowy nie został skonfigurowany. Proszę skonfigurować go, bądź skorzystać z innych opcji, aby się z nami skontaktować na %@";
+"email_error_body" = "Klient pocztowy nie został skonfigurowany. Proszę skonfiguruj go, bądź skontaktuj się z nami na %@";
 
 /* Alert title */
 "email_error_title" = "Błąd wysyłania wiadomości";
@@ -430,7 +441,7 @@
 "dialog_routing_disclaimer_priority" = "— Warunki na drodze, przepisy ruchu drogowego i znaki drogowe zawsze są ważniejsze niż wskazówki nawigacji;";
 "dialog_routing_disclaimer_precision" = "— Mapa może być niedokładna, a sugerowana trasa może nie być optymalnym sposobem dotarcia do celu;";
 "dialog_routing_disclaimer_recommendations" = "— Sugerowane trasy należy traktować jedynie jako rekomendacje;";
-"dialog_routing_disclaimer_borders" = "— Prosimy zachować ostrożność na trasach w strefie nadgranicznej: wyznaczone przez naszą aplikację trasy mogą przecinać granice państw w niedozwolonych do przekroczenia miejscach;";
+"dialog_routing_disclaimer_borders" = "— Zachowaj ostrożność na trasach w strefach przygranicznych: trasy tworzone przez naszą aplikację mogą czasem przekraczać granice państw w nieautoryzowanych miejscach.";
 "dialog_routing_disclaimer_beware" = "Podczas podróży zachowaj czujność i prowadź ostrożnie!";
 "dialog_routing_check_gps" = "Sprawdź sygnał GPS";
 "dialog_routing_error_location_not_found" = "Nie można wyznaczyć trasy. Nie można ustalić współrzędnych GPS.";
@@ -474,7 +485,7 @@
 "search_not_found" = "Przepraszamy, nic nie znaleziono.";
 
 /* The message when user did not find anything in the search. */
-"search_not_found_query" = "Proszę pobrać region, w którym Państwo szukają lub spróbować dodać nazwę pobliskiego miasta/wsi.";
+"search_not_found_query" = "Pobierz region, w którym szukasz lub spróbuj dodać nazwę pobliskiego miasta/wsi.";
 "search_history_title" = "Historia wyszukiwania";
 "search_history_text" = "Uzyskaj szybki dostęp do ostatniego hasła wyszukiwania.";
 "clear_search" = "Wyczyść historię wyszukiwania";
@@ -494,23 +505,23 @@
 "editor_time_delete" = "Usuń harmonogram";
 
 /* Text for allday switch. */
-"editor_time_allday" = "Całą dobę (24 godziny)";
-"editor_time_open" = "Otwarte";
-"editor_time_close" = "Zamknięte";
-"editor_time_add_closed" = "Dodaj godziny zamknięcia";
+"editor_time_allday" = "Całodobowo (24 godziny)";
+"editor_time_open" = "Otwarcie";
+"editor_time_close" = "Zamknięcie";
+"editor_time_add_closed" = "Dodaj przerwę w godzinach otwarcia";
 "editor_time_title" = "Godziny pracy";
 "editor_time_advanced" = "Tryb zaawansowany";
 "editor_time_simple" = "Tryb prosty";
-"editor_hours_closed" = "Godziny zamknięcia";
+"editor_hours_closed" = "Przerwa w godzinach otwarcia";
 "editor_example_values" = "Przykładowe wartości";
-"editor_add_select_location" = "Proszę wybrać lokalizację";
+"editor_add_select_location" = "Wybierz lokalizację";
 "editor_done_dialog_1" = "Dokonałeś zmian na mapie świata. Nie kryj się z tym! Powiadom znajomych i edytujcie mapę razem.";
 "share_with_friends" = "Udostępnij znajomym";
 "editor_report_problem_send_button" = "Wyślij";
 "autodownload" = "Automatyczne pobieranie";
 
 /* Place Page opening hours text */
-"closed_now" = "Nieczynne";
+"closed_now" = "Zamknięte teraz";
 
 /* Place Page opening hours text */
 "daily" = "Codziennie";
@@ -528,24 +539,25 @@
 "add_opening_hours" = "Dodaj godziny otwarcia";
 
 /* OpenStreetMap */
-"osm_explanation" = "Dane OpenStreetMap stworzone przez społeczność na dzień %@. Dowiedz się więcej o tym, jak edytować i aktualizować mapę na stronie OpenStreetMap.org";
+"osm_mapdata" = "Dane mapy z OpenStreetMap";
+"osm_mapdata_explanation %@" = "Dane mapowe stworzone przez społeczność na dzień *%@*. Dowiedz się więcej o tym, jak edytować i aktualizować mapę na stronie [OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "Więcej o OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/Pl:Wstęp";
 
 /* OpenStreetMap Profile */
 "osm_profile" = "Profil OpenStreetMap";
-"osm_profile_promt" = "Proszę utworzyć konto OpenStreetMap lub zalogować się, aby opublikować swoje zmiany na mapie.";
+"osm_profile_promt" = "Utwórz konto OpenStreetMap lub zaloguj się, aby opublikować swoje zmiany na mapie.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) to projekt społecznościowy mający na celu stworzenie darmowej i otwartej mapy. Jest to główne źródło danych mapowych w CoMaps i działa podobnie do Wikipedii. Można dodawać lub edytować miejsca, które stają się dostępne dla milionów użytkowników na całym świecie. \nDołącz do społeczności i pomóż stworzyć lepszą mapę dla wszystkich!";
-"osm_profile_login" = "Zaloguj się do OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "Zaloguj się do konta OpenStreetMap";
+"osm_profile_reauthorize_promt" = "Konto OpenStreetMap zostało odłączone od tej aplikacji";
+"osm_profile_reauthorize" = "Połącz ponownie z OpenStreetMap";
+"osm_profile_remove_promt" = "Jeśli nie możesz lub nie chcesz ponownie połączyć swojego konta, możesz po prostu usunąć je z tej aplikacji";
+"osm_profile_remove" = "Usuń pamięć konta OpenStreetMap z tej aplikacji";
 "osm_profile_register_promt" = "Nie masz konta w OpenStreetMap?";
 "osm_profile_register" = "Zarejestruj się w OpenStreetMap";
 "osm_profile_verfied_changes" = "Zmiany zweryfikowane";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "Wyloguj się z konta OpenStreetMap";
+"osm_profile_delete" = "Usuń konto OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "Ostatnio przesłane";
@@ -570,7 +582,7 @@
 "email_or_username" = "Email lub nazwa użytkownika";
 "phone" = "Telefon";
 "level" = "Kondygnacja";
-"please_note" = "Uwaga!";
+"please_note" = "Prosimy zauważyć";
 "downloader_delete_map_dialog" = "Wszystkie zmiany dotyczące mapy zostaną usunięte wraz z nią.";
 "downloader_update_maps" = "Aktualizuj mapy";
 "downloader_search_field_hint" = "Znajdź mapę";
@@ -579,7 +591,7 @@
 "downloader_no_space_title" = "Brak wolnego miejsca";
 "downloader_no_space_message" = "Usuń niepotrzebne dane";
 "editor_profile_changes" = "Zmiany zweryfikowane";
-"editor_focus_map_on_location" = "Proszę przeciągnąć mapę, aby umieścić krzyżyk w miejscu lokalizacji miejsca lub firmy.";
+"editor_focus_map_on_location" = "Przeciągnij mapę, aby umieścić krzyżyk w miejscu lokalizacji miejsca lub firmy.";
 "editor_add_select_category" = "Wybierz kategorię";
 "editor_add_select_category_popular_subtitle" = "Popularne";
 "editor_add_select_category_all_subtitle" = "Wszystkie kategorie";
@@ -741,13 +753,7 @@
 "start_from_my_position" = "Zacznij od";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "Zaloguj się do OpenStreetMap, aby automatycznie przesyłać wszystkie zmiany na mapie. Dowiedz się więcej";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "tutaj";
+"saved" = "Zapisano";
 "core_entrance" = "Wejście";
 "error_enter_correct_name" = "Wprowadź poprawną nazwę";
 "bookmark_lists" = "Listy";
@@ -772,8 +778,8 @@
 "profile" = "Profil OpenStreetMap";
 "bookmarks_detect_title" = "Wykryto nowe pliki";
 "button_convert" = "Konwertuj";
-"bookmarks_convert_error_title" = "błąd";
-"bookmarks_convert_error_message" = "Sommige bestanden waren niet geconverteerd.";
+"bookmarks_convert_error_title" = "Błąd";
+"bookmarks_convert_error_message" = "Niektóre pliki nie zostały skonwertowane.";
 "restore" = "Przywróć";
 "privacy_policy" = "Polityka prywatności";
 "terms_of_use" = "Warunki użytkowania";
@@ -785,14 +791,14 @@
 "export_file" = "Eksportuj KMZ";
 "export_file_gpx" = "Eksport GPX";
 "delete_list" = "Usuń listę";
-"hide_from_map" = "Ukryj mapy";
+"hide_from_map" = "Ukryj na mapie";
 "tags_loading_error_subtitle" = "Wystąpił błąd podczas pobierania tagów, spróbuj ponownie";
 "download_button" = "Pobierz";
 "speedcams_alert_title" = "Fotoradary";
 "place_description_title" = "Opis miejsca";
 
 /* "Speed cameras" settings menu option (should be short! no more than 47-50 chars) to warn a driver if there is a risk of exceeding the speed limit */
-"pref_tts_speedcams_auto" = "Aby ostrzec Cię przed przekroczeniem prędkości";
+"pref_tts_speedcams_auto" = "Ostrzegaj przy przekraczaniu prędkości";
 
 /* Speed camera settings menu option - Always warn (about speedcams) */
 "pref_tts_speedcams_always" = "Zawsze ostrzegaj";
@@ -800,7 +806,7 @@
 /* Speed camera settings menu option - Never warn (about speedcams) */
 "pref_tts_speedcams_never" = "Nigdy nie ostrzegaj";
 "power_managment_title" = "Tryb oszczędzania energii";
-"power_managment_description" = "Jeśli jest włączony tryb oszczędzania energii, wtedy aplikacja wyłączy funkcje energochłonne, zależnie od bieżącego poziomu załadowania telefonu";
+"power_managment_description" = "Spróbuj zmniejszyć zużycie energii kosztem części funkcji.";
 "power_managment_setting_never" = "Nigdy";
 "power_managment_setting_auto" = "Automatycznie";
 "power_managment_setting_manual_max" = "Maksymalna oszczędność energii";
@@ -817,7 +823,7 @@
 "avoid_ferry" = "Unikaj przepraw promowych";
 "avoid_motorways" = "Unikaj autostrad";
 "unable_to_calc_alert_title" = "Brak możliwości zbudowania trasy";
-"unable_to_calc_alert_subtitle" = "Wyznaczanie trasy nie powiodło się. Przyczyną mogą być ustawienia nawigacji lub niekompletne dane OpenStreetMap. Zmień ustawienia i spróbuj ponownie";
+"unable_to_calc_alert_subtitle" = "Nie udało się znaleźć trasy. Może to być spowodowane ustawieniami nawigacji lub niekompletnymi danymi OpenStreetMap. Zmień opcje nawigacji i spróbuj ponownie.";
 "define_to_avoid_btn" = "Dostosuj ścieżkę objazdu";
 "change_driving_options_btn" = "Ustawienia objazdu są włączone";
 "toll_road" = "Droga płatna";
@@ -900,7 +906,7 @@
 "dialog_pedestrian_route_is_long_header" = "Nie znaleziono trasy metra";
 "dialog_pedestrian_route_is_long_message" = "Wybierz punkt początkowy lub końcowy trasy najbliżej do stacji metra";
 "button_layer_isolines" = "Poziomice";
-"isolines_activation_error_dialog" = "Do skorzystania z poziomic, pobierz mapę tego obszaru.";
+"isolines_activation_error_dialog" = "Aktywacja linii konturowych wymaga pobrania danych mapy dla tego obszaru";
 "isolines_location_error_dialog" = "Poziomice nie są jeszcze dostępne w tym regionie";
 "elevation_profile_diff_level" = "Poziom trudności";
 "elevation_profile_diff_level_easy" = "Łatwy";
@@ -930,7 +936,7 @@
 "placepage_delete_track_button" = "Usuń trasę";
 
 /* The track deletion confirmaion alert message. */
-"placepage_delete_track_confirmation_alert_message" = "Czy na pewno chce Pan/Pani usunąć ten utwór?";
+"placepage_delete_track_confirmation_alert_message" = "Czy na pewno chcesz usunąć tę trasę?";
 
 /* Placeholder for track name input on track edit screen */
 "placepage_track_name_hint" = "Nazwa trasy";
@@ -940,12 +946,6 @@
 
 /* edit track screen title */
 "track_title" = "Trasa";
-
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
 
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/pl/";
@@ -963,7 +963,7 @@
 "app_tip_03" = "Jeśli znasz programistę, możesz poprosić go o wdrożenie potrzebnej funkcji.";
 
 /* App tip #04 */
-"app_tip_04" = "Proszę dotknąć dowolnego miejsca na mapie, aby wybrać cokolwiek. Długie dotknięcie pozwala ukryć i wyświetlić interfejs.";
+"app_tip_04" = "Dotknij dowolnego miejsca na mapie, aby wybrać cokolwiek. Długie dotknięcie pozwala ukryć i wyświetlić interfejs.";
 
 /* App tip #05 */
 "app_tip_05" = "Czy wiesz, że możesz wybrać swoją aktualną lokalizację na mapie?";
@@ -1012,7 +1012,7 @@
 "bugreport_alert_message" = "Chcesz wysłać raport o błędzie do deweloperów?\nPolegamy na naszych użytkownikach, ponieważ CoMaps nie zbiera żadnych informacji o błędach automatycznie. Z góry dziękujemy za wspieranie CoMaps!";
 
 /* Title for the iCloud syncronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "Synchronizacja z iCloud (Beta)";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "Włącz synchronizację iCloud";
@@ -1086,3 +1086,12 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Trasa jest pusta - nic do zapisania";
 "edit_track" = "Edytuj trasę";
+"osm_profile_view_edit_history" = "Wyświetl historię edycji";
+"osm_profile_view_notes" = "Wyświetl uwagi";
+"about_proposition_3" = "Przejrzysty i nie nastawiony na zysk";
+"pref_mapappearance_title" = "Wygląd mapy";
+"pref_maplanguage_local" = "Język lokalny";
+"pref_maplanguage_title" = "Język mapy";
+"transliteration_title_disabled_summary" = "Wyłączone podczas używania mapy w języku lokalnym";
+"existence_confirmed_time_ago" = "Istnienie potwierdzone %@";
+"hours_confirmed_time_ago" = "Potwierdzone %@";

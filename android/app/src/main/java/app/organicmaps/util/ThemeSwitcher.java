@@ -5,21 +5,16 @@ import android.app.UiModeManager;
 import android.content.Context;
 import android.location.Location;
 import android.os.Build;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
-
-import java.util.Calendar;
-
-import app.organicmaps.Framework;
 import app.organicmaps.MwmApplication;
-import app.organicmaps.R;
-import app.organicmaps.display.DisplayManager;
 import app.organicmaps.downloader.DownloaderStatusIcon;
-import app.organicmaps.location.LocationHelper;
-import app.organicmaps.routing.RoutingController;
+import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.MapStyle;
-import app.organicmaps.util.concurrency.UiThread;
+import app.organicmaps.sdk.routing.RoutingController;
+import app.organicmaps.sdk.util.Config;
+import app.organicmaps.sdk.util.concurrency.UiThread;
+import java.util.Calendar;
 
 public enum ThemeSwitcher
 {
@@ -28,22 +23,27 @@ public enum ThemeSwitcher
   private static final long CHECK_INTERVAL_MS = 30 * 60 * 1000;
   private static boolean mRendererActive = false;
 
-  private final Runnable mAutoThemeChecker = new Runnable()
-  {
+  private final Runnable mAutoThemeChecker = new Runnable() {
     @Override
     public void run()
     {
-      boolean isNavAuto = RoutingController.get().isNavigating() && ThemeUtils.isNavAutoTheme(mContext);
+      boolean navAuto = RoutingController.get().isNavigating() && ThemeUtils.isNavAutoTheme();
       // Cancel old checker
       UiThread.cancelDelayedTasks(mAutoThemeChecker);
 
-      if (isNavAuto || ThemeUtils.isAutoTheme(mContext))
+      String theme;
+      if (navAuto || ThemeUtils.isAutoTheme())
       {
         UiThread.runLater(mAutoThemeChecker, CHECK_INTERVAL_MS);
-        setThemeAndMapStyle(calcAutoTheme());
+        theme = calcAutoTheme();
       }
-      else // Only reached when an auto mode should be light
-        setThemeAndMapStyle(mContext.getResources().getString(R.string.theme_default));
+      else
+      {
+        // Happens when exiting the Navigation mode. Should restore the light.
+        theme = Config.UiTheme.DEFAULT;
+      }
+
+      setThemeAndMapStyle(theme);
     }
   };
 
@@ -69,8 +69,8 @@ public enum ThemeSwitcher
   public void restart(boolean isRendererActive)
   {
     mRendererActive = isRendererActive;
-    String theme = Config.getUiThemeSettings(mContext);
-    if (ThemeUtils.isAutoTheme(mContext, theme) || ThemeUtils.isNavAutoTheme(mContext, theme))
+    String theme = Config.UiTheme.getUiThemeSettings();
+    if (ThemeUtils.isAutoTheme() || ThemeUtils.isNavAutoTheme())
     {
       mAutoThemeChecker.run();
       return;
@@ -83,10 +83,10 @@ public enum ThemeSwitcher
   private void setThemeAndMapStyle(@NonNull String theme)
   {
     UiModeManager uiModeManager = (UiModeManager) mContext.getSystemService(Context.UI_MODE_SERVICE);
-    String oldTheme = Config.getCurrentUiTheme(mContext);
+    String oldTheme = Config.UiTheme.getCurrent();
 
     MapStyle style;
-    if (ThemeUtils.isNightTheme(mContext, theme))
+    if (ThemeUtils.isNightTheme())
     {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES);
@@ -117,7 +117,7 @@ public enum ThemeSwitcher
 
     if (!theme.equals(oldTheme))
     {
-      Config.setCurrentUiTheme(mContext, theme);
+      Config.UiTheme.setCurrent(theme);
       DownloaderStatusIcon.clearCache();
 
       final Activity a = MwmApplication.from(mContext).getTopActivity();
@@ -138,7 +138,7 @@ public enum ThemeSwitcher
   {
     // Because of the distinct behavior in auto theme, Android Auto employs its own mechanism for theme switching.
     // For the Android Auto theme switcher, please consult the app.organicmaps.car.util.ThemeUtils module.
-    if (DisplayManager.from(mContext).isCarDisplayUsed())
+    if (MwmApplication.from(mContext).getDisplayManager().isCarDisplayUsed())
       return;
     // If rendering is not active we can mark map style, because all graphics
     // will be recreated after rendering activation.
@@ -151,13 +151,13 @@ public enum ThemeSwitcher
   /**
    * Determine light/dark theme based on time and location,
    * or fall back to time-based (06:00-18:00) when there's no location fix
+   *
    * @return theme_light/dark string
    */
+  @NonNull
   private String calcAutoTheme()
   {
-    String defaultTheme = mContext.getResources().getString(R.string.theme_default);
-    String nightTheme = mContext.getResources().getString(R.string.theme_night);
-    Location last = LocationHelper.from(mContext).getSavedLocation();
+    final Location last = MwmApplication.from(mContext).getLocationHelper().getSavedLocation();
     boolean day;
 
     if (last != null)
@@ -171,6 +171,6 @@ public enum ThemeSwitcher
       day = (currentHour < 18 && currentHour > 6);
     }
 
-    return (day ? defaultTheme : nightTheme);
+    return (day ? Config.UiTheme.DEFAULT : Config.UiTheme.NIGHT);
   }
 }

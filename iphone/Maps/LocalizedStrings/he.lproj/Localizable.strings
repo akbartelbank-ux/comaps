@@ -43,16 +43,10 @@
 "country_status_download_failed" = "ההורדה נכשלה";
 
 /* Text in About screen */
-"about_headline" = "חינם לכולם, מיוצרים באהבה";
+"about_proposition_1" = "לא מקוון, מהיר וקל לשימוש";
 
 /* Text in About screen */
-"about_proposition_1" = "• ללא מודעות, ללא מעקב, ללא איסוף נתונים";
-
-/* Text in About screen */
-"about_proposition_2" = "• אין ריקון סוללה, עובד במצב לא מקוון";
-
-/* Text in About screen */
-"about_proposition_3" = "• מהיר, מינימליסטי, שפותח על ידי הקהילה";
+"about_proposition_2" = "ממוקד פרטיות וללא פרסומות";
 "close" = "סגור";
 "download" = "הורדה";
 
@@ -180,6 +174,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "דוא\"ל";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "העתקה ללוח";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "הועתק: %@";
 
@@ -191,6 +188,8 @@
 
 /* Prints version number in About dialog */
 "version" = "גרסת מפות אורגניות: %@";
+"version %@ (%@)" = "גרסה %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "גרסה: %@ (%@)\nנתוני מפה: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "מסלולים";
@@ -262,8 +261,17 @@
 /* Text in About menu, opens CoMaps news website */
 "news" = "חדשות";
 
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "מסטודון";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "בלוסקיי";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "דואר אלקטרוני";
+
 /* Text in the editor */
-"fediverse" = "Mastodon";
+"fediverse" = "מסטודון";
 
 /* Text in menu */
 "facebook" = "Facebook";
@@ -281,7 +289,7 @@
 "line" = "Line";
 
 /* Text in the editor */
-"bluesky" = "Bluesky";
+"bluesky" = "בלוסקיי";
 
 /* Text in menu */
 "panoramax" = "Panoramax";
@@ -314,7 +322,7 @@
 "volunteer" = "להתנדב";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "עקבו ופנו אלינו:";
+"follow_us" = "עקבו ופנו אלינו";
 
 /* Alert text */
 "email_error_body" = "יישום הדוא\"ל לא הוגדר. אנא הגדירו אותו או השתמשו בכל דרך אחרת על מנת ליצור עמנו קשר בכתובת %@";
@@ -528,7 +536,8 @@
 "add_opening_hours" = "הוספת שעות פעילות";
 
 /* OpenStreetMap */
-"osm_explanation" = "נתוני OpenStreetMap שנוצרו על ידי הקהילה החל מ-%@. למידע נוסף על איך לערוך ולעדכן את המפה ב-OpenStreetMap.org";
+"osm_mapdata" = "נתוני מפה מ-OpenStreetMap";
+"osm_mapdata_explanation %@" = "נתוני מפה שנוצרו על ידי הקהילה החל מ-*%@*. למידע נוסף על איך לערוך ולעדכן את המפה ב-[OpenStreetMap.org](https://openstreetmap.org).";
 "osm_more_about" = "עוד על OpenStreetMap";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -536,16 +545,16 @@
 "osm_profile" = "פרופיל OpenStreetMap";
 "osm_profile_promt" = "צור חשבון OpenStreetMap או היכנס כדי לפרסם את עריכות המפה שלך לעולם.";
 "osm_profile_explanation" = "‏[OpenStreetMap.org](https://openstreetmap.org) (OSM) הוא פרויקט קהילתי לבניית מפה חופשית ופתוחה. זהו המקור העיקרי לנתוני מפות ב-CoMaps והוא פועל בדומה לוויקיפדיה. ניתן להוסיף או לערוך מקומות והם הופכים לזמינים למיליוני משתמשים בכל רחבי העולם. \nהצטרף לקהילה ועזור ליצור מפה טובה יותר לכולם!";
-"osm_profile_login" = "היכנס ל-OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "התחברות לחשבון OpenStreetMap";
+"osm_profile_reauthorize_promt" = "חשבון OpenStreetMap נותק מאפליקציה זו";
+"osm_profile_reauthorize" = "התחברות מחדש ל-OpenStreetMap";
+"osm_profile_remove_promt" = "אם אינך יכול או רוצה לחבר מחדש את החשבון שלך, תוכל פשוט להסיר אותו מהאפליקציה הזו";
+"osm_profile_remove" = "הסר חשבון OpenStreetMap";
 "osm_profile_register_promt" = "אין לך חשבון OpenStreetMap?";
 "osm_profile_register" = "הירשם ב-OpenStreetMap";
 "osm_profile_verfied_changes" = "שינויים מאומתים";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "התנתקות מחשבון OpenStreetMap";
+"osm_profile_delete" = "מחק חשבון OpenStreetMap";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "עדכון אחרון";
@@ -741,13 +750,7 @@
 "start_from_my_position" = "Start from";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "התחבר ל-OpenStreetMap כדי להעלות אוטומטית את כל עריכות המפה שלך. למידע נוסף";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "כאן";
+"saved" = "נשמר";
 "core_entrance" = "כניסה";
 "error_enter_correct_name" = "נא להזין שם תקין";
 "bookmark_lists" = "רשימות";
@@ -941,12 +944,6 @@
 /* edit track screen title */
 "track_title" = "מסלול";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app";
 
@@ -1086,3 +1083,13 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "המסלול ריק - אין מה לשמור";
 "edit_track" = "עריכת מסלול";
+"osm_profile_view_edit_history" = "הצג היסטוריית עריכות";
+"osm_profile_view_notes" = "הצג הערות";
+"about_headline" = "Open project powered by the community";
+"about_proposition_3" = "Transparent and not for profit";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
+"hours_confirmed_time_ago" = "Confirmed %@";

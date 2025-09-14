@@ -95,6 +95,13 @@ import OSMEditor
     }
     
     
+    /// The URL for deleting an OpenStreetMap profile
+    static var deleteUrl: URL {
+        return URL(string: String(describing: osm.OsmOAuth.ServerAuth().GetDeleteURL()))!
+    }
+    
+    
+    
     // MARK: Methods
     
     /// Save the authorization token based on a code during the Oauth process
@@ -113,13 +120,6 @@ import OSMEditor
             userDefaults.set(Int(userPreferences.m_changesets), forKey: userDefaultsKeyNumberOfEdits)
             userDefaults.set(false, forKey: userDefaultsNeedsReauthorization)
         }
-    }
-    
-    
-    /// Request reauthorization of the OpenStreetMap profile
-    /// - Parameter shouldReauthorize: If the profile should be reauthorized
-    @objc static func requestReauthorization(shouldReauthorize: Bool = true) {
-        UserDefaults.standard.set(shouldReauthorize, forKey: userDefaultsNeedsReauthorization)
     }
     
     

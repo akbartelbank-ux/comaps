@@ -4,12 +4,20 @@ import Combine
 @objc class Settings: NSObject {
     // MARK: Properties
     
+    // The notification name for changed routing options
+    static let routingOptionsChangedNotificationName: Notification.Name = Notification.Name(rawValue: "RoutingOptionsChanged")
+    
+    
     /// Key for storing if the sync beta alert has been shown in the user defaults
     static private let userDefaultsKeyHasShownSyncBetaAlert = "kUDDidShowICloudSynchronizationEnablingAlert"
     
     
     /// Key for storing the type of action used for the bottom left main interface button in the user defaults
     static private let userDefaultsKeyLeftButtonType = "LeftButtonType"
+    
+    
+    /// Key for storing the map appearance in the user defaults
+    static private let userDefaultsKeyMapAppearance = "MapAppearance"
     
     
     /// The current distance unit
@@ -136,6 +144,28 @@ import Combine
     }
     
     
+    /// The available languages for the map
+    static var availableLanguagesForMap: [MapLanguage] {
+        var languages = SettingsBridge.availableMapLanguages().map { language in
+            return MapLanguage(id: language.key, localizedName: language.value)
+        }.sorted()
+        languages.insert(MapLanguage(id: "default", localizedName: String(localized: "pref_maplanguage_local")), at: 0)
+        languages.insert(MapLanguage(id: "auto", localizedName: String(localized: "auto")), at: 0)
+        return languages
+    }
+    
+    
+    /// The current language for the map
+    static var languageForMap: MapLanguage.ID {
+        get {
+            return SettingsBridge.mapLanguageCode()
+        }
+        set {
+            SettingsBridge.setMapLanguageCode(newValue)
+        }
+    }
+    
+    
     /// If the compass should be calibrated
     @objc static var shouldCalibrateCompass: Bool {
         get {
@@ -143,6 +173,23 @@ import Combine
         }
         set {
             SettingsBridge.setCompassCalibrationEnabled(newValue)
+        }
+    }
+    
+    
+    /// The current map appearance
+    @objc static var mapAppearance: Appearance {
+        get {
+            let mapAppearanceRawValue = UserDefaults.standard.integer(forKey: userDefaultsKeyMapAppearance)
+            if mapAppearanceRawValue != 0, let mapAppearance = Appearance(rawValue: mapAppearanceRawValue) {
+                return mapAppearance
+            }
+            
+            return .auto
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: userDefaultsKeyMapAppearance)
+            ThemeManager.invalidate()
         }
     }
     
@@ -309,6 +356,8 @@ import Combine
             let routingOptions = RoutingOptions()
             routingOptions.avoidToll = newValue
             routingOptions.save()
+            
+            NotificationCenter.default.post(name: routingOptionsChangedNotificationName, object: nil)
         }
     }
     
@@ -322,6 +371,8 @@ import Combine
             let routingOptions = RoutingOptions()
             routingOptions.avoidDirty = newValue
             routingOptions.save()
+            
+            NotificationCenter.default.post(name: routingOptionsChangedNotificationName, object: nil)
         }
     }
     
@@ -335,6 +386,8 @@ import Combine
             let routingOptions = RoutingOptions()
             routingOptions.avoidFerry = newValue
             routingOptions.save()
+            
+            NotificationCenter.default.post(name: routingOptionsChangedNotificationName, object: nil)
         }
     }
     
@@ -348,6 +401,8 @@ import Combine
             let routingOptions = RoutingOptions()
             routingOptions.avoidMotorway = newValue
             routingOptions.save()
+            
+            NotificationCenter.default.post(name: routingOptionsChangedNotificationName, object: nil)
         }
     }
     

@@ -33,21 +33,23 @@
     _titleText = result.GetString().empty() ? @(result.GetLocalizedFeatureType().c_str()) : @(result.GetString().c_str());
     _addressText = @(result.GetAddress().c_str());
     _infoText = @(result.GetFeatureDescription().c_str());
+    _branchText = result.GetBranch().empty() ? nil : @(result.GetBranch().c_str());
     if (result.IsSuggest())
       _suggestion = @(result.GetSuggestionString().c_str());
 
-    auto const & pivot = result.GetFeatureCenter();
-    _point = CGPointMake(pivot.x, pivot.y);
-    auto const location = mercator::ToLatLon(pivot);
-    _coordinate = CLLocationCoordinate2DMake(location.m_lat, location.m_lon);
+    _distanceText = nil;
+    if (result.HasPoint()) {
+      auto const center = result.GetFeatureCenter();
+      _point = CGPointMake(center.x, center.y);
+      auto const [centerLat, centerLon] = mercator::ToLatLon(center);
+      _coordinate = CLLocationCoordinate2DMake(centerLat, centerLon);
 
-    CLLocation * lastLocation = [MWMLocationManager lastLocation];
-    if (lastLocation && result.HasPoint()) {
-      double distanceInMeters = mercator::DistanceOnEarth(lastLocation.mercator, result.GetFeatureCenter());
-      std::string distanceStr = platform::Distance::CreateFormatted(distanceInMeters).ToString();
-      _distanceText = @(distanceStr.c_str());
-    } else {
-      _distanceText = nil;
+      CLLocation * lastLocation = [MWMLocationManager lastLocation];
+      if (lastLocation) {
+        double const distanceM = mercator::DistanceOnEarth(lastLocation.mercator, center);
+        std::string const distanceStr = platform::Distance::CreateFormatted(distanceM).ToString();
+        _distanceText = @(distanceStr.c_str());
+      }
     }
 
     switch (result.IsOpenNow()) {
@@ -65,13 +67,20 @@
       }
       case osm::No: {
         const int minutes = result.GetMinutesUntilOpen();
-        if (minutes < 60) { // less than 1 hour
+        if (minutes < 15) { // less than 15 minutes
+          _openStatusColor = [UIColor colorNamed:@"Base Colors/Yellow Color"];
           NSString * time = [NSString stringWithFormat:@"%d %@", minutes, L(@"minute")];
           _openStatusText = [NSString stringWithFormat:L(@"opens_in"), time];
-        } else {
+        }
+        else if (minutes < 60) { // less than an hour (but more than 15 mins)
+          _openStatusColor = [UIColor colorNamed:@"Base Colors/Red Color"];
+          NSString * time = [NSString stringWithFormat:@"%d %@", minutes, L(@"minute")];
+          _openStatusText = [NSString stringWithFormat:L(@"opens_in"), time];
+        }
+        else { // opens later or schedule is unknown
+          _openStatusColor = [UIColor colorNamed:@"Base Colors/Red Color"];
           _openStatusText = L(@"closed");
         }
-        _openStatusColor = [UIColor colorNamed:@"Base Colors/Red Color"];
         break;
       }
       case osm::Unknown: {

@@ -304,7 +304,8 @@ waterway|dam;200;
 amenity|charging_station|motorcar;[amenity=charging_station][motorcar?];;name;int_name;201;
 leisure|golf_course;202;
 highway|service|bridge;[highway=service][bridge?];;name;int_name;203;
-cuisine|french_tacos;204;
+# ~250K usages.
+power|portal;204;
 # Marsh 500K usages, wet_meadow 160K
 natural|wetland|marsh;[natural=wetland][wetland=marsh],[natural=wetland][wetland=wet_meadow],[natural=wetland][wetland=dambo];;;;205;
 leisure|stadium;206;
@@ -392,7 +393,7 @@ power|generator|gas;[power=generator][generator:source=gas];;name;int_name;285;
 sport|athletics;286;
 landuse|railway;287;
 leisure|slipway;288;
-tourism|caravan_site;289;
+tourism|caravan_site;[tourism=caravan_site],[tourism=camp_site][caravans=yes],[tourism=camp_site][motorhome=yes];;name;int_name;289;
 place|state;290;
 power|generator|hydro;[power=generator][generator:source=hydro];;name;int_name;291;
 railway|subway|tunnel;[railway=subway][tunnel?];;name;int_name;292;
@@ -642,7 +643,8 @@ sport|diving;520;
 #~270k uses.
 man_made|utility_pole;521;
 deprecated:boundary|administrative|suburb:04.2024;[boundary=administrative][border_type=suburb];x;name;int_name;522;
-deprecated|deprecated;523;x
+# Generic unspecified barrier, could be node (50k) or way (100k)
+barrier|yes;523;
 railway|monorail|tunnel;[railway=monorail][tunnel?];;name;int_name;524;
 railway|funicular|bridge;[railway=funicular][bridge?];;name;int_name;525;
 deprecated|deprecated;526;x
@@ -872,8 +874,10 @@ barrier|kissing_gate;749;
 barrier|turnstile;750;
 landuse|industrial|mine;[landuse=industrial][industrial=mine];;name;int_name;751;
 landuse|flowerbed;752;
-deprecated|deprecated;753;x
-deprecated|deprecated;754;x
+# Used for barrier|yes in OM
+deprecated|OM;753;x
+# Used for barrier|wicket_gate in OM
+deprecated|OM;754;x
 deprecated|deprecated;755;x
 deprecated|deprecated;756;x
 deprecated|deprecated;757;x
@@ -995,7 +999,7 @@ deprecated|deprecated;871;x
 deprecated|deprecated;872;x
 area:highway|pedestrian;873;
 area:highway|unclassified;874;
-deprecated|deprecated;875;x
+highway|pedestrian|square;[highway=pedestrian][place=square];;;;875;
 deprecated|deprecated;876;x
 area:highway|cycleway;877;
 entrance|exit;878;
@@ -1021,9 +1025,9 @@ historic|pillory;[historic=pillory];;name;int_name;897;
 amenity|money_transfer;898;
 man_made|crane;899;
 railway|subway|darkgreen;[railway=subway][colour=darkgreen];x;name;int_name;900;railway|subway|tunnel
-deprecated|deprecated;901;x
+barrier|wicket_gate;901;
 railway|subway|gray;[railway=subway][colour=gray];x;name;int_name;902;railway|subway|tunnel
-deprecated|deprecated;903;x
+amenity|animal_shelter;903;
 railway|subway|lightblue;[railway=subway][colour=lightblue];x;name;int_name;904;railway|subway|tunnel
 amenity|motorcycle_rental;[amenity=motorcycle_rental],[shop=motorcycle][motorcycle:rental=yes],[shop=motorcycle][rental=yes],[amenity=scooter_rental];;;;905;
 railway|subway|lightgreen;[railway=subway][colour=lightgreen];x;name;int_name;906;railway|subway|tunnel
@@ -1746,3 +1750,10 @@ railway|subway_entrance|shenzhen;[railway=subway_entrance][city=shenzhen];;name;
 shop|hearing_aids;1622;
 railway|station|subway|qingdao;[railway=station][transport=subway][city=qingdao],[railway=station][station=subway][city=qingdao];;name;int_name;1623;
 railway|subway_entrance|qingdao;[railway=subway_entrance][city=qingdao];;name;int_name;1624;
+amenity|bicycle_parking|covered;[amenity=bicycle_parking][covered=yes];;;;1625;
+post_office|post_partner;1626;
+amenity|ranger_station;1627;
+leisure|escape_game;1628;
+amenity|luggage_locker;1629;
+building|guardhouse;[building=guardhouse],[amenity=security_booth],[amenity=checkpoint];;;;1630;
+office|security;1631;

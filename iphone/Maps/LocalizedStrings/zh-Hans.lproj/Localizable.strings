@@ -43,16 +43,16 @@
 "country_status_download_failed" = "下载失败";
 
 /* Text in About screen */
-"about_headline" = "对每个人都免费，用爱制成";
+"about_headline" = "由社区推动的开放项目";
 
 /* Text in About screen */
-"about_proposition_1" = "• 没有广告，不会跟踪您，更不会收集您的数据";
+"about_proposition_1" = "离线、快速、易用";
 
 /* Text in About screen */
-"about_proposition_2" = "• 无需耗费太多电量，可离线工作";
+"about_proposition_2" = "注重隐私且无广告";
 
 /* Text in About screen */
-"about_proposition_3" = "• 快速且简约，由社区开发";
+"about_proposition_3" = "决策问责、财务透明、非营利性";
 "close" = "关闭";
 "download" = "下载";
 
@@ -180,6 +180,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "电子邮件";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "复制到剪贴板";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "已复制到剪贴板：%@";
 
@@ -191,6 +194,8 @@
 
 /* Prints version number in About dialog */
 "version" = "CoMaps 版本：%@";
+"version %@ (%@)" = "%@ (%@) 版本";
+"version: %@ (%@)\nmap data: %@" = "版本: %@ (%@)\n地图数据: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "轨迹";
@@ -212,7 +217,7 @@
 "pref_appearance_dark" = "深色";
 
 /* Generic «Disabled» string */
-"disabled" = "Disabled";
+"disabled" = "已禁用";
 
 /* Generic «Off» string */
 "off" = "关闭";
@@ -236,7 +241,7 @@
 "pref_tts_title" = "语音指导";
 
 /* Settings «Route» category: «Tts enable» title */
-"pref_tts_enable_title" = "Enable Voice Instructions";
+"pref_tts_enable_title" = "启用语音指导";
 
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "播报街道名称";
@@ -248,7 +253,7 @@
 "pref_tts_language_title" = "语音语言";
 
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "测试语音指令（TTS，文本转语音系统）";
+"pref_tts_test_voice_title" = "测试语音指令";
 
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "其他";
@@ -261,6 +266,15 @@
 
 /* Text in About menu, opens CoMaps news website */
 "news" = "新闻";
+
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "邮箱";
 
 /* Text in the editor */
 "fediverse" = "Mastodon";
@@ -311,10 +325,10 @@
 "report_incorrect_map_bug" = "报告或修复不正确的地图数据";
 
 /* Button in the About screen */
-"volunteer" = "志愿者";
+"volunteer" = "志愿改进 CoMaps";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "关注并联系我们：";
+"follow_us" = "联系我们";
 
 /* Alert text */
 "email_error_body" = "尚未设置电子邮件客户端。请进行配置或通过 %@ 联系我们";
@@ -510,7 +524,7 @@
 "autodownload" = "自动下载";
 
 /* Place Page opening hours text */
-"closed_now" = "现已关门";
+"closed_now" = "已歇业";
 
 /* Place Page opening hours text */
 "daily" = "每天";
@@ -528,7 +542,8 @@
 "add_opening_hours" = "添加营业时间";
 
 /* OpenStreetMap */
-"osm_explanation" = "截至 %@ 的社区创建的 OpenStreetMap 数据。请访问 OpenStreetMap.org 详细了解如何编辑和更新地图";
+"osm_mapdata" = "地图数据来自 OpenStreetMap";
+"osm_mapdata_explanation %@" = "截至 *%@* 的地图数据由社区所创建。请访问 [OpenStreetMap.org](https://openstreetmap.org) 详细了解如何编辑和更新地图。";
 "osm_more_about" = "关于 OpenStreetMap 的更多信息";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/Zh-hans:关于";
 
@@ -536,16 +551,16 @@
 "osm_profile" = "OpenStreetMap 个人资料";
 "osm_profile_promt" = "创建 OpenStreetMap 账号或登录，向全世界发布您编辑的地图。";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org)（OSM）是一个构建免费开放地图的社区项目。它是 CoMaps 中地图数据的主要来源，其工作原理类似于维基百科。您可以添加或编辑地点，可供全世界数以百万计的用户使用并受益。\n加入OSM，让我们共绘更优质的地图吧！";
-"osm_profile_login" = "登录 OpenStreetMap";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "登录 OpenStreetMap 帐户";
+"osm_profile_reauthorize_promt" = "OpenStreetMap 帐户已与此应用断开连接";
+"osm_profile_reauthorize" = "重新连接 OpenStreetMap";
+"osm_profile_remove_promt" = "如果您无法或不想重新连接账户，可以直接从本应用中移除";
+"osm_profile_remove" = "移除 OpenStreetMap 帐户";
 "osm_profile_register_promt" = "没有 OpenStreetMap 账号吗？";
 "osm_profile_register" = "注册 OpenStreetMap 账号";
 "osm_profile_verfied_changes" = "已验证的更改";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "退出 OpenStreetMap 帐户";
+"osm_profile_delete" = "删除 OpenStreetMap 帐户";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "最后上传";
@@ -608,7 +623,7 @@
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "最多可编辑 %d 层的建筑";
 "editor_zip_code" = "邮政编码";
-"error_enter_correct_zip_code" = "输入正确的邮政编码";
+"error_enter_correct_zip_code" = "输入有效的邮政编码";
 
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "地图点";
@@ -726,7 +741,7 @@
 "transliteration_title" = "拉丁字母音译";
 
 /* Subway exits for public transport marks on the map */
-"core_exit" = "退出";
+"core_exit" = "出口";
 
 /* User selected the destination by pressing Route To, but the current position is unknown. User needs to select a starting point of a route using search or by tapping on the map and then pressing "Route From". */
 "routing_add_start_point" = "请搜索地点或点击地图以添加路线起点";
@@ -741,13 +756,7 @@
 "start_from_my_position" = "起点";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "请登录 OpenStreetMap 以自动上传您的所有地图编辑。了解更多";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "这里";
+"saved" = "已保存";
 "core_entrance" = "入口";
 "error_enter_correct_name" = "请输入正确的名称";
 "bookmark_lists" = "列表";
@@ -941,12 +950,6 @@
 /* edit track screen title */
 "track_title" = "轨迹";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/zh-Hans/";
 
@@ -1012,7 +1015,7 @@
 "bugreport_alert_message" = "您想向开发人员发送错误报告吗？\n由于 CoMaps 不会自动收集任何错误信息，因此我们只能依靠我们的用户。感谢您对 CoMaps 的支持！";
 
 /* Title for the iCloud syncronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "iCloud 同步（Beta）";
 
 /* Title for the "Enable iCloud Syncronization" alert. */
 "enable_icloud_synchronization_title" = "启用 iCloud 同步";
@@ -1086,3 +1089,11 @@
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "轨迹为空 — 无内容可保存";
 "edit_track" = "编辑轨迹";
+"osm_profile_view_edit_history" = "查看编辑历史";
+"osm_profile_view_notes" = "查看注记";
+"pref_mapappearance_title" = "地图外观";
+"pref_maplanguage_title" = "地图语言";
+"transliteration_title_disabled_summary" = "地图始终使用本地语言时禁用";
+"pref_maplanguage_local" = "本地语言";
+"existence_confirmed_time_ago" = "已于%@确认存在";
+"hours_confirmed_time_ago" = "已于%@确认";

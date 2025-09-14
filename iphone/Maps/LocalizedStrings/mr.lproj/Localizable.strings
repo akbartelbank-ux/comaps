@@ -43,16 +43,10 @@
 "country_status_download_failed" = "डाउनलोड अयशस्वी";
 
 /* Text in About screen */
-"about_headline" = "सर्वांसाठी विनामूल्य, आवडीने तयार केलेले";
+"about_proposition_1" = "ऑफलाइन, जलद आणि वापरण्यास सोपा";
 
 /* Text in About screen */
-"about_proposition_1" = "• जाहिराती नाही, माहितीचा मागोवा नाही, डेटा संग्रहण नाही";
-
-/* Text in About screen */
-"about_proposition_2" = "• बॅटरी संपत नाही, ऑफलाइन कार्य करते";
-
-/* Text in About screen */
-"about_proposition_3" = "• जलद, मिनिमलिस्ट, समुदायाद्वारे विकसित";
+"about_proposition_2" = "गोपनीयतेवर केंद्रित आणि जाहिरातमुक्त";
 "close" = "बंद";
 "download" = "डाउनलोड करा";
 
@@ -180,6 +174,9 @@
 /* Share by email button text, also used in editor and About. */
 "email" = "ई-मेल";
 
+/* Text for message to copy something */
+"copy_to_clipboard" = "क्लिपबोर्डवर कॉपी करा";
+
 /* Text for message when used successfully copied something */
 "copied_to_clipboard" = "क्लिपबोर्डावर कॉपी केले: %@";
 
@@ -191,6 +188,8 @@
 
 /* Prints version number in About dialog */
 "version" = "CoMaps आवृत्ती: %@";
+"version %@ (%@)" = "आवृत्ती %@ (%@)";
+"version: %@ (%@)\nmap data: %@" = "आवृत्ती: %@ (%@)\nनकाशा डेटा: %@";
 
 /* Title for tracks category in bookmarks manager */
 "tracks_title" = "ट्रॅक";
@@ -262,6 +261,15 @@
 /* Text in About menu, opens CoMaps news website */
 "news" = "बातम्या";
 
+/* Text in the about screen */
+"social_codeberg" = "Codeberg";
+"social_mastodon" = "Mastodon";
+"social_lemmy" = "Lemmy";
+"social_matrix" = "Matrix";
+"social_bluesky" = "Bluesky";
+"social_pixelfed" = "Pixelfed";
+"social_email" = "ईमेल";
+
 /* Text in the editor */
 "fediverse" = "Mastodon";
 
@@ -314,7 +322,7 @@
 "volunteer" = "स्वयंसेवक करण्यासाठी";
 
 /* "Social media" section header in the About screen */
-"follow_us" = "अनुसरण करा आणि आमच्याशी संपर्क साधा:";
+"follow_us" = "अनुसरण करा आणि आमच्याशी संपर्क साधा";
 
 /* Alert text */
 "email_error_body" = "ईमेल वाहक सेट केलेले नाही. कृपया ते सेट करा किंवा वेगळ्या पद्धतीने आमच्याशी %@ वर संपर्क करा";
@@ -525,7 +533,8 @@
 "add_opening_hours" = "उघडण्याची वेळ जोड";
 
 /* OpenStreetMap */
-"osm_explanation" = "समुदाय-निर्मित OpenStreetMap डेटा %@ नुसार. OpenStreetMap.org वर नकाशा संपादित आणि अपडेट कसा करायचा याबद्दल अधिक जाणून घ्या";
+"osm_mapdata" = "OpenStreetMap कडून नकाशा डेटा";
+"osm_mapdata_explanation %@" = "समुदाय-निर्मित नकाशा डेटा *%@* नुसार. [OpenStreetMap.org](https://openstreetmap.org) वर नकाशा संपादित आणि अपडेट कसा करायचा याबद्दल अधिक जाणून घ्या.";
 "osm_more_about" = "OpenStreetMap बद्दल अधिक";
 "osm_more_about_url" = "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap";
 
@@ -533,16 +542,16 @@
 "osm_profile" = "OpenStreetMap प्रोफाइल";
 "osm_profile_promt" = "एक OpenStreetMap खाते तयार करा किंवा तुमची नकाशा संपादने जगासमोर प्रकाशित करण्यासाठी लॉग इन करा.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) हा एक विनामूल्य आणि खुला नकाशा तयार करण्यासाठी एक समुदाय प्रकल्प आहे. CoMaps मधील नकाशा डेटाचा हा मुख्य स्त्रोत आहे आणि विकिपीडिया प्रमाणेच कार्य करतो. तुम्ही ठिकाणे जोडू किंवा संपादित करू शकता आणि ती जगभरातील लाखो वापरकर्त्यांसाठी उपलब्ध होतील. \nसमुदायामध्ये सामील व्हा आणि प्रत्येकासाठी चांगला नकाशा बनवण्यात मदत करा!";
-"osm_profile_login" = "OpenStreetMap मध्ये लॉगिन करा";
-"osm_profile_reauthorize_promt" = "The OpenStreetMap account was disconnected from this app";
-"osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
-"osm_profile_remove_promt" = "If you can't or don't want to reconnect your account, you can just remove it from this app";
-"osm_profile_remove" = "Remove OpenStreetMap account";
+"osm_profile_login" = "OpenStreetMap खात्यात लॉगइन करा";
+"osm_profile_reauthorize_promt" = "OpenStreetMap खाते या ॲपवरून डिस्कनेक्ट झाले";
+"osm_profile_reauthorize" = "OpenStreetMap सह पुन्हा कनेक्ट करा";
+"osm_profile_remove_promt" = "तुम्ही तुमचे खाते पुन्हा कनेक्ट करू शकत नसल्यास किंवा करू इच्छित नसल्यास, तुम्ही ते या ॲपमधून काढून टाकू शकता";
+"osm_profile_remove" = "OpenStreetMap खाते काढून टाका";
 "osm_profile_register_promt" = "OpenStreetMap खाते नाही?";
 "osm_profile_register" = "OpenStreetMap वर नोंदणी करा";
 "osm_profile_verfied_changes" = "सत्यापित बदल";
-"osm_profile_logout" = "Logout of OpenStreetMap account";
-"osm_profile_delete" = "Delete OpenStreetMap account";
+"osm_profile_logout" = "OpenStreetMap खात्यातून लॉगआउट करा";
+"osm_profile_delete" = "OpenStreetMap खाते हटवा";
 
 /* Information text: "Last upload 11.01.2016" */
 "last_upload" = "शेवटचे अपलोड";
@@ -738,13 +747,7 @@
 "start_from_my_position" = "पासून प्रारंभ";
 
 /* Title for button when a route was saved. */
-"saved" = "Saved";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's first part */
-"alert_reauth_message_ios" = "तुमची सर्व नकाशा संपादने स्वयंचलितपणे अपलोड करण्यासाठी कृपया OpenStreetMap वर लॉग इन करा. अधिक जाणून घ्या";
-
-/* For iOS message 'alert_reauth_message' should be splitted in two parts: message + link. Here's link part */
-"alert_reauth_link_text_ios" = "येथे";
+"saved" = "जतन केले";
 "core_entrance" = "प्रवेशद्वार";
 "error_enter_correct_name" = "कृपया योग्य नाव प्रविष्ट करा";
 "bookmark_lists" = "याद्या";
@@ -938,12 +941,6 @@
 /* edit track screen title */
 "track_title" = "ट्रॅक";
 
-/* Telegram group url for the "?" About page */
-"telegram_url" = "https://t.me/CoMapsApp/";
-
-/* Instagram account url for the "?" About page */
-"instagram_url" = "https://www.instagram.com/comaps.app/";
-
 /* Translated CoMaps site */
 "translated_om_site_url" = "https://www.comaps.app/mr/";
 
@@ -1084,3 +1081,13 @@
 "track_recording_toast_nothing_to_save" = "मार्ग रिकामा आहे - साठवण्यासाठी काहीही नाही";
 "edit_track" = "मार्ग संपादित करा";
 "wikimedia_commons" = "विकिमीडिया कॉमन्स";
+"osm_profile_view_notes" = "टिपा पहा";
+"osm_profile_view_edit_history" = "संपादन इतिहास पहा";
+"about_proposition_3" = "Transparent and not for profit";
+"about_headline" = "Open project powered by the community";
+"pref_mapappearance_title" = "Map Appearance";
+"pref_maplanguage_title" = "Map Language";
+"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"pref_maplanguage_local" = "Local Language";
+"hours_confirmed_time_ago" = "Confirmed %@";
+"existence_confirmed_time_ago" = "Existence confirmed %@";
