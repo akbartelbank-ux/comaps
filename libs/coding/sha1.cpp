@@ -7,11 +7,11 @@
 #include "base/assert.hpp"
 #include "base/logging.hpp"
 
-#include <boost/core/bit.hpp>
 #include <boost/uuid/detail/sha1.hpp>
 
 #include <algorithm>
 #include <vector>
+#include <bit>
 
 namespace coding
 {
