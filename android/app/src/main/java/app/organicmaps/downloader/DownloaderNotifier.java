@@ -116,7 +116,7 @@ public class DownloaderNotifier
     builder.setProgress(maxProgress, progress, false);
 
     if(maxRegionProgress > 0){
-      builder.setContentText(mContext.getString(R.string.downloader_downloading_region, regionProgress + 1, maxRegionProgress));
+      builder.setContentText(mContext.getString(R.string.downloader_downloading_region, regionProgress + 1));
     }
     return builder.build();
   }
