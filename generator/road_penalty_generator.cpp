@@ -63,6 +63,10 @@ std::map<OsmElement::Tag, RoadPenalty::Type> const kUnifiedPenaltyMapping = {
     {OsmElement::Tag("highway", "traffic_signals"), RoadPenalty::Type::ControlledJunction},
     {OsmElement::Tag("railway", "crossing"), RoadPenalty::Type::ControlledJunction},
     {OsmElement::Tag("railway", "level_crossing"), RoadPenalty::Type::ControlledJunction},
+    // There are some discussions about using tram specific crossing tags
+    // They may be deprecated or removed in the future
+    {OsmElement::Tag("railway", "tram_crossing"), RoadPenalty::Type::ControlledJunction},
+    {OsmElement::Tag("railway", "tram_level_crossing"), RoadPenalty::Type::ControlledJunction},
 };
 
 std::optional<RoadPenalty::Type> GetPenaltyByMapping(OsmElement const & elem)
