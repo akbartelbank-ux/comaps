@@ -461,5 +461,7 @@
 "amenity-vending_machine-excrement_bags": "kutyaürülék-zacskó|zacskó|tasak|ürülék",
 "amenity-parcel_locker|@category_post": "4Csomagszekrény",
 "amenity-vending_machine-fuel|@category_fuel": "Üzemanyag-adagoló|Benzinkút",
-"shop-second_hand|@category_shopping|@shop|@category_secondhand": "Bolhapiac"
+"shop-second_hand|@category_shopping|@shop|@category_secondhand": "Bolhapiac",
+"tourism-theme_park|@category_tourism|@category_children": "Vidámpark",
+"shop-fabric|@shop": "Szövet|vászon|szőttes"
 }
