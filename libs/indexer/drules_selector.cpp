@@ -1,4 +1,5 @@
 #include "indexer/drules_selector.hpp"
+#include <functional>
 #include "indexer/drules_selector_parser.hpp"
 #include "indexer/ftypes_matcher.hpp"
 
@@ -6,6 +7,8 @@
 
 #include "base/assert.hpp"
 #include "base/logging.hpp"
+
+#include "platform/settings.hpp"
 
 namespace drule
 {
@@ -40,7 +43,7 @@ class Selector : public ISelector
 {
 public:
   // Signature of function which takes a property from a feature
-  typedef bool (*TGetFeatureTagValueFn)(FeatureType &, int, TType & value);
+  using TGetFeatureTagValueFn = std::function<bool(FeatureType &, int, TType & value)>;
 
   Selector(TGetFeatureTagValueFn fn, SelectorOperatorType op, TType const & value)
     : m_getFeatureValueFn(fn)
@@ -149,6 +152,111 @@ private:
 };
 */
 
+class PreferenceSelector : public ISelector
+{
+public:
+  PreferenceSelector(string const & preference, SelectorOperatorType op, string const & value)
+    : m_preference(preference)
+    , m_operator(op)
+    , m_value(value)
+  {
+    ASSERT(fn != nullptr, ());
+  }
+
+  template <typename T>
+  bool CheckPreferenceValue(T const & prefValue, SelectorOperatorType const operatorType, T const & value) const
+  {
+    switch (operatorType)
+    {
+    case SelectorOperatorEqual: return prefValue == value;
+    case SelectorOperatorNotEqual: return prefValue != value;
+    case SelectorOperatorLess: return prefValue < value;
+    case SelectorOperatorLessOrEqual: return prefValue <= value;
+    case SelectorOperatorGreater: return prefValue > value;
+    case SelectorOperatorGreaterOrEqual: return prefValue >= value;
+    case SelectorOperatorIsSet: return true;
+    case SelectorOperatorIsNotSet: return false;
+    default: return false;
+    }
+  }
+
+  /**
+    ISelector overrides:
+
+    This function checks if the given preference is set to a value compatible with the given value and operator.
+
+    - first, check if the user preference is set. If not set return false *except* if the operator is
+    SelectorOperatorIsNotSet or the value is a False boolean.
+    - otherwise, retrieve the value of the user preference and check if it is compatible with the given value and
+    operator.
+  */
+  bool Test(FeatureType & ft, int zoom) const override
+  {
+    // preference type might be bool, int, double, string
+    // -> try each of them in order
+    bool prefValue;
+    int64_t prefValueInt;
+    double prefValueDouble;
+    string prefValueString;
+
+    // is it a boolean?
+    bool found = settings::Get(m_preference, prefValue);
+    if (found)
+    {
+      bool valueAsBool = false;
+      if (strings::to_bool(m_value, valueAsBool))
+        return CheckPreferenceValue<bool>(prefValue, m_operator, valueAsBool);
+      else
+        return false;
+    }
+    else
+    {
+      found = settings::Get(m_preference, prefValueInt);
+      if (found)
+      {
+        int valueAsInt = 0;
+        if (strings::to_int(m_value, valueAsInt))
+          return CheckPreferenceValue<int64_t>(prefValueInt, m_operator, valueAsInt);
+        else
+          return false;
+      }
+      else
+      {
+        // is it a double?
+        found = settings::Get(m_preference, prefValueDouble);
+        if (found)
+        {
+          double valueAsDouble = 0;
+          if (strings::to_double(m_value, valueAsDouble))
+            return CheckPreferenceValue<double>(prefValueDouble, m_operator, valueAsDouble);
+          else
+            return false;
+        }
+        else
+        {
+          // is it a string?
+          found = settings::Get(m_preference, prefValueString);
+          if (found)
+            return CheckPreferenceValue<string>(prefValueString, m_operator, m_value);
+        }
+      }
+    }
+
+    // if we get here, the preference is not set
+    // -> check if the operator is SelectorOperatorIsNotSet or the value is a False boolean
+    bool valueAsBool = false;
+    if (strings::to_bool(m_value, valueAsBool))
+      return m_operator == SelectorOperatorIsNotSet || valueAsBool == false;
+    else
+      return m_operator == SelectorOperatorIsNotSet;
+  }
+
+private:
+  string const m_preference;
+  SelectorOperatorType const m_operator;
+  string const m_value;
+};
+
 // Feature tag value evaluator for tag 'population'
 bool GetPopulation(FeatureType & ft, int, uint64_t & population)
 {
@@ -183,7 +291,11 @@ unique_ptr<ISelector> ParseSelector(string const & str)
     return {};
   }
 
-  if (e.m_tag == "population")
+  if (e.m_tag.starts_with("prefs:"))
+  {
+    return make_unique<PreferenceSelector>(e.m_tag, e.m_operator, e.m_value);
+  }
+  else if (e.m_tag == "population")
   {
     uint64_t value = 0;
     if (!e.m_value.empty() && !strings::to_uint64(e.m_value, value))

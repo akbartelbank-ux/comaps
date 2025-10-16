@@ -13,9 +13,10 @@ namespace
 
 bool IsTag(string const & str)
 {
-  // tag consists of a-z or A-Z letters or _ and not empty
+  // tag consists of a-z or A-Z letters or _ or : and not empty
+  // cf mapcss BNF: https://wiki.openstreetmap.org/wiki/MapCSS/0.2/BNF
   for (auto const c : str)
-    if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && c != '_')
+    if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && c != '_' && c != ':')
       return false;
   return !str.empty();
 }
