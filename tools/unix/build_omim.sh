@@ -72,6 +72,10 @@ if [ -z "$OPT_DEBUG$OPT_RELEASE$OPT_RELEASEDEBUGINFO" ]; then
   OPT_RELEASEDEBUGINFO=1
 fi
 
+if [ -n "$OPT_RELEASE" ]; then
+  CMAKE_CONFIG="${CMAKE_CONFIG:-} -DSKIP_TESTS=1"
+fi
+
 if [[ "$OPT_TARGET" =~ generator_tool|topography_generator_tool|world_roads_builder_tool|mwm_diff_tool ]]; then
   CMAKE_CONFIG="${CMAKE_CONFIG:-} -DGENERATOR_TOOL=ON"
 fi
