@@ -29,5 +29,5 @@
       android:text="@string/placepage_edit_bookmark_button"/>
 
   <include
-    layout="@layout/divider_horizontal"/>
+    layout="@layout/item_divider"/>
 </LinearLayout>
