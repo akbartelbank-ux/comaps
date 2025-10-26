@@ -468,7 +468,6 @@ public class BookmarkListAdapter extends RecyclerView.Adapter<Holders.BaseBookma
       MaterialTextView text = desc.findViewById(R.id.text);
       setMoreButtonVisibility(text, moreBtn);
       holder = new Holders.DescriptionViewHolder(desc, mSectionsDataSource.getCategory());
-      text.setOnClickListener(v -> onMoreButtonClicked(text, moreBtn));
       moreBtn.setOnClickListener(v -> onMoreButtonClicked(text, moreBtn));
       break;
     }

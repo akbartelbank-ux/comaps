@@ -18,7 +18,9 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="3"
-        android:textAppearance="@style/MwmTextAppearance.Body3" />
+        android:clickable="true"
+        android:textAppearance="@style/MwmTextAppearance.Body3"
+        android:autoLink="all"/>
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/more_btn"
@@ -30,6 +32,7 @@
         android:gravity="start|top"
         android:text="@string/category_desc_more"
         android:textColor="?attr/colorSecondary"
-        android:layout_marginTop="2dp" />
+        android:layout_marginTop="2dp"
+        android:textSize="14sp"/>
   </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

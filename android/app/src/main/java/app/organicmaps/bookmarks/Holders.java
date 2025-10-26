@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.location.Location;
 import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.util.Linkify;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -460,6 +461,7 @@ public class Holders
       Spanned spannedDesc = Utils.fromHtml(formattedDesc);
       if (!TextUtils.isEmpty(spannedDesc)) {
         mDescText.setText(spannedDesc);
+        Linkify.addLinks(mDescText, Linkify.WEB_URLS);
       }
       else {
         mDescText.setText(R.string.list_description_empty);
