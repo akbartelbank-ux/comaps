@@ -414,6 +414,7 @@ jobs:
           mkdir -p /root/OM
           ln -s /media/4tbexternal/omim-build-release /root/OM/omim-build-release
           ln -s /media/4tbexternal/omim-build-relwithdebinfo /root/OM/omim-build-relwithdebinfo
+          ln -s /media/4tbexternal/comaps-init /root/OM/comaps-init
           ln -s /media/4tbexternal/comaps-init /root/OM/organicmaps
           ln -s /media/4tbexternal/osm-planet /home/planet
           ln -s /media/4tbexternal/osm-maps /root/OM/maps_build
