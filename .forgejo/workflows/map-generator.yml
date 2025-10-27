@@ -200,9 +200,9 @@ jobs:
           if [ ! -d /media/4tbexternal/comaps-init ]; then
           apt-get update -qq && apt-get install -y --no-install-recommends git
           cd /media/4tbexternal
-          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251014 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
+          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251027 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
           else
-          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251014
+          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251027
           fi
       - name: Update Isolines
         shell: bash
@@ -252,9 +252,9 @@ jobs:
         run: |
           if [ ! -d /media/4tbexternal/comaps-init ]; then
           cd /media/4tbexternal
-          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251014 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
+          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251027 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
           else
-          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251014
+          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251027
           fi
       - name: Update Subways
         shell: bash
@@ -312,9 +312,9 @@ jobs:
         run: |
           if [ ! -d /media/4tbexternal/comaps-init ]; then
           cd /media/4tbexternal
-          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251014 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
+          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251027 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
           else
-          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251014
+          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251027
           fi
       - name: Build address_parser
         shell: bash
@@ -391,9 +391,9 @@ jobs:
         run: |
           if [ ! -d /media/4tbexternal/comaps-init ]; then
           cd /media/4tbexternal
-          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251014 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
+          git clone --recurse-submodules --shallow-submodules -b rebase-generator-pastk-wb251027 --single-branch https://codeberg.org/comaps/comaps.git comaps-init
           else
-          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251014
+          cd /media/4tbexternal/comaps-init && git pull origin rebase-generator-pastk-wb251027
           fi
       - name: Make output folders if necessary
         shell: bash
