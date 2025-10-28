@@ -418,6 +418,7 @@ jobs:
           ln -s /media/4tbexternal/comaps-init /root/OM/organicmaps
           ln -s /media/4tbexternal/osm-planet /home/planet
           ln -s /media/4tbexternal/osm-maps /root/OM/maps_build
+          ln -s /media/4tbexternal/osm-maps /root/OM/osm-maps
       - name: Run docker_maps_generator.sh
         shell: bash
         run: |
