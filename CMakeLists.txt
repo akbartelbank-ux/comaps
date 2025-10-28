@@ -235,8 +235,10 @@ print(google.protobuf.__version__)"
 )
 
 if(PROTOBUF_CHECK EQUAL 0)
-    if(PROTOBUF_VERSION VERSION_LESS "4.0.0")
+    if((PLATFORM_MAC OR PLATFORM_WIN) AND PROTOBUF_VERSION VERSION_LESS "4.0.0")
         message(STATUS "Python protobuf ${PROTOBUF_VERSION} found (< 4.0)")
+    elseif(PLATFORM_LINUX AND PROTOBUF_VERSION VERSION_LESS "5.0.0")
+        message(STATUS "Python protobuf ${PROTOBUF_VERSION} found (< 5.0)")
     else()
         message(FATAL_ERROR "Python protobuf ${PROTOBUF_VERSION} found, but version < 4.0 required")
     endif()
