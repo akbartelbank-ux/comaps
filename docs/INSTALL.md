@@ -83,8 +83,7 @@ xcode-select --install
 
 #### Homebrew packages
 ```bash
-brew install wget optipng cmake ninja qt
-pip3 install "protobuf<3.21"
+brew install wget optipng cmake ninja qt uv
 ```
 
 #### Clone the repository
@@ -409,7 +408,7 @@ The Simulator supports setting a specific location or spoofing a GPX track. This
 
 To select an Apple predetermined track or specific custom location, choose "Features" → "Location" in the Simulator
 
-To simulate a custom GPX track use `python3 tools/python/ios_simulator_load_gpx.py <path to your gpx>` which is a wrapper for `xcrun simctl location`. Default values are 60 km/h and 0.1s update intervals, but can be customized
+To simulate a custom GPX track use `uv run tools/python/ios_simulator_load_gpx.py <path to your gpx>` which is a wrapper for `xcrun simctl location`. Default values are 60 km/h and 0.1s update intervals, but can be customized
 
 ## Desktop app
 

@@ -152,11 +152,6 @@ if (NOT SKIP_TESTS)
   endif ()
 endif()
 
-if (NOT PYTHON_VERSION)
-  # FDroid build server has 3.5.3 Python installed.
-  set(PYTHON_VERSION 3.5)
-endif()
-
 # End of setting environment variables
 
 find_package(Threads REQUIRED)
@@ -222,26 +217,12 @@ if (PLATFORM_DESKTOP AND NOT WITH_SYSTEM_PROVIDED_3PARTY)
   include_directories("${PROJECT_BINARY_DIR}/3party/gflags/include")
 endif()
 
-# Used in qt/ and shaders/
-find_package(Python3 REQUIRED COMPONENTS Interpreter)
-
-execute_process(
-    COMMAND ${Python3_EXECUTABLE} -c "import google.protobuf; 
-print(google.protobuf.__version__)"
-    RESULT_VARIABLE PROTOBUF_CHECK
-    OUTPUT_VARIABLE PROTOBUF_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
-
-if(PROTOBUF_CHECK EQUAL 0)
-    if(PROTOBUF_VERSION VERSION_LESS "4.0.0")
-        message(STATUS "Python protobuf ${PROTOBUF_VERSION} found (< 4.0)")
-    else()
-        message(FATAL_ERROR "Python protobuf ${PROTOBUF_VERSION} found, but version < 4.0 required")
-    endif()
+# Find uv for running Python scripts
+find_program(UV_EXECUTABLE uv)
+if(UV_EXECUTABLE)
+  message(STATUS "Found uv: ${UV_EXECUTABLE}")
 else()
-    message(FATAL_ERROR "Python protobuf not found. Install version <4.0")
+  message(FATAL_ERROR "uv not found, please read Install.md for instructions")
 endif()
 
 

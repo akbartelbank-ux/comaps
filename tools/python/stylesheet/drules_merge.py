@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = [
+#   "protobuf<3.21",
+# ]
+# ///
 # Compares two drules files and produces a merged result.
 # Also prints differences (missing things in drules1) to stdout.
 import sys, re
