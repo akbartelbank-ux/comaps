@@ -1,11 +1,13 @@
 #include <ctime>
 #include "platform/localization.hpp"
+#include "indexer/localized_types_holder.hpp"
 
 namespace platform
 {
 std::string GetLocalizedTypeName(std::string const & type)
 {
-  return type;
+  std::string localizedName = GetLocalizedTypes().GetLocalizedTypeName(type);
+  return localizedName.empty() ? type : localizedName;
 }
 
 std::string GetLocalizedBrandName(std::string const & brand)

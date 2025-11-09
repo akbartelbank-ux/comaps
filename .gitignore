@@ -30,6 +30,7 @@ data/types.txt*
 data/visibility.txt*
 data/colors.txt*
 data/patterns.txt*
+data/localized_types.txt
 # TODO: designer is not used at the moment
 # data/symbols/*/design/
 # data/colors_design.txt
