@@ -300,6 +300,8 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
 
   auto const elevation = feature::FormatElevation(ft.GetMetadata(feature::Metadata::FMD_ELE));
 
+  auto const capacity = feature::FormatCapacity(ft.GetMetadata(feature::Metadata::FMD_CAPACITY), typesHolder);
+
   std::string description;
 
   auto const append = [&description](std::string_view sv)
@@ -319,6 +321,7 @@ void FillDetails(FeatureType & ft, std::string const & name, Result::Details & d
   append(cuisine);
   append(subtypes);
   append(fee);
+  append(capacity);
 
   details.m_description = std::move(description);
 
