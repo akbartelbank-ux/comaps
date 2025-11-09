@@ -598,6 +598,8 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.track.tunnel" = "Tunnel";
 "type.highway.traffic_signals" = "Traffic Lights";
+"type.highway.stop" = "Stop Sign";
+"type.highway.give_way" = "Yield Sign";
 "type.highway.trunk" = "Trunk Road";
 
 /* These translations are used for all type.highway.*.bridge. */

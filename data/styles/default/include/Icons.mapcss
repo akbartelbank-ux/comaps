@@ -284,6 +284,12 @@ node|z15-[railway=station][station=light_rail],
 node|z19-[highway=traffic_signals],
 {icon-image: traffic_signals.svg}
 
+node|z20-[highway=stop],
+{icon-image: sign-stop.svg}
+
+node|z20-[highway=give_way],
+{icon-image: sign-yield.svg}
+
 node|z17-[highway=elevator],
 {icon-image: elevator-s.svg;}
 

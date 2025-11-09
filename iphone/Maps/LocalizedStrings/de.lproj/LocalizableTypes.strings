@@ -565,6 +565,8 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.track.tunnel" = "Straßentunnel";
 "type.highway.traffic_signals" = "Ampel";
+"type.highway.stop" = "Stop-Schild";
+"type.highway.give_way" = "Vorfahrt gewähren-Schild";
 "type.highway.trunk" = "Schnellstraße";
 
 /* These translations are used for all type.highway.*.bridge. */

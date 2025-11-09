@@ -496,6 +496,8 @@
     <!-- These translations are used for all type.highway.*.tunnel. -->
     <string name="type.highway.track.tunnel">Straßentunnel</string>
     <string name="type.highway.traffic_signals">Ampel</string>
+    <string name="type.highway.stop">Stop-Schild</string>
+    <string name="type.highway.give_way">Vorfahrt gewähren-Schild</string>
     <string name="type.highway.trunk">Schnellstraße</string>
     <!-- These translations are used for all type.highway.*.bridge. -->
     <string name="type.highway.trunk.bridge">Brücke</string>

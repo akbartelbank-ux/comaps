@@ -275,6 +275,7 @@
     <string name="type.shop.craft">Arts and Crafts Shop</string>
     <string name="type.shop.electrical">Electrical Supplies Shop</string>
     <string name="type.shop.fishing">Fishing Shop</string>
+    <string name="type.highway.give_way">Give Way Sign</string>
     <string name="type.shop.interior_decoration">Interior Decorations Shop</string>
     <string name="type.shop.medical_supply">Medical Supplies Shop</string>
     <string name="type.shop.nutrition_supplements">Nutrition Supplement Shop</string>

@@ -199,8 +199,8 @@ amenity|cafe;108;
 amenity|recycling|container;[amenity=recycling][recycling_type=container];;name;int_name;109;
 leisure|garden;110;
 landuse|commercial;111;
-moved:railway|station:05.2024;112;railway|station
-deprecated:highway|path|hiking:04.2024;[highway=path][route=hiking],[highway=path][sac_scale=hiking];x;name;int_name;113;highway|path
+highway|stop;112;
+highway|give_way;113;
 # ~200k usages.
 amenity|hospital;114;
 # TODO: merge with "intermittent".
