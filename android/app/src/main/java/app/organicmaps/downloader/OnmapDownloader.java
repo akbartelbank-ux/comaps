@@ -5,7 +5,6 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.MwmActivity;
@@ -23,15 +22,14 @@ import app.organicmaps.widget.WheelProgressView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
-import java.util.Set;
 
 public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
 {
   private static boolean sAutodownloadLocked;
 
-  private static final String PREFS = "onmap_downloader_prefs";
-  private static final String KEY_COMPLETED_SET = "completed_regions";
   private static final int HIDE_THRESHOLD = 2;
+  // Default bundles (e.g., world/coasts). Used to approximate “user-downloaded” count.
+  private static final int DEFAULT_MAP_BASELINE = 2;
 
   private final MwmActivity mActivity;
   private final View mFrame;
@@ -51,8 +49,10 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
     @Override
     public void onStatusChanged(List<MapManager.StorageCallbackData> data)
     {
-      if (mCurrentCountry == null)
+      if (mCurrentCountry == null) {
+        updateOfflineExplanationVisibility();
         return;
+      }
 
       for (MapManager.StorageCallbackData item : data)
       {
@@ -66,12 +66,7 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
         {
           mCurrentCountry.update();
           updateProgressState(false);
-
-          if (item.newStatus == CountryItem.STATUS_DONE && markRegionCompleted(item.countryId)) {
-            // hide once threshold reached; safe to call repeatedly
-            updateOfflineExplanationVisibility();
-          }
-
+          updateOfflineExplanationVisibility();
           return;
         }
       }
@@ -114,24 +109,10 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
     return enqueued || progress || applying;
   }
 
-  @NonNull
-  private Set<String> getCompletedRegions() {
-    android.content.SharedPreferences sp = mActivity.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
-    java.util.HashSet<String> def = new java.util.HashSet<>();
-    return new java.util.HashSet<>(sp.getStringSet(KEY_COMPLETED_SET, def));
-  }
-
-  private boolean markRegionCompleted(String regionId) {
-    android.content.SharedPreferences sp = mActivity.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
-    java.util.Set<String> set = getCompletedRegions();
-    boolean added = set.add(regionId);
-    if (added) sp.edit().putStringSet(KEY_COMPLETED_SET, set).apply();
-    return added;
-  }
-
   private void updateOfflineExplanationVisibility() {
-    if (mOfflineExplanation != null)
-      app.organicmaps.util.UiUtils.showIf(getCompletedRegions().size() < HIDE_THRESHOLD, mOfflineExplanation);
+    if (mOfflineExplanation == null) return;
+    // hide once threshold reached; safe to call repeatedly.
+    app.organicmaps.util.UiUtils.showIf(MapManager.nativeGetDownloadedCount() < (DEFAULT_MAP_BASELINE + HIDE_THRESHOLD), mOfflineExplanation);
   }
 
   private void updateProgressState(boolean shouldAutoDownload)
@@ -285,6 +266,7 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
 
   public void onResume()
   {
+    updateOfflineExplanationVisibility();
     if (mStorageSubscriptionSlot == 0)
     {
       mStorageSubscriptionSlot = MapManager.nativeSubscribe(mStorageCallback);
