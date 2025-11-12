@@ -4,6 +4,8 @@ import android.location.Location;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.MwmActivity;
@@ -21,10 +23,15 @@ import app.organicmaps.widget.WheelProgressView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textview.MaterialTextView;
 import java.util.List;
+import java.util.Set;
 
 public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
 {
   private static boolean sAutodownloadLocked;
+
+  private static final String PREFS = "onmap_downloader_prefs";
+  private static final String KEY_COMPLETED_SET = "completed_regions";
+  private static final int HIDE_THRESHOLD = 2;
 
   private final MwmActivity mActivity;
   private final View mFrame;
@@ -33,6 +40,7 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
   private final MaterialTextView mSize;
   private final WheelProgressView mProgress;
   private final MaterialButton mButton;
+  private final View mOfflineExplanation;
 
   private int mStorageSubscriptionSlot;
 
@@ -58,6 +66,11 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
         {
           mCurrentCountry.update();
           updateProgressState(false);
+
+          if (item.newStatus == CountryItem.STATUS_DONE && markRegionCompleted(item.countryId)) {
+            // hide once threshold reached; safe to call repeatedly
+            updateOfflineExplanationVisibility();
+          }
 
           return;
         }
@@ -101,6 +114,26 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
     return enqueued || progress || applying;
   }
 
+  @NonNull
+  private Set<String> getCompletedRegions() {
+    android.content.SharedPreferences sp = mActivity.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
+    java.util.HashSet<String> def = new java.util.HashSet<>();
+    return new java.util.HashSet<>(sp.getStringSet(KEY_COMPLETED_SET, def));
+  }
+
+  private boolean markRegionCompleted(String regionId) {
+    android.content.SharedPreferences sp = mActivity.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
+    java.util.Set<String> set = getCompletedRegions();
+    boolean added = set.add(regionId);
+    if (added) sp.edit().putStringSet(KEY_COMPLETED_SET, set).apply();
+    return added;
+  }
+
+  private void updateOfflineExplanationVisibility() {
+    if (mOfflineExplanation != null)
+      app.organicmaps.util.UiUtils.showIf(getCompletedRegions().size() < HIDE_THRESHOLD, mOfflineExplanation);
+  }
+
   private void updateProgressState(boolean shouldAutoDownload)
   {
     updateStateInternal(shouldAutoDownload);
@@ -108,6 +141,8 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
 
   private void updateStateInternal(boolean shouldAutoDownload)
   {
+    updateOfflineExplanationVisibility();
+
     boolean showFrame =
         (mCurrentCountry != null && !mCurrentCountry.present && !RoutingController.get().isNavigating());
     if (showFrame)
@@ -190,6 +225,9 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
     View controls = mFrame.findViewById(R.id.downloader_controls_frame);
     mProgress = controls.findViewById(R.id.wheel_downloader_progress);
     mButton = controls.findViewById(R.id.downloader_button);
+
+    mOfflineExplanation = mFrame.findViewById(R.id.offline_explanation);
+    updateOfflineExplanationVisibility();
 
     mProgress.setOnClickListener(v -> {
       if (mCurrentCountry == null)
