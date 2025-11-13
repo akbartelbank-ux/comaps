@@ -148,6 +148,7 @@ public:
   void ApplyEditsFromJournal(EditJournal const & journal);
   void ApplyJournalEntry(JournalEntry const & entry);
   void LogDiffInJournal(EditableMapObject const & unedited_emo);
+
 private:
   void ApplyBusinessReplacement(uint32_t new_type);
 

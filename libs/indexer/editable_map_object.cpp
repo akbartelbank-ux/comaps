@@ -913,7 +913,7 @@ void EditableMapObject::ApplyBusinessReplacement(uint32_t new_type)
     new_feature_types.SafeAdd(classif().GetTypeByReadableObjectName(wheelchairType));
 
   std::vector<uint32_t> const buildingTypes = ftypes::IsBuildingChecker::Instance().GetTypes();
-  for(uint32_t const & type : buildingTypes)
+  for (uint32_t const & type : buildingTypes)
     if (m_types.Has(type))
       new_feature_types.SafeAdd(type);
 
@@ -936,7 +936,7 @@ void EditableMapObject::ApplyBusinessReplacement(uint32_t new_type)
       MetadataID::FMD_BUILDING_MIN_LEVEL
   };
 
-  for(MetadataID const & metadataID : metadataToKeep)
+  for (MetadataID const & metadataID : metadataToKeep)
     new_metadata.Set(metadataID, std::string(m_metadata.Get(metadataID)));
 
   m_metadata = new_metadata;
