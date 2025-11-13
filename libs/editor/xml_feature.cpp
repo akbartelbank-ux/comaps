@@ -740,7 +740,8 @@ void XMLFeature::OSMBusinessReplacement(uint32_t old_type, uint32_t new_type)
     else
       SetTagValue("disused:" + std::string(key), "yes");
 
-    SetTagValue("old_name", name);
+    if (!name.empty())
+      SetTagValue("old_name", name);
   }
   else
   {

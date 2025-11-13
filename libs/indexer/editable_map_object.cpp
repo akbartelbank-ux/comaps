@@ -89,12 +89,15 @@ vector<MapObject::MetadataID> EditableMapObject::GetEditableProperties() const
 
 bool EditableMapObject::CanMarkPlaceAsDisused() const
 {
+  if (GetEditingLifecycle() == EditingLifecycle::CREATED)
+    return false;
+
   auto types = GetTypes();
   types.SortBySpec();
   uint32_t mainType = *types.begin();
   std::string mainTypeStr = classif().GetReadableObjectName(mainType);
 
-  std::vector<string_view> typePrefixes = {
+  constexpr string_view typePrefixes[] = {
       "shop",
       "amenity-restaurant",
       "amenity-fast_food",
