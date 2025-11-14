@@ -20,6 +20,8 @@ import app.organicmaps.sdk.bookmarks.data.Metadata;
 import app.organicmaps.util.Utils;
 import app.organicmaps.widget.placepage.PlacePageUtils;
 import app.organicmaps.widget.placepage.PlacePageViewModel;
+
+import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textview.MaterialTextView;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,21 +31,15 @@ public class PlacePageLinksFragment extends Fragment implements Observer<MapObje
   private static final String TAG = PlacePageLinksFragment.class.getSimpleName();
 
   private View mFrame;
-  private View mFacebookPage;
-  private MaterialTextView mTvFacebookPage;
-  private View mInstagramPage;
-  private MaterialTextView mTvInstagramPage;
-  private View mTwitterPage;
-  private MaterialTextView mTvTwitterPage;
-  private View mFediversePage;
-  private MaterialTextView mTvFediversePage;
-  private View mBlueskyPage;
-  private MaterialTextView mTvBlueskyPage;
-  private View mVkPage;
-  private MaterialTextView mTvVkPage;
-  private View mLinePage;
-  private MaterialTextView mTvLinePage;
 
+  private View mSocial;
+  private ShapeableImageView mFacebookIv;
+  private ShapeableImageView mInstagramIv;
+  private ShapeableImageView mTwitterIv;
+  private ShapeableImageView mFediverseIv;
+  private ShapeableImageView mBlueskyIv;
+  private ShapeableImageView mVkIv;
+  private ShapeableImageView mLineIv;
   private View mWebsite;
   private MaterialTextView mTvWebsite;
   private View mWebsiteMenu;
@@ -69,6 +65,16 @@ public class PlacePageLinksFragment extends Fragment implements Observer<MapObje
     }
     else
       metaLayout.setVisibility(GONE);
+  }
+
+  private static void refreshMetadataOrHideSocial(@Nullable String metadata, @NonNull ShapeableImageView metaIv)
+  {
+      if (!TextUtils.isEmpty(metadata))
+      {
+          metaIv.setVisibility(VISIBLE);
+      }
+      else
+          metaIv.setVisibility(GONE);
   }
 
   @NonNull
@@ -128,40 +134,35 @@ public class PlacePageLinksFragment extends Fragment implements Observer<MapObje
     mWikimedia.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_WIKIMEDIA_COMMONS));
     mWikimedia.setOnLongClickListener((v) -> copyUrl(mWikimedia, Metadata.MetadataType.FMD_WIKIMEDIA_COMMONS));
 
-    mFacebookPage = mFrame.findViewById(R.id.ll__place_facebook);
-    mTvFacebookPage = mFrame.findViewById(R.id.tv__place_facebook_page);
-    mFacebookPage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_FACEBOOK));
-    mFacebookPage.setOnLongClickListener((v) -> copyUrl(mFacebookPage, Metadata.MetadataType.FMD_CONTACT_FACEBOOK));
+    mSocial = mFrame.findViewById(R.id.ll__place_social);
 
-    mInstagramPage = mFrame.findViewById(R.id.ll__place_instagram);
-    mTvInstagramPage = mFrame.findViewById(R.id.tv__place_instagram_page);
-    mInstagramPage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_INSTAGRAM));
-    mInstagramPage.setOnLongClickListener((v) -> copyUrl(mInstagramPage, Metadata.MetadataType.FMD_CONTACT_INSTAGRAM));
+    mFacebookIv = mSocial.findViewById(R.id.iv__place_facebook);
+    mFacebookIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_FACEBOOK));
+    mFacebookIv.setOnLongClickListener((v) -> copyUrl(mFacebookIv, Metadata.MetadataType.FMD_CONTACT_FACEBOOK));
 
-    mFediversePage = mFrame.findViewById(R.id.ll__place_fediverse);
-    mTvFediversePage = mFrame.findViewById(R.id.tv__place_fediverse_page);
-    mFediversePage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_FEDIVERSE));
-    mFediversePage.setOnLongClickListener((v) -> copyUrl(mFediversePage, Metadata.MetadataType.FMD_CONTACT_FEDIVERSE));
+    mInstagramIv = mSocial.findViewById(R.id.iv__place_instagram);
+    mInstagramIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_INSTAGRAM));
+    mInstagramIv.setOnLongClickListener((v) -> copyUrl(mInstagramIv, Metadata.MetadataType.FMD_CONTACT_INSTAGRAM));
 
-    mBlueskyPage = mFrame.findViewById(R.id.ll__place_bluesky);
-    mTvBlueskyPage = mFrame.findViewById(R.id.tv__place_bluesky_page);
-    mBlueskyPage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_BLUESKY));
-    mBlueskyPage.setOnLongClickListener((v) -> copyUrl(mBlueskyPage, Metadata.MetadataType.FMD_CONTACT_BLUESKY));
+    mFediverseIv = mSocial.findViewById(R.id.iv__place_fediverse);
+    mFediverseIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_FEDIVERSE));
+    mFediverseIv.setOnLongClickListener((v) -> copyUrl(mFediverseIv, Metadata.MetadataType.FMD_CONTACT_FEDIVERSE));
 
-    mTwitterPage = mFrame.findViewById(R.id.ll__place_twitter);
-    mTvTwitterPage = mFrame.findViewById(R.id.tv__place_twitter_page);
-    mTwitterPage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_TWITTER));
-    mTwitterPage.setOnLongClickListener((v) -> copyUrl(mTwitterPage, Metadata.MetadataType.FMD_CONTACT_TWITTER));
+    mBlueskyIv = mSocial.findViewById(R.id.iv__place_bluesky);
+    mBlueskyIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_BLUESKY));
+    mBlueskyIv.setOnLongClickListener((v) -> copyUrl(mBlueskyIv, Metadata.MetadataType.FMD_CONTACT_BLUESKY));
 
-    mVkPage = mFrame.findViewById(R.id.ll__place_vk);
-    mTvVkPage = mFrame.findViewById(R.id.tv__place_vk_page);
-    mVkPage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_VK));
-    mVkPage.setOnLongClickListener((v) -> copyUrl(mVkPage, Metadata.MetadataType.FMD_CONTACT_VK));
+    mTwitterIv = mSocial.findViewById(R.id.iv__place_twitter);
+    mTwitterIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_TWITTER));
+    mTwitterIv.setOnLongClickListener((v) -> copyUrl(mTwitterIv, Metadata.MetadataType.FMD_CONTACT_TWITTER));
 
-    mLinePage = mFrame.findViewById(R.id.ll__place_line);
-    mTvLinePage = mFrame.findViewById(R.id.tv__place_line_page);
-    mLinePage.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_LINE));
-    mLinePage.setOnLongClickListener((v) -> copyUrl(mLinePage, Metadata.MetadataType.FMD_CONTACT_LINE));
+    mVkIv = mSocial.findViewById(R.id.iv__place_vk);
+    mVkIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_VK));
+    mVkIv.setOnLongClickListener((v) -> copyUrl(mVkIv, Metadata.MetadataType.FMD_CONTACT_VK));
+
+    mLineIv = mSocial.findViewById(R.id.iv__place_line);
+    mLineIv.setOnClickListener((v) -> openUrl(Metadata.MetadataType.FMD_CONTACT_LINE));
+    mLineIv.setOnLongClickListener((v) -> copyUrl(mLineIv, Metadata.MetadataType.FMD_CONTACT_LINE));
 
     mPanoramax = mFrame.findViewById(R.id.ll__place_panoramax);
     mTvPanoramax = mFrame.findViewById(R.id.tv__place_panoramax);
@@ -215,25 +216,25 @@ public class PlacePageLinksFragment extends Fragment implements Observer<MapObje
     refreshMetadataOrHide(mMapObject.getMetadata(Metadata.MetadataType.FMD_EMAIL), mEmail, mTvEmail);
 
     final String facebook = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_FACEBOOK);
-    refreshMetadataOrHide(facebook, mFacebookPage, mTvFacebookPage);
+    refreshMetadataOrHideSocial(facebook, mFacebookIv);
 
     final String instagram = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_INSTAGRAM);
-    refreshMetadataOrHide(instagram, mInstagramPage, mTvInstagramPage);
+    refreshMetadataOrHideSocial(instagram, mInstagramIv);
 
     final String fediverse = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_FEDIVERSE);
-    refreshMetadataOrHide(fediverse, mFediversePage, mTvFediversePage);
+    refreshMetadataOrHideSocial(fediverse, mFediverseIv);
 
     final String bluesky = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_BLUESKY);
-    refreshMetadataOrHide(bluesky, mBlueskyPage, mTvBlueskyPage);
+    refreshMetadataOrHideSocial(bluesky, mBlueskyIv);
 
     final String twitter = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_TWITTER);
-    refreshMetadataOrHide(twitter, mTwitterPage, mTvTwitterPage);
+    refreshMetadataOrHideSocial(twitter, mTwitterIv);
 
     final String vk = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_VK);
-    refreshMetadataOrHide(vk, mVkPage, mTvVkPage);
+    refreshMetadataOrHideSocial(vk, mVkIv);
 
     final String line = mMapObject.getMetadata(Metadata.MetadataType.FMD_CONTACT_LINE);
-    refreshMetadataOrHide(line, mLinePage, mTvLinePage);
+    refreshMetadataOrHideSocial(line, mLineIv);
 
     final String panoramax = mMapObject.getMetadata(Metadata.MetadataType.FMD_PANORAMAX);
     final String panoramaxTitle = TextUtils.isEmpty(panoramax) ? "" : getResources().getString(R.string.panoramax);

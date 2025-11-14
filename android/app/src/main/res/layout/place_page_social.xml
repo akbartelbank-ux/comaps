@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/ll__place_social"
+  style="@style/PlacePageItemFrame"
+  android:tag="website"
+  android:gravity="center"
+  tools:background="#20FF0000"
+  tools:visibility="visible">
+
+  <com.google.android.material.imageview.ShapeableImageView
+    android:id="@+id/iv__place_fediverse"
+    style="@style/PlacePageMetadataIcon"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:padding="@dimen/margin_quarter"
+    app:srcCompat="@drawable/ic_mastodon"
+    app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_facebook"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_facebook_white"
+      app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_instagram"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_instagram_white"
+      app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_twitter"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_twitterx_white"
+      app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_vk"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_vk_white"
+      app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_line"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_line_white"
+      app:tint="?colorSecondary"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/iv__place_bluesky"
+      style="@style/PlacePageMetadataIcon"
+      android:layout_width="32dp"
+      android:layout_height="32dp"
+      android:padding="@dimen/margin_quarter"
+      app:srcCompat="@drawable/ic_bluesky"
+      app:tint="?colorSecondary"/>
+
+</LinearLayout>
