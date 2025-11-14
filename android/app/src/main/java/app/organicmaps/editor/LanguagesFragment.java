@@ -1,10 +1,10 @@
 package app.organicmaps.editor;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.core.os.ConfigurationCompat;
 import androidx.core.os.LocaleListCompat;
-import android.content.res.Configuration;
 import androidx.fragment.app.Fragment;
 import app.organicmaps.base.BaseMwmRecyclerFragment;
 import app.organicmaps.sdk.editor.Editor;
@@ -44,9 +44,9 @@ public class LanguagesFragment extends BaseMwmRecyclerFragment<LanguagesAdapter>
 
     for (Language lang : Editor.nativeGetSupportedLanguages(false))
     {
-
       // Separately extract system languages
-      for(int i=0; i < systemLocales.size(); i++) {
+      for (int i = 0; i < systemLocales.size(); i++)
+      {
         Locale locale = systemLocales.get(i);
         if (locale != null && locale.getLanguage().equals(lang.code))
           systemLanguages.add(lang);
