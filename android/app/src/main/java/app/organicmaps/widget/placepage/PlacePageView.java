@@ -831,12 +831,37 @@ public class PlacePageView extends Fragment
     final SpannableStringBuilder openStateString = new SpannableStringBuilder();
     final boolean isOpen = (poiState.state == OhState.State.Open); // False == Closed due to early exit for Unknown
     final long nextStateTime = isOpen ? poiState.nextTimeClosed : poiState.nextTimeOpen; // Unix time (seconds)
+
+    ZonedDateTime nextChangeLocal = null;
+    boolean hasFiniteNextChange = false;
+
+    // Try to resolve a finite next-change time; handle 24/7 case
+    try
+    {
+      if (nextStateTime > 0 && nextStateTime < Long.MAX_VALUE / 2)
+      {
+        // NOTE: Timezone is currently device timezone. TODO: use feature-specific timezone.
+        nextChangeLocal = ZonedDateTime.ofInstant(
+            Instant.ofEpochSecond(nextStateTime), ZoneId.systemDefault()
+        );
+        hasFiniteNextChange = true;
+      }
+    }
+    catch (Throwable ignored) {}
+
+    if (!hasFiniteNextChange) // No valid next change
+    {
+      if (isOpen)
+        openStateString.append(getString(R.string.open_now), colorGreen, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      else
+        openStateString.append(getString(R.string.closed_now), colorRed, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+      UiUtils.setTextAndHideIfEmpty(mTvOpenState, openStateString);
+      return;
+    }
+
     final long nowSec = System.currentTimeMillis() / 1000;
     final int minsToNextState = (int) ((nextStateTime - nowSec) / 60);
-
-    // NOTE: Timezone is currently device timezone. TODO: use feature-specific timezone.
-    final ZonedDateTime nextChangeLocal =
-      ZonedDateTime.ofInstant(Instant.ofEpochSecond(nextStateTime), ZoneId.systemDefault());
 
     String localizedTimeString = OpenStateTextFormatter.formatHoursMinutes(
       nextChangeLocal.getHour(), nextChangeLocal.getMinute(), DateUtils.is24HourFormat(context));
