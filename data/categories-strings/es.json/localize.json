@@ -499,15 +499,15 @@
 "sport-10pin": "Bolos",
 "shop-bookmaker|@gambling": "Corredor de apuestas|apuestas",
 "leisure-fitness_centre-sport-yoga": "Estudio de yoga|yoga|sala de yoga",
-"amenity-mobile_money_agent": "Agencia de efectivo móvil | agente de dinero móvil | agencia de dinero móvil | agente de efectivo móvil",
+"amenity-mobile_money_agent": "Agencia de efectivo móvil|agente de dinero móvil|agencia de dinero móvil|agente de efectivo móvil",
 "amenity-boat_rental": "4aquiler de botes|alquiler de barcos|bote|botes|barco|barcos|barca|barcas|lancha|lanchas|embarcación|embarcaciones|velero|veleros|nagegar|3alquiler",
 "man_made-telescope|man_made-telescope-optical|man_made-telescope-radio|man_made-telescope-gamma": "4Telescopio",
 "man_made-observatory": "3Observatorio",
-"amenity-car_pooling|@category_parking": "Car pooling | Vehículo compartido | blablacar",
+"amenity-car_pooling|@category_parking": "Car pooling|Vehículo compartido|blablacar",
 "amenity-payment_centre": "7Centro de pagos|pago de sevicios|facturas|servicio de pago",
 "leisure-indoor_play|@category_children": "Parque interior|niños",
 "shop-telecommunication|@shop": "Telecomunicaciones",
 "leisure-bandstand": "4Tarima|templete|quiosco de música|kiosco de música|kiosko de música|5Glorieta de música",
-"social_facility-soup_kitchen": "4Comedor social | Comedor popular | Comedor comunitario | Comida",
-"social_facility-food_bank": "Banco de alimentos | alimento | comida | voluntariado"
+"social_facility-soup_kitchen": "4Comedor social|Comedor popular|Comedor comunitario|comida",
+"social_facility-food_bank": "Banco de alimentos|alimento|comida|voluntariado"
 }
