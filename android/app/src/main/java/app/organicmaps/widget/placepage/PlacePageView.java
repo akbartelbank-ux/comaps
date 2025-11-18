@@ -109,8 +109,6 @@ public class PlacePageView extends Fragment
   private static final String LINKS_FRAGMENT_TAG = "LINKS_FRAGMENT_TAG";
   private static final String TRACK_SHARE_MENU_ID = "TRACK_SHARE_MENU_ID";
 
-  private static final String TAG = "PP/OpeningHours";
-
   private static final int SHORT_HORIZON_CLOSE_MIN = 60;
   private static final int SHORT_HORIZON_OPEN_MIN = 15;
 
@@ -804,34 +802,22 @@ public class PlacePageView extends Fragment
     UiThread.runLater(updateOpenState, 45000); // Refresh every 45s
 
     final String ohStr = mMapObject.getMetadata(Metadata.MetadataType.FMD_OPEN_HOURS);
-    if (BuildConfig.DEBUG) android.util.Log.d(TAG, "refreshOpenState: ohStr=" + ohStr);
-
     final Timetable[] timetables = OpeningHours.nativeTimetablesFromString(ohStr);
-    if (BuildConfig.DEBUG)
-      android.util.Log.d(TAG, "refreshOpenState: timetables=" + (timetables == null ? "null" : timetables.length));
-
-
 
     // No valid timetable
     if (timetables == null || timetables.length == 0)
     {
       UiUtils.hide(mTvOpenState);
-      if (BuildConfig.DEBUG) android.util.Log.d(TAG, "refreshOpenState: hide (no timetables)");
       return;
     }
 
     final Context context = requireContext();
     final OhState poiState = OpeningHours.nativeCurrentState(timetables);
-    if (BuildConfig.DEBUG) {
-      android.util.Log.d(TAG, "refreshOpenState: state=" + poiState.state +
-          " nextOpen=" + poiState.nextTimeOpen + " nextClosed=" + poiState.nextTimeClosed);
-    }
 
     // Ignore unknown rule state
     if (poiState.state == OhState.State.Unknown)
     {
       UiUtils.hide(mTvOpenState);
-      if (BuildConfig.DEBUG) android.util.Log.d(TAG, "refreshOpenState: hide (Unknown state)");
       return;
     }
 
@@ -871,10 +857,7 @@ public class PlacePageView extends Fragment
           hasFiniteNextChange = true;
         }
       }
-      catch (Throwable t) {
-        if (BuildConfig.DEBUG)
-          android.util.Log.w(TAG, "refreshOpenState: nextChangeLocal conversion failed", t);
-      }
+      catch (Throwable ignored) {}
     }
 
     if (!hasFiniteNextChange) // No valid next change
@@ -885,16 +868,7 @@ public class PlacePageView extends Fragment
         openStateString.append(getString(R.string.closed_now), colorRed, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
       UiUtils.setTextAndHideIfEmpty(mTvOpenState, openStateString);
-
-      if (BuildConfig.DEBUG)
-        android.util.Log.d(TAG, "refreshOpenState: no finite next-change; rendered simple state");
       return;
-    }
-
-    if (BuildConfig.DEBUG) {
-      android.util.Log.d(TAG, "refreshOpenState: isOpen=" + isOpen +
-          " nextStateTime=" + nextStateTime + " nowSec=" + nowSec +
-          " minsToNextState=" + minsToNextState + " looksLike247=" + looksLike247);
     }
 
     String localizedTimeString = OpenStateTextFormatter.formatHoursMinutes(
@@ -948,9 +922,6 @@ public class PlacePageView extends Fragment
         if (!TextUtils.isEmpty(atLabel))
           openStateString.append(" • ").append(atLabel);
       }
-
-      if (BuildConfig.DEBUG)
-        android.util.Log.d(TAG, "refreshOpenState: rendered long-horizon line=" + openStateString);
     }
 
     UiUtils.setTextAndHideIfEmpty(mTvOpenState, openStateString);
