@@ -86,6 +86,11 @@ else
   ./configure.sh
 fi
 
+if [ "$OPT_TARGET" == "desktop" ]; then
+  echo "Generating Desktop UI strings..."
+  ./tools/unix/generate_desktop_ui_strings.sh
+fi
+
 DEVTOOLSET_PATH=/opt/rh/devtoolset-7
 if [ -d "$DEVTOOLSET_PATH" ]; then
   export MANPATH=
