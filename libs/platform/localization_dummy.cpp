@@ -6,7 +6,7 @@ namespace platform
 {
 std::string GetLocalizedTypeName(std::string const & type)
 {
-  std::string localizedName = GetLocalizedTypes().GetLocalizedTypeName(type);
+  std::string localizedName = LocalizedTypesHolder::Instance().GetLocalizedTypeName(type);
   return localizedName.empty() ? type : localizedName;
 }
 

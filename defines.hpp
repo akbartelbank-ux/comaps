@@ -90,8 +90,6 @@ auto constexpr TMP_OFFSETS_EXT = OFFSET_EXT EXTENSION_TMP;
 #define SEARCH_CUISINE_CATEGORIES_FILE_NAME "categories_cuisines.txt"
 #define SEARCH_BRAND_CATEGORIES_FILE_NAME "categories_brands.txt"
 
-#define LOCALIZED_TYPES_FILE_NAME "localized_types.txt"
-
 #define PACKED_POLYGONS_INFO_TAG "info"
 #define PACKED_POLYGONS_FILE "packed_polygons.bin"
 

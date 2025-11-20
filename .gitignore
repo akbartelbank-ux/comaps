@@ -30,7 +30,6 @@ data/types.txt*
 data/visibility.txt*
 data/colors.txt*
 data/patterns.txt*
-data/localized_types.txt
 # TODO: designer is not used at the moment
 # data/symbols/*/design/
 # data/colors_design.txt
@@ -155,6 +154,8 @@ android/huawei-appgallery.json
 android/res/xml/network_security_config.xml
 ./server/
 iphone/Maps/app.omaps/
+# Generated file
+libs/indexer/localized_types_initialize.cpp
 
 *.li
 

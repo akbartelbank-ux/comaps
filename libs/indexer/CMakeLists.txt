@@ -97,7 +97,7 @@ set(SRC
   isolines_info.hpp
   localized_types_holder.hpp
   localized_types_holder.cpp
-  localized_types_holder_loader.cpp
+  localized_types_initialize.cpp
   map_object.cpp
   map_object.hpp
   map_style.cpp
