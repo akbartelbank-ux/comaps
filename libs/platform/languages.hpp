@@ -45,6 +45,7 @@ std::array<std::pair<std::string_view, std::string_view>, 40> constexpr kLanguag
     {"it", "Italiano"},
     {"sw", "Kiswahili"},
     {"hu", "Magyar"},
+    {"lt", "Lietuvių"},
     {"nl", "Nederlands"},
     {"nb", "Norsk Bokmål"},
     {"pl", "Polski"},
