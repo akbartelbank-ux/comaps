@@ -52,7 +52,10 @@ public class LanguagesFragment extends BaseMwmRecyclerFragment<LanguagesAdapter>
       {
         Locale locale = systemLocales.get(i);
         if (locale != null && locale.getLanguage().equals(lang.code))
-          systemLanguages.set(i, lang);
+        {
+          systemLanguages.add(i, lang);
+          break;
+        }
       }
 
       if (existingLanguages.contains(lang.code) || systemLanguages.contains(lang))
