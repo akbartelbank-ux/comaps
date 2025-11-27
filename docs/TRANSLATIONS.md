@@ -38,17 +38,28 @@ Android and iOS share most of the strings. Codeberg Translate automatically sync
 
 ### Categories strings
 
-Search categories synonyms/aliases usually shouldn't be just direct translations from English, but rather adaptations - e.g. some specific terms could be used in your language to search for a certain feature and they might not have English equivalents.
+Search categories synonyms/aliases usually should **not** just be direct translations from English, but rather adaptations as some specific terms could be used in your language to search for a certain feature and they might not have English equivalents (e.g. in regional German dialects, some types of corner/convenience stores or kiosks are called "Spätis". This has no direct translation into English, but would be a relevant search term when looking for `shop=kiosk`).
 
-Some translations are borrowed from the common category (`@` in the key). Please do not duplicate translations if a category in the key already includes it.
+Some translations are borrowed from a common category (indicated by the use of a `@` in the key). Please do not duplicate translations that are already inherited from a parent.
 
 Syntax:
-- |   - used to separate synonyms.
-- 1-9 - digits in front of a synonym indicate the number of symbols that need to be
-       typed in a search query to make this synonym appear in the list of suggestions.
-       Located immediately at the start of a synonym. At most one
-       digit per synonym is allowed.
-It's possible to use emoji codes as search synonyms, e.g. U+1F6B0 for potable water.
+
+- `|`   - used to separate synonyms.
+- `1`-`9` - a digit in front of a synonym indicate the number of characters that need to be typed in a search query to make this synonym appear in the list of suggestions. It is Located immediately at the start of a synonym. At most one digit per synonym is allowed.
+ 
+It's also possible to use emoji codes as search synonyms, e.g. U+1F6B0 for potable water.
+
+#### Example
+
+Look at the following category string: 
+
+`"shop-mall|@category_shopping|@shop": "3Mall|shopping arcade`
+
+This string indicates that `shop=mall` will be found after typing `Mal` (thanks to `3Mall`) as well as by typing "shopping arcade". Furthermore, the `@category_shopping` and `@shop` items in the key declaration indicate that translations from these two categories will also be used to match. 
+
+For example, if `category_shopping` looks like this `"@category_shopping": "4Shopping|shops"`, then `shoppi` will also find `shop=mall`. For this reason, translations that are already available in re-used categories do not have to be repeated. 
+
+#### Language specific advice for synonyms
 
 For all languages with nominative and gentive cases (e.g. Slavic languagues like Russian,
 Ukrainian, Belarus, Serbian), state _short_ nouns in nominative and genitive case, e.g. `Вино|вина`,
