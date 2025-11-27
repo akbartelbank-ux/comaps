@@ -38,7 +38,7 @@ Android and iOS share most of the strings. Codeberg Translate automatically sync
 
 ### Categories strings
 
-Search categories synonyms/aliases usually should **not** just be direct translations from English, but rather adaptations as some specific terms could be used in your language to search for a certain feature and they might not have English equivalents. Instead, think about "what would you type in the search box in <language> to find such for example a `shop=kiosk`?" (As a concrete example, in regional German dialects, some types of corner/convenience stores or kiosks are called "Spätis". This has no direct translation into English, but would be a relevant search term when looking for `shop=kiosk`).
+Search categories synonyms/aliases usually should **not** just be direct translations from English, but rather adaptations as some specific terms could be used in your language to search for a certain feature and they might not have English equivalents. It's just a matter of "what would you type in the search in <language> to find shop=mall?" (As a concrete example, in regional German dialects, some types of corner/convenience stores or kiosks are called "Spätis". This has no direct translation into English, but would be a relevant search term when looking for `shop=kiosk`).
 
 Some translations are borrowed from a common category (indicated by the use of a `@` in the key). Please do not duplicate translations that are already inherited from a parent.
 
@@ -55,9 +55,9 @@ Look at the following category string:
 
 `"shop-mall|@category_shopping|@shop": "3Mall|shopping arcade`
 
-This string indicates that `shop=mall` will be found after typing `Mal` (thanks to `3Mall`) as well as by typing "shopping arcade". Furthermore, the `@category_shopping` and `@shop` items in the key declaration indicate that translations from these two categories will also be used to match. 
+This string indicates that `shop=mall` will be suggested after typing `Mal` (thanks to `3Mall`) as well as by typing "shopping arcade". Furthermore, the `@category_shopping` and `@shop` items in the key declaration indicate that translations from these two categories will also be used to generate the corresponding category suggestions.
 
-For example, if `category_shopping` looks like this `"@category_shopping": "4Shopping|shops"`, then `shopp` will also suggest the `shop=mall` as it's a partial match after 4 characters. For this reason, translations that are already available in re-used categories do not have to be repeated. 
+For example, if `category_shopping` looks like this `"@category_shopping": "4Shopping|shops"`, then searching `shopp` will also suggest the "Shopping" category as it's a partial match after 4 characters. For this reason, translations that are already available in re-used categories do not have to be repeated. 
 
 #### Language specific advice for synonyms
 
