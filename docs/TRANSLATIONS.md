@@ -58,7 +58,7 @@ Look at the following category string:
 Here, `4Furniture` indicates that `Furniture` will be suggested after the user types `furn` and beyond.
 Furthermore, `@shop` in the key declaration indicate that translations from the `@shop` category will also be used to search for `shop=furniture` POIs. For this reason, translations that are already available in the categories keys do not have to be repeated.
 
-#### Misprints matching
+#### Typo matching
 
 For all languages with nominative and gentive cases (e.g. Slavic languagues like Russian,
 Ukrainian, Belarus, Serbian), state _short_ nouns in nominative and genitive case, e.g. `Вино|вина`,
