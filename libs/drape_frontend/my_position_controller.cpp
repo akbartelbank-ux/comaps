@@ -24,8 +24,7 @@ namespace df
 namespace
 {
 int constexpr kPositionRoutingOffsetY = 104;
-// Speed threshold to switch to GPS bearing. Use compass for slow walking only.
-double constexpr kMinSpeedThresholdMps = 0.7;  // 2.5 km/h
+double constexpr kMinSpeedThresholdMps = 2.8;  // 10 km/h
 double constexpr kGpsBearingLifetimeSec = 5.0;
 double constexpr kMaxTimeInBackgroundSec = 60.0 * 60 * 30;  // 30 hours before starting detecting position again
 double constexpr kMaxNotFollowRoutingTimeSec = 20.0;
