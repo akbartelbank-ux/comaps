@@ -11,9 +11,6 @@
 /huawei-appgallery.json
 /agconnect-services.json
 
-# ignore custom private key file
-/secure.properties
-
 # ignore flags symlinks
 /src/main/res/drawable-xhdpi/??.png
 /src/main/res/drawable-xhdpi/do_hack.png
