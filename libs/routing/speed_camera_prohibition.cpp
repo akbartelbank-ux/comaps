@@ -16,12 +16,11 @@ CountrySetT kSpeedCamerasProhibitedCountries = {
     "Switzerland",
     "Turkey",
     "Bosnia and Herzegovina",
+    "France",
 };
 
 // List of country names where an end user should be warned about speed cameras.
-CountrySetT kSpeedCamerasPartlyProhibitedCountries = {
-    "France",
-};
+CountrySetT kSpeedCamerasPartlyProhibitedCountries = {};
 
 bool IsMwmContained(platform::CountryFile const & mwm, CountrySetT const & countryList)
 {
