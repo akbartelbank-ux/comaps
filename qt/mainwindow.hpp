@@ -42,6 +42,7 @@ class MainWindow
   QPushButton * m_downloadButton = nullptr;
   QPushButton * m_retryButton = nullptr;
   QLabel * m_downloadingStatusLabel = nullptr;
+  QLabel * m_zoomLabel = nullptr;
 
   storage::CountryId m_lastCountry;
 

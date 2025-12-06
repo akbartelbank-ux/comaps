@@ -64,6 +64,8 @@ public slots:
 public:
   Q_SIGNAL void BeforeEngineCreation();
 
+  Q_SIGNAL void ZoomLevelChanged(int level);
+
 protected:
   enum class SliderState
   {

@@ -267,6 +267,7 @@ void MapWidget::UpdateScaleControl()
   if (!m_slider || m_sliderState == SliderState::Pressed)
     return;
   m_slider->SetPosWithBlockedSignals(m_framework.GetDrawScale());
+  emit ZoomLevelChanged(m_framework.GetDrawScale());
 }
 
 void MapWidget::Build()

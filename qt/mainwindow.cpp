@@ -131,6 +131,11 @@ MainWindow::MainWindow(Framework & framework, std::unique_ptr<ScreenshotParams> 
     setFixedSize(width, height + statusBar()->height());
   }
 
+  m_zoomLabel = new QLabel(this);
+  statusBar()->addPermanentWidget(m_zoomLabel);
+  connect(m_pDrawWidget, &DrawWidget::ZoomLevelChanged,
+          [this](int level) { m_zoomLabel->setText(QString("Zoom level: Z%1").arg(level)); });
+
   connect(m_pDrawWidget, SIGNAL(BeforeEngineCreation()), this, SLOT(OnBeforeEngineCreation()));
 
   CreateCountryStatusControls();
