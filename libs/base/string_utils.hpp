@@ -546,6 +546,21 @@ bool ToInteger(char const * start, T & result, int base = 10)
 [[nodiscard]] bool to_double(char const * s, double & d);
 [[nodiscard]] bool is_finite(double d);
 
+[[nodiscard]] inline bool to_bool(std::string const & s, bool & b)
+{
+  if (s == "true" || s == "1" || s == "yes" || s == "on")
+  {
+    b = true;
+    return true;
+  }
+  else if (s == "false" || s == "0" || s == "no" || s == "off")
+  {
+    b = false;
+    return true;
+  }
+  return false;
+}
+
 [[nodiscard]] inline bool to_int(std::string const & s, int & i, int base = 10)
 {
   return to_int(s.c_str(), i, base);
