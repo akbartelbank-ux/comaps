@@ -213,40 +213,44 @@ if (BUILD_DESIGNER)
     COMMAND cp -f ${OMIM_ROOT}/3party/protobuf/protobuf-3.3.0-py2.7.egg ${RESOURCES_FOLDER}/kothic/
   )
 
-  # Generate DMG
-  install(DIRECTORY ${DATA_DIR}/styles DESTINATION .)
-  set(BUNDLES
-    ${CMAKE_BINARY_DIR}/generator_tool.app
-    ${CMAKE_BINARY_DIR}/skin_generator_tool.app
-    ${CMAKE_BINARY_DIR}/style_tests.app
-  )
-  install(CODE "
-    foreach(BUNDLE ${BUNDLE_FOLDER} ${BUNDLES})
-      execute_process(
-        COMMAND \"${QT_PATH}/bin/macdeployqt\" \"\${BUNDLE}\"
-      )
-    endforeach()
-    foreach(BUNDLE ${BUNDLES})
-      execute_process(
-        COMMAND cp -rf \"\${BUNDLE}\" \"${RESOURCES_FOLDER}\"
-      )
-    endforeach()
-  ")
-  install(TARGETS ${PROJECT_NAME} DESTINATION .)
-
-  set(CPACK_GENERATOR DragNDrop)
-  set(CPACK_DMG_FORMAT UDZO)
-  set(CPACK_DMG_VOLUME_NAME ${BUNDLE_NAME})
-  set(CPACK_PACKAGE_ICON ${PROJECT_SOURCE_DIR}/res/mac/designer.icns)
-  include(CPack)
+  if (PLATFORM_MAC)
+    # Generate DMG
+    install(DIRECTORY ${DATA_DIR}/styles DESTINATION .)
+    set(BUNDLES
+      ${CMAKE_BINARY_DIR}/generator_tool.app
+      ${CMAKE_BINARY_DIR}/skin_generator_tool.app
+      ${CMAKE_BINARY_DIR}/style_tests.app
+    )
+    install(CODE "
+      foreach(BUNDLE ${BUNDLE_FOLDER} ${BUNDLES})
+        execute_process(
+          COMMAND \"${QT_PATH}/bin/macdeployqt\" \"\${BUNDLE}\"
+        )
+      endforeach()
+      foreach(BUNDLE ${BUNDLES})
+        execute_process(
+          COMMAND cp -rf \"\${BUNDLE}\" \"${RESOURCES_FOLDER}\"
+        )
+      endforeach()
+    ")
+    install(TARGETS ${PROJECT_NAME} DESTINATION .)
+  
+    set(CPACK_GENERATOR DragNDrop)
+    set(CPACK_DMG_FORMAT UDZO)
+    set(CPACK_DMG_VOLUME_NAME ${BUNDLE_NAME})
+    set(CPACK_PACKAGE_ICON ${PROJECT_SOURCE_DIR}/res/mac/designer.icns)
+    include(CPack)
+  endif()
 elseif (BUILD_STANDALONE)
-  add_custom_command(TARGET desktop POST_BUILD
-    COMMAND "${QT_PATH}/bin/macdeployqt" ${BUNDLE_FOLDER}
-    COMMAND ${Python3_EXECUTABLE} "${OMIM_ROOT}/tools/macdeployqtfix/macdeployqtfix.py" -q -nl ${BUNDLE_FOLDER}/Contents/MacOS/${BUNDLE_NAME} ${QT_PATH}
-    COMMAND echo "Fixing Qt dependencies finished."
-    VERBATIM
-    COMMENT "Fixing Qt dependencies for standalone desktop app"
-  )
+  if (PLATFORM_MAC)
+    add_custom_command(TARGET desktop POST_BUILD
+      COMMAND "${QT_PATH}/bin/macdeployqt" ${BUNDLE_FOLDER}
+      COMMAND ${Python3_EXECUTABLE} "${OMIM_ROOT}/tools/macdeployqtfix/macdeployqtfix.py" -q -nl ${BUNDLE_FOLDER}/Contents/MacOS/${BUNDLE_NAME} ${QT_PATH}
+      COMMAND echo "Fixing Qt dependencies finished."
+      VERBATIM
+      COMMENT "Fixing Qt dependencies for standalone desktop app"
+    )
+  endif()
 endif()
 
 add_subdirectory(qt_common)
