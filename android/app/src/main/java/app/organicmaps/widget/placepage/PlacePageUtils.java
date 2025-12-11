@@ -105,4 +105,12 @@ public class PlacePageUtils
     });
     popup.show();
   }
+
+    public static String buildPanoramaxURL(double lat, double lon)
+    {
+        final String panoramaxURL = "https://api.panoramax.xyz/?map=";
+        final String levelZoom = "16";
+        final String quality_score = "&pic_score=ABC";
+        return panoramaxURL +  levelZoom + "/" + lat + "/" + lon + quality_score;
+    }
 }

@@ -4,6 +4,7 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 import static app.organicmaps.sdk.util.Utils.getLocalizedFeatureType;
 import static app.organicmaps.sdk.util.Utils.getTagValueLocalized;
+import static app.organicmaps.widget.placepage.PlacePageUtils.buildPanoramaxURL;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -290,6 +291,9 @@ public class PlacePageView extends Fragment
     openIn.setOnClickListener(this);
     openIn.setOnLongClickListener(this);
     openIn.setVisibility(VISIBLE);
+    LinearLayout openPhotoViewer = mFrame.findViewById(R.id.ll__place_open_phviewer);
+    openPhotoViewer.setOnClickListener(this);
+    openPhotoViewer.setVisibility(VISIBLE);
     mTvLatlon = mFrame.findViewById(R.id.tv__place_latlon);
     mWifi = mFrame.findViewById(R.id.ll__place_wifi);
     mTvWiFi = mFrame.findViewById(R.id.tv__place_wifi);
@@ -1005,6 +1009,8 @@ public class PlacePageView extends Fragment
                                                    mMapObject.getName());
       Utils.openUri(requireContext(), Uri.parse(uri), R.string.uri_open_location_failed);
     }
+    else if (id == R.id.ll__place_open_phviewer)
+        Utils.openUrl(requireContext(), buildPanoramaxURL(mMapObject.getLat(),mMapObject.getLon()));
     else if (id == R.id.direction_frame)
       showBigDirection();
     else if (id == R.id.item_icon)
@@ -1051,6 +1057,10 @@ public class PlacePageView extends Fragment
       final String uri = Framework.nativeGetGeoUri(mMapObject.getLat(), mMapObject.getLon(), mMapObject.getScale(),
                                                    mMapObject.getName());
       PlacePageUtils.copyToClipboard(requireContext(), mFrame, uri);
+    }
+    else if (id == R.id.ll__place_open_phviewer)
+    {
+        PlacePageUtils.copyToClipboard(requireContext(),mFrame, buildPanoramaxURL(mMapObject.getLat(),mMapObject.getLon()));
     }
     else if (id == R.id.ll__place_operator)
       items.add(mTvOperator.getText().toString());

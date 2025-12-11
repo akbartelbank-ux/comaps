@@ -71,6 +71,8 @@
     <include layout="@layout/place_page_latlon"/>
 
     <include layout="@layout/place_page_open_in"/>
+
+    <include layout="@layout/place_page_open_photoviewer" />
   </LinearLayout>
 
   <include
