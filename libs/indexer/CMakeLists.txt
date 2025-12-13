@@ -95,8 +95,8 @@ set(SRC
   interval_index_builder.hpp
   isolines_info.cpp
   isolines_info.hpp
-  localized_types_holder.hpp
-  localized_types_holder.cpp
+
+
   localized_types_map.cpp
   map_object.cpp
   map_object.hpp
