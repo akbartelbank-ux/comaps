@@ -1,12 +1,16 @@
 #include <ctime>
 #include "platform/localization.hpp"
-#include "indexer/localized_types_holder.hpp"
+#include "indexer/localized_types_map.cpp"
 
 namespace platform
 {
 std::string GetLocalizedTypeName(std::string const & type)
 {
-  std::string localizedName = LocalizedTypesHolder::Instance().GetLocalizedTypeName(type);
+  auto key = "type." + type;
+  std::replace(key.begin(), key.end(), '-', '.');
+  std::replace(key.begin(), key.end(), ':', '_');
+  auto const it = g_type2localizedType.find(key);
+  std::string localizedName = (it != g_type2localizedType.end()) ? it->second : std::string();
   return localizedName.empty() ? type : localizedName;
 }
 

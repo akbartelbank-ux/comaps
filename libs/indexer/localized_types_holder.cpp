@@ -1,9 +1,9 @@
 #include "localized_types_holder.hpp"
 #include "indexer/search_string_utils.hpp"
+#include "localized_types_map.cpp"
 
 LocalizedTypesHolder::LocalizedTypesHolder()
 {
-  InitializeMap();
 }
 
 LocalizedTypesHolder & LocalizedTypesHolder::Instance()
