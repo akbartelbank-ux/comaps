@@ -51,7 +51,7 @@ def convert_to_localized_types_cpp(input_file, output_file):
 
     with open(output_file, 'w', encoding='utf-8') as f:
         f.write('#pragma once\n\n')
-        f.write('#include <istream>\n')
+        f.write('#include <string>\n')
         f.write('#include <unordered_map>\n\n')
         f.write('// This file is generated automatically. Do not edit.\n')
         f.write('// See: tools/python/generate_desktop_ui_strings.py\n')
