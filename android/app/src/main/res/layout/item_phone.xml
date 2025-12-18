@@ -7,7 +7,8 @@
     android:background="?clickableBackground"
     android:layout_marginTop="@dimen/margin_half"
     android:paddingStart="@dimen/margin_half_plus"
-    android:paddingEnd="@dimen/margin_half_plus">
+    android:paddingEnd="@dimen/margin_half_plus"
+    android:animateLayoutChanges="true">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/phone_icon"

@@ -5,7 +5,8 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   style="@style/MwmWidget.M3.Editor.CardView"
   android:layout_marginBottom="@dimen/margin_half"
-  android:layout_marginTop="@dimen/margin_half">
+  android:layout_marginTop="@dimen/margin_half"
+  android:animateLayoutChanges="true">
 
   <LinearLayout
     android:layout_width="match_parent"
