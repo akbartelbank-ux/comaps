@@ -5,7 +5,7 @@
               android:orientation="vertical">
 
   <include
-      layout="@layout/toolbar_default"/>
+      layout="@layout/mtoolbar_default"/>
 
   <FrameLayout
       android:id="@+id/fragment_container"

@@ -8,24 +8,15 @@
 
   <com.google.android.material.appbar.MaterialToolbar
     android:id="@+id/toolbar_point_chooser"
-    style="@style/MwmWidget.ToolbarStyle"
+    style="@style/MwmWidget.M3.ToolbarStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="end|center_vertical"
-    android:theme="@style/MwmWidget.ToolbarTheme"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent">
-
-      <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/margin_half"
-        android:text="@string/editor_add_select_location"
-        android:textAppearance="@style/MwmTextAppearance.Toolbar.Title"/>
-    </com.google.android.material.appbar.MaterialToolbar>
-
+    app:layout_constraintTop_toTopOf="parent"
+    app:title="@string/editor_add_select_location"
+    app:titleMargin="@dimen/margin_half"/>
   <com.google.android.material.textview.MaterialTextView
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
