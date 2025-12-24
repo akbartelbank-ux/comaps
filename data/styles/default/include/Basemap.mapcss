@@ -442,7 +442,6 @@ area|z16-[railway=platform],
 
 area|z13-[landuse=industrial],
 area|z13-[man_made=works],
-area|z13-[landuse=landfill],
 area|z13-[amenity=waste_transfer_station],
 area|z13-[landuse=railway],
 area|z13-[landuse=quarry],
@@ -450,6 +449,9 @@ area|z13-[power=plant],
 area|z13-[power=substation],
 area|z13-[power=generator],
 {fill-opacity: 1; fill-color: @industrial;}
+
+area|z13-[landuse=landfill],
+{fill-opacity: 1; fill-color: @landfill;}
 
 area|z13-[landuse=construction],
 {fill-opacity: 1; fill-color: @construction_area;}

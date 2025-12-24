@@ -97,7 +97,6 @@
 
 @protected_nature: #191D0B;
 
-
 /* 4.LANDUSE */
 /*4.1 Main landuse*/
 
@@ -107,6 +106,7 @@
 @university: #1D1A16;
 @hospital: #1E1A19;
 @industrial: #1C1C1C;
+@landfill: #35230c;
 @construction_area: #1C1C1C;
 @sport0: #31302A;
 @sport1: #2E2E27;
