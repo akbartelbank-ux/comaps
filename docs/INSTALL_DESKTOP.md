@@ -90,7 +90,7 @@ sudo dnf install -y \
     libXinerama-devel \
     libXcursor-devel \
     libXi-devel
-sudo pip3 install "protobuf<3.21" --break-system-packages
+pip3 install "protobuf<3.21" --break-system-packages
 ```
 
 #### Alpine
