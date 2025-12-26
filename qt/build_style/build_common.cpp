@@ -17,11 +17,7 @@
 
 QString ExecProcess(QString const & program, std::initializer_list<QString> args, QProcessEnvironment const * env)
 {
-  // Quote all arguments.
   QStringList qargs(args);
-  for (auto i = qargs.begin(); i != qargs.end(); ++i)
-    *i = "\"" + *i + "\"";
-
   QProcess p;
   if (nullptr != env)
     p.setProcessEnvironment(*env);
