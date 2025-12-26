@@ -141,7 +141,7 @@ void BuildSkinImpl(QString const & styleDir, QString const & suffix, int size, b
     throw std::runtime_error("Output directory is not clear");
 
   // Create output skin directory
-  if (!QDir().mkdir(outputDir))
+  if (!QDir().mkpath(outputDir))
     throw std::runtime_error("Cannot create output skin directory");
 
   // Create symbolic link for symbols/png
