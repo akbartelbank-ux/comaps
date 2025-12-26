@@ -15,7 +15,7 @@
 
 namespace build_style
 {
-void BuildDrawingRulesImpl(QString const & mapcssFile, QString const & outputDir)
+void BuildDrawingRulesImpl(QString const & mapcssFile, QString const & outputDir, QString const & prioDir)
 {
   QString const outputTemplate = JoinPathQt({outputDir, "drules_proto_design"});
   QString const outputFile = outputTemplate + ".bin";
@@ -36,6 +36,8 @@ void BuildDrawingRulesImpl(QString const & mapcssFile, QString const & outputDir
                         mapcssFile,
                         "-o",
                         outputTemplate,
+                        "-p",
+                        prioDir,
                         "-x",
                         "True",
                     },
@@ -46,11 +48,11 @@ void BuildDrawingRulesImpl(QString const & mapcssFile, QString const & outputDir
     throw std::runtime_error("Drawing rules file has zero size");
 }
 
-void BuildDrawingRules(QString const & mapcssFile, QString const & outputDir)
+void BuildDrawingRules(QString const & mapcssFile, QString const & outputDir, QString const & prioDir)
 {
   CopyFromResources("mapcss-mapping.csv", outputDir);
   CopyFromResources("mapcss-dynamic.txt", outputDir);
-  BuildDrawingRulesImpl(mapcssFile, outputDir);
+  BuildDrawingRulesImpl(mapcssFile, outputDir, prioDir);
 }
 
 void ApplyDrawingRules(QString const & outputDir)
