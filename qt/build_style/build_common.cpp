@@ -3,6 +3,7 @@
 #include "platform/platform.hpp"
 
 #include "base/file_name_utils.hpp"
+#include "base/logging.hpp"
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDir>
@@ -39,8 +40,9 @@ QString ExecProcess(QString const & program, std::initializer_list<QString> args
   }
   if (!error.isEmpty())
   {
-    QString const msg = "STDERR with a zero exit code:\n" + program + " " + qargs.join(" ");
-    throw std::runtime_error(msg.toStdString());
+    QString msg = "STDERR with a zero exit code:\n" + program + " " + qargs.join(" ");
+    msg += "\nSTDERR:\n" + error;
+    LOG(LINFO, (msg.toStdString()));
   }
   return output;
 }
