@@ -358,9 +358,15 @@ extension CarPlayRouter: RoutingManagerListener {
     })
 
     let tts = MWMTextToSpeech.tts()!
-    if manager.isOnRoute && tts.active {
+    if manager.isOnRoute {
       tts.playTurnNotifications(notifications)
-      tts.playWarningSound()
     }
+  }
+    
+  func didGenerateSpeedCameraWarning(_ warning: String?) {
+    guard let warning = warning else { return }
+
+    let tts = MWMTextToSpeech.tts()!
+    tts.enqueue(warning, chime:Bundle.main.url(forResource: "alert_speed_camera", withExtension: "m4a"))
   }
 }

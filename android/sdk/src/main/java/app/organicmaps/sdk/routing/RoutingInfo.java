@@ -34,13 +34,11 @@ public final class RoutingInfo
   // If no info about speed limit then speedLimitMps < 0.
   public final double speedLimitMps;
   private final boolean speedCamLimitExceeded;
-  private final boolean shouldPlayWarningSignal;
 
   private RoutingInfo(Distance distToTarget, Distance distToTurn, String currentStreet, String nextStreet,
                       String nextNextStreet, double completionPercent, int vehicleTurnOrdinal,
                       int vehicleNextTurnOrdinal, int pedestrianTurnOrdinal, int exitNum, int totalTime,
-                      @Nullable LaneInfo[] lanes, double speedLimitMps, boolean speedLimitExceeded,
-                      boolean shouldPlayWarningSignal)
+                      @Nullable LaneInfo[] lanes, double speedLimitMps, boolean speedLimitExceeded)
   {
     this.distToTarget = distToTarget;
     this.distToTurn = distToTurn;
@@ -56,7 +54,6 @@ public final class RoutingInfo
     this.pedestrianTurnDirection = PedestrianTurnDirection.values()[pedestrianTurnOrdinal];
     this.speedLimitMps = speedLimitMps;
     this.speedCamLimitExceeded = speedLimitExceeded;
-    this.shouldPlayWarningSignal = shouldPlayWarningSignal;
   }
 
   public boolean isSpeedCamLimitExceeded()
@@ -64,8 +61,4 @@ public final class RoutingInfo
     return speedCamLimitExceeded;
   }
 
-  public boolean shouldPlayWarningSignal()
-  {
-    return shouldPlayWarningSignal;
-  }
 }

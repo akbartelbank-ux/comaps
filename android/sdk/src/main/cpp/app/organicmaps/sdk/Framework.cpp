@@ -1217,6 +1217,18 @@ JNIEXPORT jobjectArray JNICALL Java_app_organicmaps_sdk_Framework_nativeGenerate
   return jni::ToJavaStringArray(env, notifications);
 }
 
+JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeGenerateSpeedCameraWarning(JNIEnv * env, jclass)
+{
+    ::Framework * fr = frm();
+    if (!fr->GetRoutingManager().IsRoutingActive())
+        return nullptr;
+
+    if (auto warning = fr->GetRoutingManager().GetSpeedCamManager().GenerateVoiceWarning())
+        return jni::ToJavaString(env, *warning);
+
+    return nullptr;
+}
+
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetSpeedCamManagerMode(JNIEnv * env, jclass, jint mode)
 {
   frm()->GetRoutingManager().GetSpeedCamManager().SetMode(static_cast<routing::SpeedCameraManagerMode>(mode));

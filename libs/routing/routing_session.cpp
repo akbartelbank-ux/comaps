@@ -510,8 +510,6 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
 
     m_turnNotificationsMgr.GenerateTurnNotifications(turns, notifications, nextStreetInfo);
   }
-
-  m_speedCameraManager.GenerateNotifications(notifications);
 }
 
 void RoutingSession::AssignRoute(std::shared_ptr<Route> const & route, RouterResultCode e)

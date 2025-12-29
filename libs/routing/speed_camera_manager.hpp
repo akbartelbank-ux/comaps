@@ -2,13 +2,11 @@
 
 #include "routing/route.hpp"
 #include "routing/routing_callbacks.hpp"
-#include "routing/routing_helpers.hpp"
 #include "routing/speed_camera.hpp"
 #include "routing/turns_notification_manager.hpp"
 
 #include "platform/location.hpp"
 
-#include "base/assert.hpp"
 #include "base/thread_checker.hpp"
 
 #include <cstdint>
@@ -16,7 +14,6 @@
 #include <queue>
 #include <string>
 #include <utility>
-#include <vector>
 
 namespace routing
 {
@@ -52,11 +49,7 @@ public:
   {
     // Influence zone of camera, set by |kInfluenceZoneMeters|.
     ImpactZone,
-    // The zone, starting in the |kBeepSignalTime| seconds before ImpactZone and ending at the
-    // beginning of ImpactZone.
-    BeepSignalZone,
-    // The zone where we could use voice notifications. It doesn't have the beginning
-    // and end at the beginning of BeepSignalZone.
+    // The zone where we could use voice notifications.
     VoiceNotificationZone
   };
 
@@ -71,10 +64,8 @@ public:
   void OnLocationPositionChanged(location::GpsInfo const & info);
 
   // See comments in |enum class Interval|
-  /// \brief |GenerateNotifications| about |Interval::VoiceNotificationZone|.
-  void GenerateNotifications(std::vector<std::string> & notifications);
-  /// \brief |ShouldPlayBeepSignal| about |Interval::BeepSignalZone|.
-  bool ShouldPlayBeepSignal();
+  /// \brief |GenerateVoiceWarning| about |Interval::VoiceNotificationZone|.
+  std::optional<std::string> GenerateVoiceWarning();
 
   void ResetNotifications();
   void Reset();
@@ -115,14 +106,9 @@ private:
   static double constexpr kDistanceEpsilonMeters = 10.0;
   static double constexpr kDistToReduceSpeedBeforeUnknownCameraM = 150.0;
   static double constexpr kInfluenceZoneMeters = 450.0;  // Influence zone of speed camera.
-  // With this constant we calculate the distance for beep signal.
-  // If beep signal happend, it must be before |kBeepSignalTime| seconds
-  // of entering to the camera influence zone - |kInfluenceZoneMeters|.
-  static double constexpr kBeepSignalTime = 2.0;
 
-  // Number of notifications for different types.
+  // Number of notifications
   static uint32_t constexpr kVoiceNotificationNumber = 1;
-  static uint32_t constexpr kBeepSignalNumber = 1;
 
   void FindCamerasOnRouteAndCache(double passedDistanceMeters);
 
@@ -140,12 +126,10 @@ private:
   void SendNotificationStat(double passedDistanceMeters, double speedMpS, SpeedCameraOnRoute const & camera);
   void SendEnterZoneStat(double distToCameraMeters, double speedMpS, SpeedCameraOnRoute const & camera);
 
-  bool BeepSignalAvailable() const { return m_makeBeepSignal && m_beepSignalCounter < kBeepSignalNumber; }
   bool VoiceSignalAvailable() const { return m_makeVoiceSignal && m_voiceSignalCounter < kVoiceNotificationNumber; }
 
 private:
   SpeedCameraOnRoute m_closestCamera;
-  uint32_t m_beepSignalCounter;
   uint32_t m_voiceSignalCounter;
 
   // Equals true, after the first time user appear in |Interval::ImpactZone|.
@@ -153,7 +137,6 @@ private:
   bool m_hasEnteredTheZone;
 
   // Flag of doing sound notification about camera on a way.
-  bool m_makeBeepSignal;
   bool m_makeVoiceSignal;
 
   // Flag if we exceed speed limit now.

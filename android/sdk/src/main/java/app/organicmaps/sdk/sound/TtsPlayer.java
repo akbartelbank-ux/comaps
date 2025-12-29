@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.database.ContentObserver;
 import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,6 +16,7 @@ import android.text.TextUtils;
 import android.util.Pair;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RawRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.ConfigurationCompat;
 import androidx.core.os.LocaleListCompat;
@@ -25,9 +27,14 @@ import app.organicmaps.sdk.util.Config;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.util.log.Logger;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
+import java.util.Queue;
 import java.util.Set;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * {@code TtsPlayer} class manages available TTS voice languages.
@@ -84,6 +91,9 @@ public enum TtsPlayer
   private boolean mUnavailable;
 
   private LocaleListCompat mInstalledSystemLocales;
+
+  private Queue<TtsMessage> mMessageQueue;
+  private final AtomicBoolean mIsPlaying = new AtomicBoolean(false);
 
   TtsPlayer() {}
 
@@ -195,6 +205,7 @@ public enum TtsPlayer
   public void initialize(@NonNull Context context)
   {
     mContext = context;
+    mMessageQueue = new ConcurrentLinkedQueue<>();
 
     if (mTts != null || mInitializing || mUnavailable)
       return;
@@ -228,6 +239,8 @@ public enum TtsPlayer
         public void onDone(String utteranceId)
         {
           AudioManagerCompat.abandonAudioFocusRequest(mAudioManager, mAudioFocusRequest);
+          mIsPlaying.set(false);
+          processNextMessage();
         }
 
         @Override
@@ -235,12 +248,14 @@ public enum TtsPlayer
         public void onError(String utteranceId)
         {
           AudioManagerCompat.abandonAudioFocusRequest(mAudioManager, mAudioFocusRequest);
+          mIsPlaying.set(false);
+          processNextMessage();
         }
 
         @Override
         public void onError(String utteranceId, int errorCode)
         {
-          AudioManagerCompat.abandonAudioFocusRequest(mAudioManager, mAudioFocusRequest);
+          onError(utteranceId);
         }
       });
       mAudioManager = ContextCompat.getSystemService(context, AudioManager.class);
@@ -293,15 +308,48 @@ public enum TtsPlayer
     return locale != null ? locale.getDisplayName(locale) : null;
   }
 
-  public void speak(String textToSpeak)
+  public void enqueue(String message)
+  {
+    enqueue(new TtsMessage(message));
+  }
+
+  public void enqueue(TtsMessage ttsMessage)
+  {
+    mMessageQueue.add(ttsMessage);
+    processNextMessage();
+  }
+
+  public void processNextMessage()
+  {
+    if (!mIsPlaying.compareAndSet(false, true))
+      return;
+
+    final TtsMessage next = mMessageQueue.poll();
+    if (next == null)
+    {
+      mIsPlaying.set(false);
+      return;
+    }
+
+    final boolean isMusicActive = mAudioManager.isMusicActive();
+    AudioManagerCompat.requestAudioFocus(mAudioManager, mAudioFocusRequest);
+    final long initialDelay = isMusicActive ? TTS_SPEAK_DELAY_MILLIS : 0;
+
+    if (next.chime() == null) {
+      delayHandler.postDelayed(() -> speak(next.message()), initialDelay);
+    } else {
+      MediaPlayer player = MediaPlayer.create(mContext, next.chime());
+      player.setOnCompletionListener(mp -> speak(next.message()));
+      player.start();
+    }
+  }
+
+  private void speak(String textToSpeak)
   {
     if (Config.TTS.isEnabled())
       try
       {
-        final boolean isMusicActive = mAudioManager.isMusicActive();
-        AudioManagerCompat.requestAudioFocus(mAudioManager, mAudioFocusRequest);
-        final long delay = isMusicActive ? TTS_SPEAK_DELAY_MILLIS : 0;
-        delayHandler.postDelayed(() -> mTts.speak(textToSpeak, TextToSpeech.QUEUE_ADD, mParams, textToSpeak), delay);
+        mTts.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, mParams, textToSpeak);
       }
       catch (IllegalArgumentException e)
       {
@@ -313,7 +361,7 @@ public enum TtsPlayer
   {
     if (isReady())
       for (String textToSpeak : turnNotifications)
-        speak(textToSpeak);
+        enqueue(new TtsMessage(textToSpeak));
   }
 
   public void stop()
@@ -322,7 +370,9 @@ public enum TtsPlayer
       try
       {
         AudioManagerCompat.abandonAudioFocusRequest(mAudioManager, mAudioFocusRequest);
+        mMessageQueue.clear();
         mTts.stop();
+        mIsPlaying.set(false);
       }
       catch (IllegalArgumentException e)
       {
@@ -456,4 +506,19 @@ public enum TtsPlayer
   private native static String nativeGetTurnNotificationsLocale();
   @NonNull
   private native static List<Pair<String, String>> nativeGetSupportedLanguages();
+
+  public record TtsMessage(String message, @Nullable Integer chime) {
+    public TtsMessage(String message) {
+        this(message, null);
+    }
+
+    public TtsMessage(String message, @RawRes int chime) {
+      this(message, Integer.valueOf(chime));
+    }
+
+    public TtsMessage(String message, Integer chime) {
+      this.message = message;
+      this.chime = chime;
+    }
+  }
 }

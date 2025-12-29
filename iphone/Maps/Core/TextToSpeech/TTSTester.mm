@@ -25,7 +25,7 @@ int testStringIndex;
     testStringsLanguage = currentTTSLanguage;
   }
   
-  [[MWMTextToSpeech tts] play:testStrings[testStringIndex]];
+  [[MWMTextToSpeech tts] enqueue:testStrings[testStringIndex]];
   
   if (++testStringIndex >= testStrings.count)
     testStringIndex = 0;

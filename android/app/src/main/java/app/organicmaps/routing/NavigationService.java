@@ -297,8 +297,9 @@ public class NavigationService extends Service implements LocationListener
     if (routingInfo == null)
       return;
 
-    if (routingInfo.shouldPlayWarningSignal())
-      mPlayer.playback(R.raw.speed_cams_beep);
+    String speedCameraWarning;
+    if ((speedCameraWarning = Framework.nativeGenerateSpeedCameraWarning()) != null)
+      TtsPlayer.INSTANCE.enqueue(new TtsPlayer.TtsMessage(speedCameraWarning, R.raw.alert_speed_camera));
 
     // Don't spend time on updating RemoteView if notifications are not allowed.
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU

@@ -201,6 +201,13 @@ char const *kRenderAltitudeImagesQueueLabel = "mapsme.mwmrouter.renderAltitudeIm
   return [turnNotifications copy];
 }
 
++ (NSString *)speedCameraWarning {
+  if (auto warning = GetFramework().GetRoutingManager().GetSpeedCamManager().GenerateVoiceWarning())
+    return [NSString stringWithUTF8String:warning->c_str()];
+  
+  return nil;
+}
+
 + (void)removePoint:(MWMRoutePoint *)point {
   RouteMarkData pt = point.routeMarkData;
   GetFramework().GetRoutingManager().RemoveRoutePoint(pt.m_pointType, pt.m_intermediateIndex);
@@ -423,11 +430,16 @@ char const *kRenderAltitudeImagesQueueLabel = "mapsme.mwmrouter.renderAltitudeIm
 - (void)onLocationUpdate:(CLLocation *)location {
   if (![MWMRouter isRoutingActive])
     return;
+  
   auto tts = [MWMTextToSpeech tts];
   NSArray<NSString *> *turnNotifications = [MWMRouter turnNotifications];
-  if ([MWMRouter isOnRoute] && tts.active) {
+  auto warning = [MWMRouter speedCameraWarning];
+  
+  if ([MWMRouter isOnRoute]) {
     [tts playTurnNotifications:turnNotifications];
-    [tts playWarningSound];
+    
+    if (warning)
+      [tts enqueue:warning chime:[[NSBundle mainBundle] URLForResource:@"alert_speed_camera" withExtension:@"m4a"]];
   }
 
   [self updateFollowingInfo];

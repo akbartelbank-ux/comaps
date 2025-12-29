@@ -27,10 +27,6 @@ SpeedCameraManager::Interval SpeedCameraManager::GetIntervalByDistToCam(double d
   if (distanceToCameraMeters < kInfluenceZoneMeters)
     return Interval::ImpactZone;
 
-  double const beepDist = kBeepSignalTime * speedMpS;
-  if (distanceToCameraMeters < kInfluenceZoneMeters + beepDist)
-    return Interval::BeepSignalZone;
-
   return Interval::VoiceNotificationZone;
 }
 
@@ -76,53 +72,31 @@ void SpeedCameraManager::OnLocationPositionChanged(location::GpsInfo const & inf
     }
   }
 
-  if (m_closestCamera.IsValid() && SetNotificationFlags(passedDistanceMeters, info.m_speed, m_closestCamera))
-  {
-    // If some notifications available now.
-    SendNotificationStat(passedDistanceMeters, info.m_speed, m_closestCamera);
-  }
+  if (m_closestCamera.IsValid())
+    SetNotificationFlags(passedDistanceMeters, info.m_speed, m_closestCamera);
 }
 
-void SpeedCameraManager::GenerateNotifications(std::vector<std::string> & notifications)
+std::optional<std::string> SpeedCameraManager::GenerateVoiceWarning()
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
   if (!Enable())
-    return;
+    return std::nullopt;
 
   if (VoiceSignalAvailable())
   {
-    notifications.emplace_back(m_notificationManager.GenerateSpeedCameraText());
     ++m_voiceSignalCounter;
+    return m_notificationManager.GenerateSpeedCameraText();
   }
 
   m_makeVoiceSignal = false;
-}
-
-bool SpeedCameraManager::ShouldPlayBeepSignal()
-{
-  CHECK_THREAD_CHECKER(m_threadChecker, ());
-
-  if (!Enable())
-    return false;
-
-  if (BeepSignalAvailable())
-  {
-    m_makeBeepSignal = false;
-    ++m_beepSignalCounter;
-    return true;
-  }
-
-  m_makeBeepSignal = false;
-  return false;
+  return std::nullopt;
 }
 
 void SpeedCameraManager::ResetNotifications()
 {
   m_makeVoiceSignal = false;
-  m_makeBeepSignal = false;
   m_speedLimitExceeded = false;
-  m_beepSignalCounter = 0;
   m_voiceSignalCounter = 0;
   m_hasEnteredTheZone = false;
 }
@@ -258,7 +232,6 @@ bool SpeedCameraManager::SetNotificationFlags(double passedDistanceMeters, doubl
 
   auto const distToCameraMeters = camera.m_distFromBeginMeters - passedDistanceMeters;
   // We should reset signal type flags before setting one of them.
-  m_makeBeepSignal = false;
   m_makeVoiceSignal = false;
 
   Interval interval = SpeedCameraManager::GetIntervalByDistToCam(distToCameraMeters, speedMpS);
@@ -268,41 +241,9 @@ bool SpeedCameraManager::SetNotificationFlags(double passedDistanceMeters, doubl
   {
     SendEnterZoneStat(distToCameraMeters, speedMpS, camera);
 
-    if (IsSpeedHigh(distToCameraMeters, speedMpS, camera))
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    // If we did voice notification, and didn't beep signal in |BeepSignalZone|, let's do it now.
-    // Only for Auto mode.
-    if (m_voiceSignalCounter > 0 && m_beepSignalCounter == 0 && m_mode == SpeedCameraManagerMode::Auto)
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
     if (m_mode == SpeedCameraManagerMode::Always)
     {
       m_makeVoiceSignal = true;
-      return true;
-    }
-
-    return false;
-  }
-  case Interval::BeepSignalZone:
-  {
-    // If we exceeding speed limit, in |BeepSignalZone|, we should make "beep" signal.
-    if (IsSpeedHigh(distToCameraMeters, speedMpS, camera))
-    {
-      m_makeBeepSignal = true;
-      return true;
-    }
-
-    // If we did voice notification, we should do "beep" signal before |ImpactZone|.
-    if (m_voiceSignalCounter > 0)
-    {
-      m_makeBeepSignal = true;
       return true;
     }
 
@@ -350,21 +291,6 @@ bool SpeedCameraManager::IsCameraCloseEnough(double distToCameraMeters) const
   return -kInfluenceZoneMeters < distToCameraMeters && distToCameraMeters < kShowCameraDistanceM;
 }
 
-void SpeedCameraManager::SendNotificationStat(double passedDistanceMeters, double speedMpS,
-                                              SpeedCameraOnRoute const & camera)
-{
-  // Send stat about notification only when we are going to pronounce it.
-  if (!BeepSignalAvailable() && !VoiceSignalAvailable())
-    return;
-
-  auto const distToCameraMeters = camera.m_distFromBeginMeters - passedDistanceMeters;
-
-  CHECK(m_makeBeepSignal != m_makeVoiceSignal,
-        ("In each moment of time only one flag should be up.", m_makeVoiceSignal, distToCameraMeters,
-         measurement_utils::MpsToKmph(speedMpS), m_beepSignalCounter, m_voiceSignalCounter, m_hasEnteredTheZone,
-         m_speedLimitExceeded, m_firstNotCheckedSpeedCameraIndex, mercator::ToLatLon(camera.m_position)));
-}
-
 void SpeedCameraManager::SendEnterZoneStat(double distToCameraMeters, double speedMpS,
                                            SpeedCameraOnRoute const & camera)
 {
@@ -385,7 +311,6 @@ std::string DebugPrint(SpeedCameraManager::Interval interval)
 {
   switch (interval)
   {
-  case SpeedCameraManager::Interval::BeepSignalZone: return "BeepSignalZone";
   case SpeedCameraManager::Interval::VoiceNotificationZone: return "VoiceNotificationZone";
   case SpeedCameraManager::Interval::ImpactZone: return "ImpactZone";
   }

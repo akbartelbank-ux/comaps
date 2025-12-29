@@ -251,13 +251,22 @@
   NSMutableArray<NSString *> * turnNotifications = [NSMutableArray array];
   std::vector<std::string> notifications;
   auto announceStreets = [NSUserDefaults.standardUserDefaults boolForKey:@"UserDefaultsNeedToEnableStreetNamesTTS"];
+  
   self.rm.GenerateNotifications(notifications, announceStreets);
   for (auto const & text : notifications) {
     [turnNotifications addObject:@(text.c_str())];
   }
+  
+  NSString * speedCameraWarning = nil;
+  if (auto warning = self.rm.GetSpeedCamManager().GenerateVoiceWarning())
+    speedCameraWarning = [NSString stringWithUTF8String:warning->c_str()];
+  
   NSArray<id<MWMRoutingManagerListener>> * objects = self.listeners.allObjects;
   for (id<MWMRoutingManagerListener> object in objects) {
     [object didLocationUpdate:turnNotifications];
+    
+    if (speedCameraWarning)
+      [object didGenerateSpeedCameraWarning:speedCameraWarning];
   }
 }
 

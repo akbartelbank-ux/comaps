@@ -221,6 +221,9 @@ public class Framework
   @Nullable
   public static native String[] nativeGenerateNotifications(boolean announceStreets);
 
+  @Nullable
+  public static native String nativeGenerateSpeedCameraWarning();
+
   private static native void nativeSetSpeedCamManagerMode(int mode);
 
   public static native void nativeSetRoutingListener(@NonNull RoutingListener listener);

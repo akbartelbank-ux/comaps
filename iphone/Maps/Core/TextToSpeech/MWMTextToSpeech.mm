@@ -48,7 +48,7 @@ using Observer = id<MWMTextToSpeechObserver>;
 using Observers = NSHashTable<Observer>;
 }  // namespace
 
-@interface MWMTextToSpeech ()<AVSpeechSynthesizerDelegate>
+@interface MWMTextToSpeech ()<AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate>
 {
   std::vector<std::pair<std::string, std::string>> _availableLanguages;
 }
@@ -58,6 +58,9 @@ using Observers = NSHashTable<Observer>;
 @property(nonatomic) AVAudioPlayer * audioPlayer;
 
 @property(nonatomic) Observers * observers;
+
+@property(nonatomic) NSMutableArray<MWMTextToSpeechMessage *> * messageQueue;
+@property(nonatomic) BOOL isPlaying;
 
 @end
 
@@ -115,6 +118,7 @@ using Observers = NSHashTable<Observer>;
     [NSUserDefaults.standardUserDefaults registerDefaults:dictionary];
     
     self.active = YES;
+    self.messageQueue = [NSMutableArray new];
   }
   return self;
 }
@@ -286,78 +290,111 @@ using Observers = NSHashTable<Observer>;
   [ttsTester playRandomTestString];
 }
 
-
 - (void)speakOneString:(NSString *)textToSpeak {
+  if (![self isValid])
+    return;
+  
   AVSpeechUtterance * utterance = [AVSpeechUtterance speechUtteranceWithString:textToSpeak];
   utterance.voice = self.speechVoice;
   utterance.rate = AVSpeechUtteranceDefaultSpeechRate;
   [self.speechSynthesizer speakUtterance:utterance];
 }
 
-- (void)playTurnNotifications:(NSArray<NSString *> *)turnNotifications {
-  auto stopSession = ^{
-    if (self.speechSynthesizer.isSpeaking)
-      return;
-    [[AVAudioSession sharedInstance]
-          setActive:NO
-        withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
-              error:nil];
-  };
+- (void)enqueue:(NSString *)message {
+  [self enqueue:message chime:nil];
+}
 
-  if (![MWMRouter isOnRoute] || !self.active) {
-    stopSession();
+- (void)enqueue:(NSString *)message chime:(NSURL *)chime {
+  if (!self.active)
     return;
-  }
+  
+  MWMTextToSpeechMessage * item = [MWMTextToSpeechMessage new];
+  item.message = message;
+  item.chime = chime;
+  [self.messageQueue addObject:item];
+  [self processNextMessage];
+}
 
-  if (![self isValid])
-    [self createVoice:[[self class] savedLanguage]];
-
+- (void)processNextMessage {
+  if (self.isPlaying || self.messageQueue.count == 0)
+    return;
+  
+  self.isPlaying = YES;
+  
   if (![self isValid]) {
-    stopSession();
-    return;
+    [self createVoice:[[self class] savedLanguage]];
+    if (![self isValid]) {
+      self.isPlaying = NO;
+      return;
+    }
   }
+  
+  [self startAudioSession];
 
-  if (turnNotifications.count == 0) {
-    stopSession();
-    return;
+  MWMTextToSpeechMessage * item = self.messageQueue.firstObject;
+
+  if (!item.chime) {
+    [self speakOneString:item.message];
+    [self.messageQueue removeObjectAtIndex:0];
   } else {
     NSError * err = nil;
-    if (![[AVAudioSession sharedInstance] setActive:YES error:&err]) {
-      LOG(LWARNING, ("Couldn't activate audio session: ", [err localizedDescription]));
-      return;
+    self.audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:item.chime error:&err];
+    if (!self.audioPlayer) {
+        LOG(LWARNING, ("Couldn't play TTS chime: ", [err localizedDescription]));
+        [self.messageQueue removeObjectAtIndex:0];
+        self.isPlaying = NO;
+        [self processNextMessage];
+        return;
     }
-
-    for (NSString * notification in turnNotifications)
-      [self speakOneString:notification];
+    self.audioPlayer.delegate = self;
+    [self.audioPlayer play];
   }
 }
 
-- (void)playWarningSound {
-  if (!GetFramework().GetRoutingManager().GetSpeedCamManager().ShouldPlayBeepSignal())
+- (void)playTurnNotifications:(NSArray<NSString *> *)turnNotifications {
+  if (!self.active)
     return;
 
-  [self.audioPlayer play];
+  for (NSString * notification in turnNotifications)
+    [self enqueue:notification];
 }
 
-- (AVAudioPlayer *)audioPlayer {
-  if (!_audioPlayer) {
-    if (auto url = [[NSBundle mainBundle] URLForResource:@"Alert 5" withExtension:@"m4a"]) {
-      NSError * error = nil;
-      _audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:url error:&error];
-      CHECK(!error, (error.localizedDescription.UTF8String));
-    } else {
-      CHECK(false, ("Speed warning file not found"));
-    }
+- (void)stopAudioSession {
+  [[AVAudioSession sharedInstance]
+        setActive:NO
+      withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
+            error:nil];
+}
+
+- (BOOL)startAudioSession {
+  NSError * err = nil;
+  if (![[AVAudioSession sharedInstance] setActive:YES error:&err]) {
+    LOG(LWARNING, ("Couldn't activate audio session: ", [err localizedDescription]));
+    return NO;
   }
-
-  return _audioPlayer;
+  return YES;
 }
 
-- (void)play:(NSString *)text {
-  if (![self isValid])
-    [self createVoice:[[self class] savedLanguage]];
-  
-  [self speakOneString:text];
+#pragma mark - AVAudioPlayerDelegate
+
+- (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag {
+  MWMTextToSpeechMessage * item = self.messageQueue.firstObject;
+  [self speakOneString:item.message];
+  [self.messageQueue removeObjectAtIndex:0];
+}
+
+#pragma mark - AVSpeechSynthesizerDelegate
+
+- (void)speechSynthesizer:(AVSpeechSynthesizer *)synthesizer didFinishSpeechUtterance:(AVSpeechUtterance *)utterance {
+  self.isPlaying = NO;
+  [self stopAudioSession];
+  [self processNextMessage];
+}
+
+- (void)speechSynthesizer:(AVSpeechSynthesizer *)synthesizer didCancelSpeechUtterance:(AVSpeechUtterance *)utterance {
+  self.isPlaying = NO;
+  [self stopAudioSession];
+  [self processNextMessage];
 }
 
 #pragma mark - MWMNavigationDashboardObserver
@@ -377,6 +414,9 @@ using Observers = NSHashTable<Observer>;
   [[self tts].observers removeObject:observer];
 }
 
+@end
+
+@implementation MWMTextToSpeechMessage
 @end
 
 namespace tts

@@ -24,8 +24,8 @@
 @property(nonatomic) BOOL active;
 - (void)setNotificationsLocale:(NSString *)locale;
 - (void)playTurnNotifications:(NSArray<NSString *> *)turnNotifications;
-- (void)playWarningSound;
-- (void)play:(NSString *)text;
+- (void)enqueue:(NSString *)message;
+- (void)enqueue:(NSString *)message chime:(NSURL *)chime;
 
 - (instancetype)init __attribute__((unavailable("call +tts instead")));
 - (instancetype)copy __attribute__((unavailable("call +tts instead")));
@@ -34,4 +34,9 @@
 __attribute__((unavailable("call +tts instead")));
 + (instancetype) new __attribute__((unavailable("call +tts instead")));
 
+@end
+
+@interface MWMTextToSpeechMessage : NSObject
+@property(nonatomic, copy) NSString * message;
+@property(nonatomic, strong) NSURL * chime;
 @end
