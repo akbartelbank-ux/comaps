@@ -167,6 +167,7 @@ build()
       -DBUILD_STANDALONE:BOOL=$([ "$OPT_STANDALONE" == 1 ] && echo "ON" || echo "OFF") \
       ${CMAKE_CONFIG:-}
     echo ""
+    "$CMAKE" --build "$DIRNAME" --target generator_tool
     "$CMAKE" --build "$DIRNAME" --target skin_generator_tool
     $MAKE_COMMAND $OPT_TARGET
     if [ -n "$OPT_TARGET" ] && [ -n "$OPT_LAUNCH_BINARY" ]; then
