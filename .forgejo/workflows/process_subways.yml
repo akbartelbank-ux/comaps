@@ -83,7 +83,6 @@ jobs:
             --data-urlencode 'content=O5M planet update is done!'
 
   update-subways:
-    if: inputs.run-subways
     name: Update Subways
     runs-on: mapfilemaker
     needs:
@@ -94,7 +93,7 @@ jobs:
         - /mnt/4tbexternal/:/mnt/4tbexternal/
         - /mnt/4tbexternal/osm-planet:/home/planet
     concurrency:
-      group: ${{ github.workflow }}-map-generator-${{ github.event.pull_request.number || github.ref }}
+      group: ${{ github.workflow }}-processs-subways-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
     steps:
       - uses: actions/cache@v4
