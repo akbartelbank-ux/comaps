@@ -1760,7 +1760,7 @@ sr:Веганска|Вегетаријанска|Вегетаријанци|Ве
 # cuisine-filipino
 # en:Filipino cuisine
 # ru:Филиппинская кухня
-# g:Филипинска кухня
+# bg:Филипинска кухня
 # ar:مطبخ فلبيني
 # cs:Filipínská kuchyně
 # da:Filippinsk
