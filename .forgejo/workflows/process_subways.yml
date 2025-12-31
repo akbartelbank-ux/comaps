@@ -3,11 +3,11 @@ on:
   workflow_dispatch: # Manual trigger
 
 env:
-  PLANET: /home/planet/planet/planet.o5m
-  TMPDIR: /tmp
-  HTML_DIR: "/mnt/4tbexternal/osm-planet/subway/validator"
-  DUMP: "$HTML_DIR"
-  SKIP_PLANET_UPDATE: "1"
+  #PLANET: /home/planet/planet/planet-latest.pbf
+  #TMPDIR: /tmp
+  #HTML_DIR: "/mnt/4tbexternal/osm-planet/subway/validator"
+  #DUMP: "$HTML_DIR"
+  #SKIP_PLANET_UPDATE: "1"
   DEBIAN_FRONTEND: nonnteractive
   TZ: Etc/UTC
 
@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           cd ~
-          git clone --depth 1 -b zy-fix-validation --single-branch https://codeberg.org/comaps/subways.git
+          git clone --depth 1 --single-branch https://codeberg.org/comaps/subways.git
 
   update-planet-pbf:
     name: Update PBF Planet
