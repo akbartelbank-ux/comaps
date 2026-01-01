@@ -201,7 +201,7 @@ public class NavMenu
     if (DateUtils.is24HourFormat(mTimeMinuteValue.getContext()))
     {
       // 24 hours time format.
-      etaValueFormat = "HH:mm";
+      etaValueFormat = "H:mm";
       etaAmPmText = "";
     }
     else
