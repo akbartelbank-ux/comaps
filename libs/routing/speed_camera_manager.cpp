@@ -241,7 +241,8 @@ bool SpeedCameraManager::SetNotificationFlags(double passedDistanceMeters, doubl
   {
     SendEnterZoneStat(distToCameraMeters, speedMpS, camera);
 
-    if (m_mode == SpeedCameraManagerMode::Always)
+    if (m_mode == SpeedCameraManagerMode::Always ||
+        (IsSpeedHigh(distToCameraMeters, speedMpS, camera) && m_mode == SpeedCameraManagerMode::Auto))
     {
       m_makeVoiceSignal = true;
       return true;
