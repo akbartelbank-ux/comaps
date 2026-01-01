@@ -25,7 +25,6 @@ public class ElevationProfileChart extends LineChart
   @Override
   public boolean onInterceptTouchEvent(MotionEvent ev)
   {
-    getParent().requestDisallowInterceptTouchEvent(true);
     return hasZoom() || super.onInterceptTouchEvent(ev);
   }
 
