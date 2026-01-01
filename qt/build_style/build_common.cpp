@@ -100,12 +100,16 @@ QString GetExternalPath(QString const & name, QString const & primaryPath, QStri
   // Special case for looking for in application folder.
   if (!QFileInfo::exists(path) && secondaryPath.isEmpty())
   {
-    std::string const appPath = QCoreApplication::applicationDirPath().toStdString();
+    QString appPath = QCoreApplication::applicationDirPath();
 
+#if defined(OMIM_OS_MAC)
     std::regex re("(/[^/]*\\.app)");
     std::smatch m;
-    if (std::regex_search(appPath, m, re) && m.size() > 0)
+    if (std::regex_search(appPath.toStdString(), m, re) && m.size() > 0)
       path.fromStdString(base::JoinPath(m[0], name.toStdString()));
+#elif defined(OMIM_OS_LINUX)
+    path = JoinPathQt({appPath, name});
+#endif
   }
   return path;
 }
