@@ -61,8 +61,8 @@ public class BookmarkCategorySettingsFragment extends BaseMwmToolbarFragment
   private void initViews(@NonNull View root)
   {
     mEditCategoryNameView = root.findViewById(R.id.edit_list_name_view);
-    TextInputLayout clearNameBtn = root.findViewById(R.id.edit_list_name_input);
-    clearNameBtn.setEndIconOnClickListener(v -> clearAndFocus(mEditCategoryNameView));
+    TextInputLayout mEditCategoryNameLayout = root.findViewById(R.id.edit_list_name_input);
+    mEditCategoryNameLayout.setEndIconOnClickListener(v -> clearAndFocus(mEditCategoryNameView));
     mEditCategoryNameView.setText(mCategory.getName());
     InputFilter[] f = {new InputFilter.LengthFilter(TEXT_LENGTH_LIMIT)};
     mEditCategoryNameView.setFilters(f);
@@ -75,7 +75,19 @@ public class BookmarkCategorySettingsFragment extends BaseMwmToolbarFragment
       @Override
       public void onTextChanged(CharSequence charSequence, int i, int i1, int i2)
       {
-        clearNameBtn.setEndIconVisible(charSequence.length() > 0);
+        if (charSequence.length() > 0)
+        {
+            mEditCategoryNameLayout.setEndIconVisible(true);
+            if (BookmarkManager.INSTANCE.isUsedCategoryName(charSequence.toString()) && !TextUtils.equals(charSequence.toString(), mCategory.getName()))
+            {
+                mEditCategoryNameLayout.setError(getString(R.string.bookmarks_error_title_list_name_already_taken));
+            }
+        }
+        else
+        {
+            mEditCategoryNameLayout.setEndIconVisible(false);
+            mEditCategoryNameLayout.setError(getString(R.string.bookmarks_error_title_empty_list_name));
+        }
       }
 
       @Override
