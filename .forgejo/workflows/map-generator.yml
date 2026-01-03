@@ -167,9 +167,6 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-map-generator-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
-    env:
-      # language wikis in order of speaker count from https://meta.wikimedia.org/wiki/List_of_Wikipedias_by_speakers_per_article 
-      LANGUAGES: zh en es ar fr bn hi pt id ru de ja ha jv wuu ko te vi it
     steps:
       - uses: actions/cache@v4
         with:
@@ -339,6 +336,9 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-map-generator-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
+    env:
+      # language wikis in order of speaker count from list of speakers in GPlay 
+      LANGUAGES: en fr pl es de ru th it nl pt cz ar tr uk hr
     steps:
       - uses: actions/cache@v4
         with:
