@@ -39,7 +39,7 @@ jobs:
           echo "Cloning $FORGEJO_SERVER_URL/$FORGEJO_REPOSITORY branch $FORGEJO_REF_NAME"
           cd ~
           git clone --depth 1 --recurse-submodules --shallow-submodules -b $FORGEJO_REF_NAME --single-branch $FORGEJO_SERVER_URL/$FORGEJO_REPOSITORY.git comaps
-      - name: Checkout subways repo (TODO zy-fix-validation)
+      - name: Checkout subways repo
         shell: bash
         run: |
           cd ~
@@ -169,6 +169,7 @@ jobs:
       - name: Compare with VK validation
         shell: bash
         run: |
+          set -e
           cd ~/subways
           if [ -f "$HTML_DIR/cities.txt" ]; then
             echo "Comparing local validation with VK's validation..."
