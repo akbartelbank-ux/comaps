@@ -1454,8 +1454,6 @@ node|z14[amenity=place_of_worship][religion=jewish],
 {icon-image: jewish-s.svg;text-offset: 1;icon-min-distance: 12;}
 node|z14[amenity=place_of_worship][religion=taoist],
 {icon-image: taoist-s.svg;text-offset: 1;icon-min-distance: 12;}
-node|z14-[amenity=place_of_worship][religion=christian][denomination=mormon],
-{icon-image: mormon-s.svg;text-offset: 1;icon-min-distance: 12;}
 node|z14-[amenity=place_of_worship][religion=christian][denomination=jehovahs_witness],
 {icon-image: place-of-worship-s.svg;text-offset: 1;icon-min-distance: 12;}
 
@@ -1475,8 +1473,6 @@ node|z15-[amenity=place_of_worship][religion=jewish],
 {icon-image: jewish-m.svg;}
 node|z15-[amenity=place_of_worship][religion=taoist],
 {icon-image: taoist-m.svg;}
-node|z15-[amenity=place_of_worship][religion=christian][denomination=mormon],
-{icon-image: mormon-m.svg;}
 node|z15-[amenity=place_of_worship][religion=christian][denomination=jehovahs_witness],
 {icon-image: place-of-worship-m.svg;}
 
