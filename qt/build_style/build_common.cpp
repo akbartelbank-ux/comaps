@@ -103,9 +103,10 @@ QString GetExternalPath(QString const & name, QString const & primaryPath, QStri
     QString appPath = QCoreApplication::applicationDirPath();
 
 #if defined(OMIM_OS_MAC)
+    std::string p = appPath.toStdString();
     std::regex re("(/[^/]*\\.app)");
     std::smatch m;
-    if (std::regex_search(appPath.toStdString(), m, re) && m.size() > 0)
+    if (std::regex_search(p, m, re) && m.size() > 0)
       path.fromStdString(base::JoinPath(m[0], name.toStdString()));
 #elif defined(OMIM_OS_LINUX)
     path = JoinPathQt({appPath, name});
