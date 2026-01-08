@@ -2388,46 +2388,46 @@ node|z18-[amenity=car_sharing],
 area|z18-[landuse=garages],
 {font-size: 11;}
 
-node|z14[amenity=fuel],
+/**
+ * FUEL STATIONS
+ */
+
+/* for non-EV vehicles */
+node|z14[amenity=fuel][prefs:engine_type!=ev],
 {icon-image: fuel-s.svg; text-offset: 1; icon-min-distance: 20;}
-node|z15[amenity=fuel],
+node|z15[amenity=fuel][prefs:engine_type!=ev],
 {icon-image: fuel-m.svg; icon-min-distance: 20;}
-node|z16[amenity=fuel],
+node|z16[amenity=fuel][prefs:engine_type!=ev],
 {icon-image: fuel-m.svg; icon-min-distance: 10;}
-node|z17-[amenity=fuel],
+node|z17-[amenity=fuel][prefs:engine_type!=ev],
 {icon-image: fuel-m.svg;}
 node|z18-[amenity=fuel],
 {font-size: 11;}
 
-node|z15-[amenity=charging_station][motorcar?],
-node|z16-[amenity=charging_station][motorcycle?],
-node|z16-[amenity=charging_station][bicycle?],
-node|z16-[amenity=charging_station][motorcar=not],
-node|z16-[amenity=charging_station],
-{icon-image: charging_station-small-m.svg;}
+/* for EV, only show a non-circled fuel icon */
+node|z16-[amenity=fuel][prefs:engine_type=ev],
+{icon-image: fuel-dispenser-m.svg; icon-min-distance: 20;}
+/**********/
 
-node|z14[amenity=charging_station][motorcar?][capacity?],
-{icon-image: charging_station-s.svg;}
-node|z15-[amenity=charging_station][motorcar?][capacity?],
-{icon-image: charging_station-m.svg;}
+/**
+ * CHARGING STATIONS
+ */
 
-node|z14[amenity=charging_station][motorcar?][!capacity],
-node|z14[amenity=charging_station][motorcar?][capacity=1],
-node|z14[amenity=charging_station][motorcar?][capacity=2],
-{icon-image: none;}
-node|z15-[amenity=charging_station][motorcar?][!capacity],
-node|z15-[amenity=charging_station][motorcar?][capacity=1],
-node|z15-[amenity=charging_station][motorcar?][capacity=2],
-{icon-image: charging_station-small-m.svg;}
+/* default */
+node|z15-[amenity=charging_station],
+{icon-image: charging-point-m.svg; icon-min-distance: 20;}
 
-node|z14[amenity=charging_station][motorcar?],
-{text-offset: 1;font-size: 10;icon-min-distance: 20;}
-node|z15[amenity=charging_station][motorcar?],
-{icon-min-distance: 20;}
-node|z16[amenity=charging_station],
-{icon-min-distance: 10;}
-node|z18-[amenity=charging_station],
-{font-size: 11;}
+/* for EV and PHEV vehicles */
+node|z14-[amenity=charging_station][prefs:engine_type=ev],
+node|z14-[amenity=charging_station][prefs:engine_type=phev],
+{icon-image: charging-station-ev-m.svg; icon-min-distance: 20;}
+node|z16[amenity=charging_station][prefs:engine_type=ev],
+node|z16[amenity=charging_station][prefs:engine_type=phev],
+{icon-image: charging-station-ev-m.svg; icon-min-distance: 10;}
+node|z17-[amenity=charging_station][prefs:engine_type=ev],
+node|z17-[amenity=charging_station][prefs:engine_type=phev],
+{icon-image: charging-station-ev-m.svg;}
+/**********/
 
 area|z14[highway=services],
 {icon-image: car-repair-s.svg; icon-min-distance: 20;}

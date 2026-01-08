@@ -43,5 +43,15 @@ private:
   QCheckBox * m_showTurnsCheckbox;
   QCheckBox * m_useDebugGuideCheckbox;
   QCheckBox * m_saveSessionCheckbox;
+
+  QCheckBox * m_prefsVegetarian;
+  QCheckBox * m_prefsVegan;
+  QComboBox * m_vehicleType;
+  QComboBox * m_engineType;
+  QComboBox * m_connectorType;
+  QSlider * m_minChargingPower;
+  QSlider * m_fastChargingPower;
+
+  void UpdateControlsState();
 };
 }  // namespace qt
