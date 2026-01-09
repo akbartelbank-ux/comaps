@@ -48,6 +48,20 @@
         tools:background="#C0800000"
         tools:ignore="UnusedAttribute"
         tools:text="Title" />
+
+      <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/tv__rating"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_quarter"
+          android:ellipsize="end"
+          android:fontFamily="@string/robotoMedium"
+          android:maxLines="@integer/pp_title_lines"
+          android:textAlignment="viewStart"
+          android:textAppearance="@style/MwmTextAppearance.Body1"
+          tools:background="#C0800000"
+          tools:text="3.4 ★★★☆☆ (123)" />
+
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tv__secondary_title"
         android:textAlignment="viewStart"
@@ -60,6 +74,7 @@
         android:textAppearance="@style/MwmTextAppearance.Body1"
         tools:background="#C0800000"
         tools:text="Secondary Title" />
+
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tv__subtitle"
         android:textAlignment="viewStart"

@@ -119,6 +119,7 @@ public class PlacePageView extends Fragment
   private ViewGroup mPreview;
   private MaterialToolbar mToolbar;
   private MaterialTextView mTvTitle;
+  private MaterialTextView mTvRating;
   private MaterialTextView mTvSecondaryTitle;
   private MaterialTextView mTvSubtitle;
   private MaterialTextView mTvOpenState;
@@ -261,6 +262,8 @@ public class PlacePageView extends Fragment
     mTvTitle = mPreview.findViewById(R.id.tv__title);
     mTvTitle.setOnLongClickListener(this);
     mTvTitle.setOnClickListener(this);
+    mTvRating = mPreview.findViewById(R.id.tv__rating);
+    mTvRating.setOnClickListener(this);
     mTvSecondaryTitle = mPreview.findViewById(R.id.tv__secondary_title);
     mTvSecondaryTitle.setOnLongClickListener(this);
     mTvSecondaryTitle.setOnClickListener(this);
@@ -498,6 +501,7 @@ public class PlacePageView extends Fragment
   private void refreshPreview()
   {
     UiUtils.setTextAndHideIfEmpty(mTvTitle, mMapObject.getTitle());
+    UiUtils.setTextAndHideIfEmpty(mTvRating, "TODO: 3.1 ★★★☆☆ (num reviews)");
     UiUtils.setTextAndHideIfEmpty(mTvSecondaryTitle, mMapObject.getSecondaryTitle());
     refreshOpenState();
 
