@@ -7,7 +7,7 @@
   android:layout_height="wrap_content"
   android:paddingTop="@dimen/margin_base"
   android:paddingBottom="@dimen/margin_base"
-  android:background="?cardBackground"
+  android:background="?appBackground"
   android:clickable="true"
   android:focusable="true"
   android:fillViewport="true"

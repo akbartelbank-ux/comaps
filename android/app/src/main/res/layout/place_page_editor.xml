@@ -11,7 +11,7 @@
     style="@style/MwmWidget.M3.Button.Secondary"
     android:layout_height="wrap_content"
     android:layout_width="match_parent"
-    app:backgroundTint="?windowBackgroundForced"
-    android:backgroundTint="?windowBackgroundForced"
+    app:backgroundTint="?colorSurfaceContainerLow"
+    android:backgroundTint="?colorSurfaceContainerLow"
     android:text="@string/edit_place"/>
 </LinearLayout>
