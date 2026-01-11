@@ -101,6 +101,23 @@ You must have previous generation. You may regenerate starting from the routing 
 python3 -m maps_generator -c --from_stage="Routing" --countries="Japan_Kinki Region_Osaka_Osaka, Japan_Chugoku Region_Tottori"
 ```
 
+### Custom maps from manualy downloaded .osm.pbf file
+
+You can get small parts of the world in `.osm.pbf` for example from [BBBike](https://extract.bbbike.org/) using the Format `Protocolbuffer (PBF)`.
+
+To convert your own `.osm.pbf` file and into a `.mwm` do these steps.
+
+1. The python maps_generator tool checks the `.md5` sum of the `.osm.pbf`, if you need to generate it use
+`md5sum YOURFILE.osm.pbf > YOURFILE.osm.pbf.md5`
+2. Edit the `PLANET_MD5_URL` settings in the `map_generator.ini` file to point to your file, eg. `PLANET_URL: file:///home/user/YOURFILE.osm.pbf`.
+3. Run the `maps_generator` tool:
+
+```sh
+python3 -m maps_generator --skip="Coastline" --without_countries="World*"
+```
+
+In this example we skipped generation of the World\* files because they are ones of the most time- and resources-consuming mwms.
+
 ### Custom maps from GeoJSON
 
 If you have an OSM PBF file and want to cut custom map regions, you can use a polygon feature in a GeoJSON file. This is a useful alternative if you want a custom area, or you do not want to figure out which countrie(s) apply to the area you need.
