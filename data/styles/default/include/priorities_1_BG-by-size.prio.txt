@@ -89,7 +89,7 @@ amenity-charging_station                            # area z16- (also has icon z
 amenity-charging_station-bicycle                    # area z16- (also has icon z16-, caption(optional) z16-)
 amenity-charging_station-carless                    # area z16- (also has icon z16-, caption(optional) z16-)
 amenity-charging_station-motorcar                   # area z15- (also has icon z14-, caption(optional) z14-)
-amenity-charging_station-motorcycle                 # area z16- (also has icon z16-, caption(optional) z16-)
+amenity-charging_station-motorcycle                 # area z16- (also has icon z14-, caption(optional) z16-)
 amenity-charging_station-small                      # area z15- (also has icon z15-, caption(optional) z16-)
 amenity-courthouse                                  # area z15- (also has icon z17-, caption(optional) z17-)
 amenity-fire_station                                # area z15- (also has icon z16-, caption(optional) z17-)
@@ -192,12 +192,12 @@ natural-shingle                                     # area z12-
 === 80
 
 landuse-plant_nursery                               # area z12- (also has icon z17-, caption(optional) z17-)
-leisure-garden                                      # area z12- (also has icon z16-, caption(optional) z16-)
+leisure-garden                                      # area z12- (also has icon z16-, caption(optional) z16-, caption z17-)
 leisure-garden-residential                          # area z12-
-leisure-park                                        # area z10- (also has icon z14-, caption(optional) z14-)
-leisure-park-no-access                              # area z10- (also has icon z14-, caption(optional) z14-)
-leisure-park-permissive                             # area z10- (also has icon z14-, caption(optional) z14-)
-leisure-park-private                                # area z10- (also has icon z14-, caption(optional) z14-)
+leisure-park                                        # area z10- (also has icon z14-, caption(optional) z14-, caption z17-)
+leisure-park-no-access                              # area z10- (also has icon z14-, caption(optional) z14-, caption z17-)
+leisure-park-permissive                             # area z10- (also has icon z14-, caption(optional) z14-, caption z17-)
+leisure-park-private                                # area z10- (also has icon z14-, caption(optional) z14-, caption z17-)
 === 70
 
 landuse-forest                                      # area z10- (also has icon z13-, caption(optional) z14-)
@@ -234,7 +234,7 @@ amenity-college                                     # area z13- (also has icon z
 amenity-hospital                                    # area z13- (also has icon z14-, caption(optional) z15-)
 amenity-kindergarten                                # area z13- (also has icon z17-, caption(optional) z17-)
 amenity-school                                      # area z13- (also has icon z16-, caption(optional) z16-)
-amenity-university                                  # area z13- (also has icon z14-, caption(optional) z14-)
+amenity-university                                  # area z13- (also has icon z14-, caption(optional) z14-, caption z14-)
 === 40
 
 aeroway-aerodrome                                   # area z10- (also has icon z14-, caption(optional) z14-)

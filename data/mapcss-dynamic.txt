@@ -2,10 +2,5 @@ population
 name
 bbox_area
 rating
-prefs:vegetarian
-prefs:vegan
 prefs:vehicle_type
 prefs:engine_type
-prefs:connector_type
-prefs:min_charging_power
-prefs:fast_charging_power

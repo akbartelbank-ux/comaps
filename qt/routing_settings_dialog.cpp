@@ -23,13 +23,8 @@ namespace
 char constexpr kDelim[] = " ,\t";
 
 // map preferences
-std::string const kPrefsVegetarian = "prefs:vegetarian";
-std::string const kPrefsVegan = "prefs:vegan";
 std::string const kPrefsVehicleType = "prefs:vehicle_type";
 std::string const kPrefsEngineType = "prefs:engine_type";
-std::string const kPrefsConnectorType = "prefs:connector_type";
-std::string const kPrefsMinChargingPower = "prefs:min_charging_power";
-std::string const kPrefsFastChargingPower = "prefs:fast_charging_power";
 
 // routing settings
 std::string const kShowTurnsSettings = "show_turns_desktop";
@@ -118,16 +113,13 @@ RoutingSettings::RoutingSettings(QWidget * parent, Framework & framework) : QDia
   {
     QGroupBox * box = new QGroupBox("Map preferences", this);
 
-    m_prefsVegetarian = new QCheckBox("Highlight vegetarian restaurants");
-    m_prefsVegan = new QCheckBox("Highlight only vegan restaurants");
-
     auto vehicleLabel = new QLabel("Select your vehicle type:");
     m_vehicleType = new QComboBox(box);
-    m_vehicleType->addItem("Any/none", "");
+    m_vehicleType->addItem("Any", "");
+    m_vehicleType->addItem("Car", "motorcar");
+    m_vehicleType->addItem("Motorcycle", "motorcycle");
     m_vehicleType->addItem("Bicycle", "bicycle");
-    m_vehicleType->addItem("Car", "car");
-    m_vehicleType->addItem("Motorbike", "motorbike");
-    m_vehicleType->addItem("Other", "other");
+    m_vehicleType->addItem("None", "none");
 
     auto engineLabel = new QLabel("Select your engine type:");
     m_engineType = new QComboBox(box);
@@ -135,65 +127,16 @@ RoutingSettings::RoutingSettings(QWidget * parent, Framework & framework) : QDia
     m_engineType->addItem("Electric", "ev");
     m_engineType->addItem("Plug-in Hybrid", "phev");
     m_engineType->addItem("Combustion", "ice");
-    m_engineType->addItem("Other", "other");
 
-    QObject::connect(m_engineType, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+    QObject::connect(m_vehicleType, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
                      &RoutingSettings::UpdateControlsState);
-
-    auto connectorLabel = new QLabel("Select your connector type:");
-    m_connectorType = new QComboBox(box);
-    m_connectorType->addItem("Type2 CCS", "type2_ccs");
-    m_connectorType->addItem("CHAdeMO", "chademo");
-    m_connectorType->addItem("NACS", "nacs");
-
-    auto minPowerLabel = new QLabel("");
-    m_minChargingPower = new QSlider(Qt::Horizontal, box);
-    m_minChargingPower->setMinimum(0);
-    m_minChargingPower->setMaximum(200);
-    m_minChargingPower->setSingleStep(10);
-    m_minChargingPower->setTickPosition(QSlider::TicksBelow);
-    m_minChargingPower->setValue(50);
-
-    minPowerLabel->setText("Minimum charging power: " + QString::number(m_minChargingPower->value()) + "kW");
-
-    QObject::connect(m_minChargingPower, &QSlider::valueChanged, this, [=] () {
-      minPowerLabel->setText("Minimum charging power: " + QString::number(m_minChargingPower->value()) + "kW");
-      if(m_minChargingPower->value() > m_fastChargingPower->value()) {
-      m_fastChargingPower->setValue(m_minChargingPower->value());
-      }
-    });
-
-    auto fastPowerLabel = new QLabel("");
-    m_fastChargingPower = new QSlider(Qt::Horizontal, box);
-    m_fastChargingPower->setMinimum(0);
-    m_fastChargingPower->setMaximum(200);
-    m_fastChargingPower->setSingleStep(10);
-    m_fastChargingPower->setTickPosition(QSlider::TicksBelow);
-    m_fastChargingPower->setValue(100);
-
-    fastPowerLabel->setText("Fast charging power: " + QString::number(m_fastChargingPower->value()) + "kW");
-
-    QObject::connect(m_fastChargingPower, &QSlider::valueChanged, this, [=] () {
-      fastPowerLabel->setText("Fast charging power: " + QString::number(m_fastChargingPower->value()) + "kW");
-      if(m_minChargingPower->value() > m_fastChargingPower->value()) {
-      m_minChargingPower->setValue(m_fastChargingPower->value());
-      }
-    });
 
 
     QVBoxLayout * vbox = new QVBoxLayout;
-    vbox->addWidget(m_prefsVegetarian);
-    vbox->addWidget(m_prefsVegan);
     vbox->addWidget(vehicleLabel);
     vbox->addWidget(m_vehicleType);
     vbox->addWidget(engineLabel);
     vbox->addWidget(m_engineType);
-    vbox->addWidget(connectorLabel);
-    vbox->addWidget(m_connectorType);
-    vbox->addWidget(minPowerLabel);
-    vbox->addWidget(m_minChargingPower);
-    vbox->addWidget(fastPowerLabel);
-    vbox->addWidget(m_fastChargingPower);
     box->setLayout(vbox);
     layout->addWidget(box);
   }
@@ -282,14 +225,8 @@ bool RoutingSettings::ValidateAndSaveCoordsFromInput()
 
 bool RoutingSettings::SaveSettings()
 {
-  settings::Set(kPrefsVegetarian, m_prefsVegetarian->isChecked());
-  settings::Set(kPrefsVegan, m_prefsVegan->isChecked());
   settings::Set(kPrefsVehicleType, m_vehicleType->currentData().toString().toStdString());
   settings::Set(kPrefsEngineType, m_engineType->currentData().toString().toStdString());
-  settings::Set(kPrefsConnectorType, m_connectorType->currentData().toString().toStdString());
-  // save the powers as double, to be compatible with the OSM socket power output type
-  settings::Set(kPrefsMinChargingPower, static_cast<double>(m_minChargingPower->value()));
-  settings::Set(kPrefsFastChargingPower, static_cast<double>(m_fastChargingPower->value()));
 
   settings::Set(kShowTurnsSettings, m_showTurnsCheckbox->isChecked());
   settings::Set(kUseDebugGuideSettings, m_useDebugGuideCheckbox->isChecked());
@@ -301,14 +238,6 @@ bool RoutingSettings::SaveSettings()
 
 void RoutingSettings::LoadSettings()
 {
-  bool prefsVegetarian = false;
-  settings::TryGet(kPrefsVegetarian, prefsVegetarian);
-  m_prefsVegetarian->setChecked(prefsVegetarian);
-
-  bool prefsVegan = false;
-  settings::TryGet(kPrefsVegan, prefsVegan);
-  m_prefsVegan->setChecked(prefsVegan);
-
   std::string vehicleType;
   settings::TryGet(kPrefsVehicleType, vehicleType);
   int vehicleIndex = m_vehicleType->findData(QString::fromStdString(vehicleType));
@@ -320,22 +249,6 @@ void RoutingSettings::LoadSettings()
   int engineIndex = m_engineType->findData(QString::fromStdString(engineType));
   if (engineIndex != -1)
     m_engineType->setCurrentIndex(engineIndex);
-
-  std::string connectorType;
-  settings::TryGet(kPrefsConnectorType, connectorType);
-  int connectorIndex = m_connectorType->findData(QString::fromStdString(connectorType));
-  if (connectorIndex != -1)
-    m_connectorType->setCurrentIndex(connectorIndex);
-
-  bool isSet;
-
-  double minPower;
-  isSet = settings::Get(kPrefsMinChargingPower, minPower);
-  if (isSet) m_minChargingPower->setValue(std::round(minPower));
-
-  double fastPower;
-  isSet = settings::Get(kPrefsFastChargingPower, fastPower);
-  if (isSet) m_fastChargingPower->setValue(std::round(fastPower));
 
   UpdateControlsState();
 
@@ -382,11 +295,13 @@ void RoutingSettings::ShowModal()
 
 void RoutingSettings::UpdateControlsState()
 {
-  std::string const engineType = m_engineType->currentData().toString().toStdString();
-  bool const isEvOrPhev = (engineType == "ev" || engineType == "phev");
+  std::string const vehicleType = m_vehicleType->currentData().toString().toStdString();
+  bool const isVehicleWithEngine = (vehicleType != "" && vehicleType != "bicycle" && vehicleType != "none");
 
-  m_connectorType->setEnabled(isEvOrPhev);
-  m_minChargingPower->setEnabled(isEvOrPhev);
-  m_fastChargingPower->setEnabled(isEvOrPhev);
+  m_engineType->setEnabled(isVehicleWithEngine);
+  if (!isVehicleWithEngine)
+  {
+    m_engineType->setCurrentIndex(0);
+  }
 }
 }  // namespace qt
