@@ -3,6 +3,7 @@
 #include <vector>
 #include <chrono>
 #include <ctime>
+#include <filesystem>
 
 namespace comaps::transit::region_gtfs
 {
@@ -17,7 +18,54 @@ struct RegionDefinition
   std::vector<std::string> feedCodes;
 };
 
-inline static std::string CurrentDateYYMMDD()
+int SetVerbose(bool verbose);
+int SetOutputDir(std::string outputDir);
+
+std::string CacheDir();
+std::string RegionFeedDir();
+std::string DataRegionDir();
+std::string ZipOutDir();
+std::string FeedCacheDir();
+
+int ExtractFeedDir(std::string const &feedFilename);
+int DownloadGtfsFeed(std::string const &api_base, std::string const &feedFilename);
+
+inline bool IsSafeZipRelativePath(std::filesystem::path const & p)
+{
+  if (p.is_absolute())
+    return false;
+
+  std::filesystem::path norm = p.lexically_normal();
+  for (auto const & part : norm)
+    if (part == "..")
+      return false;
+
+  return true;
+}
+
+inline size_t WriteToFile(void *ptr, size_t size, size_t nmemb, void *stream)
+{
+  FILE *f = static_cast<FILE *>(stream);
+  return fwrite(ptr, size, nmemb, f);
+}
+
+inline std::string FeedCodeFromFeedFilename(std::string const &feedFilename)
+{
+  constexpr std::string_view suffix = ".gtfs.zip";
+  if (feedFilename.size() >= suffix.size() 
+      && feedFilename.compare(feedFilename.size() - suffix.size(), suffix.size(), suffix) == 0)
+  {
+    return feedFilename.substr(0, feedFilename.size() - suffix.size());
+  }
+  return feedFilename;
+}
+
+inline std::string FeedFilenameFromCode(std::string const &feedCode)
+{
+  return feedCode + ".gtfs.zip";
+}
+
+inline std::string CurrentDateYYMMDD()
 {
   using clock = std::chrono::system_clock;
   std::time_t t = clock::to_time_t(clock::now());
