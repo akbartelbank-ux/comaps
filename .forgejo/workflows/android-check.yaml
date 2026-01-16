@@ -95,11 +95,7 @@ jobs:
       - name: Lint
         shell: bash
         working-directory: android
-        run: |
-          # cd ..
-          # ./configure.sh
-          # cd android
-          ./gradlew -Pandroidauto=true lint
+        run: ./gradlew -Pandroidauto=true lint
 
   android-check:
     name: Build Android Debug
@@ -157,11 +153,7 @@ jobs:
         env:
           CMAKE_C_COMPILER_LAUNCHER: ccache
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
-        run: |
-          cd ..
-          ./configure.sh
-          cd android
-          ./gradlew -P${{ matrix.arch }} assemble${{ matrix.flavor }}
+        run: ./gradlew -P${{ matrix.arch }} assemble${{ matrix.flavor }}
 
       - name: Upload ${{ matrix.flavor }} apk
         uses: actions/upload-artifact@v3
