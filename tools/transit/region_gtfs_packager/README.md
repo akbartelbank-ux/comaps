@@ -2,13 +2,26 @@
 
 ## Building and running
 ```bash
+# CMake
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+./build/comaps-transit-packager -v -d ../../../data -o ../../../data/transit
+```
+
+<details>
+<summary>g++/clang++</summary>
+
+```bash
 # g++
-g++ transit.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
+g++ transit.cpp gtfs_export.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
     && ./transit-region-gtfs -v -d ../../../data -o ../../../data/transit
 # clang++
-clang++ transit.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
+clang++ transit.cpp gtfs_export.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
     && ./transit-region-gtfs -v -d ../../../data -o ../../../data/transit
 ```
+
+</details>
+
+
 * `-v` enables verbose logging.
 * `-d` points to the CoMaps `data/` directory (used for `borders/*.poly` and `transit/regions/*.region`).
 * `-o` sets the output directory for generated region packages.

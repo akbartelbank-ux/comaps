@@ -5,8 +5,12 @@
 #include <ctime>
 #include <filesystem>
 
+#include "../../../3party/just_gtfs/just_gtfs.h"
+
 namespace comaps::transit::region_gtfs
 {
+namespace fs = std::filesystem;
+
 struct RegionDefinition
 {
   std::string region_id;
@@ -29,13 +33,14 @@ std::string FeedCacheDir();
 
 int ExtractFeedDir(std::string const &feedFilename);
 int DownloadGtfsFeed(std::string const &api_base, std::string const &feedFilename);
+int ValidateFeed(gtfs::Feed const &feed, std::string const &feedCode);
 
-inline bool IsSafeZipRelativePath(std::filesystem::path const & p)
+inline bool IsSafeZipRelativePath(fs::path const & p)
 {
   if (p.is_absolute())
     return false;
 
-  std::filesystem::path norm = p.lexically_normal();
+  fs::path norm = p.lexically_normal();
   for (auto const & part : norm)
     if (part == "..")
       return false;

@@ -10,11 +10,10 @@
 #include <zipconf.h>
 
 #include "transit.hpp"
+#include "gtfs_export.hpp"
 
 namespace comaps::transit::region_gtfs
 {
-namespace fs = std::filesystem;
-
 std::ostream* m_log = nullptr;
 
 std::string m_data_version = {};
@@ -303,6 +302,54 @@ int DownloadGtfsFeed(std::string const &api_base, std::string const &feedFilenam
   return 0;
 }
 
+int ValidateFeed(gtfs::Feed const &feed, std::string const &feedCode)
+{
+  if (feedCode.empty())
+  {
+    std::cerr << "ValidateFeed: missing feedCode" << std::endl;  
+    return 1;
+  }
+
+  auto const & info = feed.get_feed_info();
+  if (info.feed_publisher_name.empty() || info.feed_publisher_url.empty())
+  {
+    // Required for copyright notice.
+    std::cerr << "Feed " << feedCode << ": missing required publisher name || url." << std::endl;
+    return 1;
+  }
+
+  if (feed.get_stops().empty())
+  {
+    std::cerr << "Feed " << feedCode << ": stops.txt is empty or missing." << std::endl;
+    return 1;
+  }
+
+  if (feed.get_stop_times().empty())
+  {
+    std::cerr << "Feed " << feedCode << ": stop_times.txt is empty or missing." << std::endl;
+    return 1;
+  }
+
+  if (feed.get_trips().empty())
+  {
+    std::cerr << "Feed " << feedCode << ": trips.txt is empty or missing." << std::endl;
+    return 1;
+  }
+
+  if (feed.get_routes().empty())
+  {
+    std::cerr << "Feed " << feedCode << ": routes.txt is empty or missing." << std::endl;
+    return 1;
+  }
+
+  if (feed.get_calendar().empty() && feed.get_calendar_dates().empty())
+  {
+    std::cerr << "Feed " << feedCode << ": no calendar.txt or calendar_dates.txt (service availability may be incomplete)." << std::endl;
+  }
+
+  return 0;
+}
+
 int Run()
 {
   m_log = m_verbose ? &std::cout : nullptr;
@@ -375,6 +422,87 @@ int Run()
   std::cout << "Unique feed IDs: " << allFeedCodes.size() << std::endl;
 
   // Write region feeds
+  for (RegionDefinition regionDefinition : regionDefinitions)
+  {
+    ScopedTimer t("region total " + regionDefinition.region_id);
+    std::cout << "Writing region feed " << regionDefinition.region_id << std::endl;
+    
+    std::string outRegionDir = RegionFeedDir() + "/" + regionDefinition.region_id;
+    fs::path outZipPath   = CacheDir() + "/zip/" + regionDefinition.region_id + ".gtfs.zip";
+   
+    std::unordered_set<std::string> keptStopIds;
+    std::unordered_set<std::string> keptTripIds;
+    std::unordered_set<std::string> keptRouteIds;
+    std::unordered_set<std::string> keptServiceIds;
+    std::unordered_set<std::string> keptShapeIds;
+
+    // Region manifest
+    WriteRegionManifest(outRegionDir, m_data_version, regionDefinition.region_id, regionDefinition.name, regionDefinition.api_base, regionDefinition.feedCodes);
+
+    // Region feed
+    gtfs::FeedInfo regionFeedInfo = {};
+    regionFeedInfo.feed_publisher_name = "CoMaps Transit";
+    regionFeedInfo.feed_contact_url = "https://www.comaps.app";
+    regionFeedInfo.feed_lang = "en";
+    regionFeedInfo.feed_version = "1";
+
+    auto agencies = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_agency, gtfs::write_agency_header);
+    auto stops = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_stops, gtfs::write_stops_header);
+    auto routes = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_routes, gtfs::write_routes_header);
+    auto trips = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_trips, gtfs::write_trips_header);
+    auto stop_times = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_stop_times, gtfs::write_stop_times_header);
+    auto calendar = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_calendar, gtfs::write_calendar_header);
+    auto calendar_dates = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_calendar_dates, gtfs::write_calendar_dates_header);
+    auto shapes = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_shapes, gtfs::write_shapes_header);
+    auto feed_info = OpenCsvTruncWithHeader(outRegionDir, gtfs::file_feed_info, gtfs::write_feed_info_header);
+
+    WriteRegionFeedInfo(feed_info, regionFeedInfo);
+
+    // Mix feeds
+    for (std::string feedCode : regionDefinition.feedCodes)
+    {
+      ScopedTimer tf("feed total " + feedCode);
+
+      if (feedCode.empty())
+        continue;
+
+      gtfs::Feed feed = gtfs::Feed(CacheDir() + "/feed/" + feedCode);
+      {
+        ScopedTimer t5("read_feed " + feedCode);
+
+        gtfs::Result res = feed.read_feed();
+        if (res.code != gtfs::ResultCode::OK)
+        {
+          std::cerr << "Failed to read feed " << feedCode << std::endl;
+          continue;
+        }
+      }
+    
+      if (ValidateFeed(feed, feedCode))
+      {
+        std::cerr << "Validation failed for " << feedCode << std::endl;
+        continue;
+      }
+
+      if (m_log) *m_log << "Validation for " << feedCode << " successful; prefixing now." << std::endl;
+
+      std::string prefix = feedCode;
+
+      {
+        ScopedTimer t6("filter+write " + feedCode);
+        WriteStops(stops, feed, prefix, keptStopIds);
+        WriteStopTimes(stop_times, feed, prefix, keptStopIds, keptTripIds);
+        WriteTrips(trips, feed, prefix, keptTripIds, keptRouteIds, keptStopIds, keptShapeIds);
+  
+        WriteRoutes(routes, feed, prefix, keptRouteIds);
+        WriteCalendar(calendar, feed, prefix, keptServiceIds);
+        WriteCalendarDates(calendar_dates, feed, prefix, keptServiceIds);
+        WriteShapes(shapes, feed, prefix, keptShapeIds);
+  
+        WriteAgencies(agencies, feed, prefix);
+      }
+    }
+  }
 
   curl_global_cleanup();
 
