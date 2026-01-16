@@ -429,6 +429,14 @@ int Run()
     
     std::string outRegionDir = RegionFeedDir() + "/" + regionDefinition.region_id;
     fs::path outZipPath   = CacheDir() + "/zip/" + regionDefinition.region_id + ".gtfs.zip";
+
+    // Poly region
+    PolyRegion region;
+
+    {
+      ScopedTimer t2("load poly");
+      ReadPolyFile(fs::path(BordersDir()) / (regionDefinition.region_id + ".poly"), region);
+    }
    
     std::unordered_set<std::string> keptStopIds;
     std::unordered_set<std::string> keptTripIds;
@@ -490,7 +498,7 @@ int Run()
 
       {
         ScopedTimer t6("filter+write " + feedCode);
-        WriteStops(stops, feed, prefix, keptStopIds);
+        WriteStops(stops, feed, prefix, region, keptStopIds);
         WriteStopTimes(stop_times, feed, prefix, keptStopIds, keptTripIds);
         WriteTrips(trips, feed, prefix, keptTripIds, keptRouteIds, keptStopIds, keptShapeIds);
   

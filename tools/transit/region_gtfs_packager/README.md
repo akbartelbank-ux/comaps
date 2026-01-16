@@ -12,10 +12,10 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 
 ```bash
 # g++
-g++ transit.cpp gtfs_export.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
+g++ transit.cpp gtfs_export.cpp region_polygon.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
     && ./transit-region-gtfs -v -d ../../../data -o ../../../data/transit
 # clang++
-clang++ transit.cpp gtfs_export.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
+clang++ transit.cpp gtfs_export.cpp region_polygon.cpp -o transit-region-gtfs $(pkg-config --cflags --libs libzip libcurl) \ 
     && ./transit-region-gtfs -v -d ../../../data -o ../../../data/transit
 ```
 

@@ -1,15 +1,16 @@
 #pragma once
-#include <string>
 #include <filesystem>
+#include <string>
 
 #include "../../../3party/just_gtfs/just_gtfs.h"
+#include "region_polygon.hpp"
 
 namespace comaps::transit::region_gtfs
 {
 namespace fs = std::filesystem;
 
 void WriteAgencies(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix);
-void WriteStops(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix, std::unordered_set<std::string> &keptStopIds);
+void WriteStops(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix, PolyRegion const & region, std::unordered_set<std::string> &keptStopIds);
 void WriteRoutes(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix, std::unordered_set<std::string> &keptRouteIds);
 void WriteTrips(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix,
                 std::unordered_set<std::string> const &keptTripIds,
@@ -61,4 +62,4 @@ inline std::string JoinUrl(std::string base, std::string const &path)
   return base + path;
 }
 
-}
+}  // namespace comaps::transit::region_gtfs

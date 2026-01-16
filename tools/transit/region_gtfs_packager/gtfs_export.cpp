@@ -26,14 +26,15 @@ void WriteAgencies(std::ofstream &out, gtfs::Feed const &feed, std::string const
   }
 }
 
-void WriteStops(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix, std::unordered_set<std::string> &keptStopIds)
+void WriteStops(std::ofstream &out, gtfs::Feed const &feed, std::string const &prefix, PolyRegion const &region, std::unordered_set<std::string> &keptStopIds)
 {
   for (auto const &stop : feed.get_stops())
   {
     if (!stop.coordinates_present)
       continue;
 
-    // TODO(NoelClick): Check if region contains this stop.
+    if (!RegionContains(region, stop.stop_lon, stop.stop_lat))
+      continue;
 
     std::string stopId = PrefixId(prefix, stop.stop_id);
     keptStopIds.insert(stopId);
