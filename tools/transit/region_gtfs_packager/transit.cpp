@@ -500,7 +500,7 @@ int Run()
         ScopedTimer t6("filter+write " + feedCode);
         WriteStops(stops, feed, prefix, region, keptStopIds);
         WriteStopTimes(stop_times, feed, prefix, keptStopIds, keptTripIds);
-        WriteTrips(trips, feed, prefix, keptTripIds, keptRouteIds, keptStopIds, keptShapeIds);
+        WriteTrips(trips, feed, prefix, keptTripIds, keptRouteIds, keptServiceIds, keptShapeIds);
   
         WriteRoutes(routes, feed, prefix, keptRouteIds);
         WriteCalendar(calendar, feed, prefix, keptServiceIds);
