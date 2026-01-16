@@ -70,7 +70,7 @@ std::string BordersDir()    { return m_data_dir + "/borders"; }
 
 std::string CacheDir() { return m_output_dir + "/cache"; }
 std::string RegionFeedDir() { return CacheDir() + "/region_feed"; }
-std::string ZipOutDir() { return CacheDir() + "/zip"; }
+std::string ZipOutDir() { return m_output_dir + "/zip"; }
 std::string FeedCacheDir() { return CacheDir() + "/feed"; }
 
 struct ScopedTimer
@@ -350,6 +350,75 @@ int ValidateFeed(gtfs::Feed const &feed, std::string const &feedCode)
   return 0;
 }
 
+int ZipDirectory(fs::path const &inputDir, fs::path const &outZipPath)
+{
+  if (!fs::exists(inputDir) || !fs::is_directory(inputDir))
+  {
+    std::cerr << "ZipDirectory: inputDir is not a directory: " << inputDir.string() << std::endl;
+    return 1;
+  }
+
+  std::error_code ec;
+  fs::create_directories(outZipPath.parent_path(), ec);
+  if (ec)
+  {
+    std::cerr << "ZipDirectory: failed to create output dir: " << outZipPath.parent_path().string() << " (" << ec.message() << ")" << std::endl;
+    return 1;
+  }
+
+  int err = 0;
+  zip *za = zip_open(outZipPath.string().c_str(), ZIP_CREATE | ZIP_TRUNCATE, &err);
+  if (!za)
+  {
+    std::cerr << "ZipDirectory: zip_open failed for " << outZipPath.string() << " (err=" << err << ")" << std::endl;
+    return 1;
+  }
+
+  for (auto const &entry : fs::recursive_directory_iterator(inputDir))
+  {
+    if (!entry.is_regular_file())
+      continue;
+
+    fs::path filePath = entry.path();
+
+    fs::path relPath = fs::relative(filePath, inputDir, ec);
+    if (ec)
+    {
+      std::cerr << "ZipDirectory: relative() failed for " << filePath.string() << " (" << ec.message() << ")" << std::endl;
+      zip_close(za);
+      return 1;
+    }
+    std::string zipName = relPath.generic_string();
+
+    zip_source *src = zip_source_file(za, filePath.string().c_str(), 0, 0);
+    if (!src)
+    {
+      std::cerr << "ZipDirectory: zip_source_file failed for " << filePath.string() << std::endl;
+      zip_close(za);
+      return 1;
+    }
+
+    zip_int64_t idx = zip_file_add(za, zipName.c_str(), src, ZIP_FL_OVERWRITE);
+    if (idx < 0)
+    {
+      std::cerr << "ZipDirectory: zip_file_add failed for " << zipName << std::endl;
+      zip_source_free(src);
+      zip_close(za);
+      return 1;
+    }
+
+    zip_set_file_compression(za, idx, ZIP_CM_DEFLATE, 9);
+  }
+
+  if (zip_close(za) != 0)
+  {
+    std::cerr << "ZipDirectory: zip_close failed for " << outZipPath.string() << std::endl;
+    return 1;
+  }
+
+  return 0;
+}
+
 int Run()
 {
   m_log = m_verbose ? &std::cout : nullptr;
@@ -428,7 +497,7 @@ int Run()
     std::cout << "Writing region feed " << regionDefinition.region_id << std::endl;
     
     std::string outRegionDir = RegionFeedDir() + "/" + regionDefinition.region_id;
-    fs::path outZipPath   = CacheDir() + "/zip/" + regionDefinition.region_id + ".gtfs.zip";
+    fs::path outZipPath = fs::path(ZipOutDir()) / (regionDefinition.region_id + ".gtfs.zip");
 
     // Poly region
     PolyRegion region;
@@ -509,6 +578,14 @@ int Run()
   
         WriteAgencies(agencies, feed, prefix);
       }
+    }
+
+    {
+      ScopedTimer t7("zip region output");
+      if (ZipDirectory(outRegionDir, outZipPath))
+        continue;
+
+      fs::remove_all(outRegionDir);
     }
   }
 

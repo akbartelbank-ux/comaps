@@ -34,6 +34,7 @@ std::string FeedCacheDir();
 int ExtractFeedDir(std::string const &feedFilename);
 int DownloadGtfsFeed(std::string const &api_base, std::string const &feedFilename);
 int ValidateFeed(gtfs::Feed const &feed, std::string const &feedCode);
+int ZipDirectory(fs::path const &inputDir, fs::path const &outZipPath);
 
 inline bool IsSafeZipRelativePath(fs::path const & p)
 {
