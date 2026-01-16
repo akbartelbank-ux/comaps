@@ -18,7 +18,13 @@ std::string_view const kTypeZero = "zero";
 
 std::string GetIsolineName(int altitude, int step, int minAltitude, int maxAltitude)
 {
-  if (step > 10 || abs(altitude) % kNamedAltStep == 0 || maxAltitude - minAltitude <= kNamedAltRange)
+  // #3198  modify this line, which  prevents isolines-step10 to have a label 
+  // if (step > 10 || abs(altitude) % kNamedAltStep == 0 || maxAltitude - minAltitude <= kNamedAltRange)
+  if (step >= 10 || abs(altitude) % kNamedAltStep == 0 || maxAltitude - minAltitude <= kNamedAltRange)
+
+  // the logic remains strange... it seems that the author feared than map would be polluted by isoline-step10 labels
+  //    so he makes them blank, excepted for very flat countries, where the risk of too many isoline-step10 is low
+
     return strings::to_string(altitude);
   return "";
 }
