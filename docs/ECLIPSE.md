@@ -85,6 +85,7 @@ On the **References** tab, check `libs` (except in the `libs` project itself, wh
 
 ## Building
 
+> [!NOTE]
 > So far, we haven’t found a way to configure our toolchain as a builder in Eclipse (which would allow us to have Eclipse build the artifact as needed before running it)  – if you know how to do this, your input is appreciated. Until then, the workaround is to configure the build command as an external tool. The build command must then be launched manually after making changes to the code. After that you can launch the build artifact using Run.
 
 Build and run configurations are relative to a project. Since the code is spread across multiple projects, the recommendation is to configure the build for the project where the frontend resides – `qt` for the desktop app, `tools` for any tools.
@@ -105,6 +106,7 @@ Right-click **Program** in the left pane and select **New configuration**. (One 
 
 ### Configure a builder
 
+> [!WARNING]
 > **This currently does not work, see above.**
 > * The prebuilt binary gets launched but no build happens, not even after changes.
 > * When explicitly starting a build, it fails with an error.
