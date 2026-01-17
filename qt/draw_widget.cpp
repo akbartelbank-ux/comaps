@@ -740,6 +740,12 @@ void DrawWidget::RefreshDrawingRules()
   SetMapStyle(MapStyleDefaultLight);
 }
 
+void DrawWidget::SetMapStyleToCycling()
+{
+  auto const style = m_framework.GetMapStyle();
+  SetMapStyle(MapStyleIsDark(style) ? MapStyle::MapStyleCyclingDark : MapStyle::MapStyleCyclingLight);
+}
+
 void DrawWidget::SetMapStyleToDefault()
 {
   auto const style = m_framework.GetMapStyle();

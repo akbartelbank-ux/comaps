@@ -1,4 +1,5 @@
 #include "map/framework.hpp"
+#include "indexer/map_style.hpp"
 #include "map/benchmark_tools.hpp"
 #include "map/gps_tracker.hpp"
 #include "map/place_page_info.hpp"
@@ -89,6 +90,7 @@ Framework::FixedPosition::FixedPosition()
 namespace
 {
 std::string_view constexpr kMapStyleKey = "MapStyleKeyV1";
+std::string_view constexpr kMapStyleV2Key = "MapStyleKeyV2";
 std::string_view constexpr kAllow3dKey = "Allow3d";
 std::string_view constexpr kAllow3dBuildingsKey = "Buildings3d";
 std::string_view constexpr kAllowAutoZoom = "AutoZoom";
@@ -2536,17 +2538,24 @@ void Framework::SaveIsolinesEnabled(bool enabled)
   settings::Set(kIsolinesEnabledKey, enabled);
 }
 
-bool Framework::LoadOutdoorsEnabled()
+bool Framework::LoadCyclingEnabled()
 {
-  bool enabled;
-  if (!settings::Get(kOutdoorsEnabledKey, enabled))
-    enabled = false;
-  return enabled;
+  string mapStyleStr;
+  if (!settings::Get(kMapStyleKey, mapStyleStr))
+    return false;
+
+  MapStyle mapStyle = MapStyleFromSettings(mapStyleStr);
+  return mapStyle == MapStyleCyclingLight || mapStyle == MapStyleCyclingDark;
 }
 
-void Framework::SaveOutdoorsEnabled(bool enabled)
+bool Framework::LoadOutdoorsEnabled()
 {
-  settings::Set(kOutdoorsEnabledKey, enabled);
+  string mapStyleStr;
+  if (!settings::Get(kMapStyleKey, mapStyleStr))
+    return false;
+
+  MapStyle mapStyle = MapStyleFromSettings(mapStyleStr);
+  return mapStyle == MapStyleOutdoorsLight || mapStyle == MapStyleOutdoorsDark;
 }
 
 void Framework::EnableChoosePositionMode(bool enable, bool enableBounds, m2::PointD const * optionalPosition)
@@ -2596,6 +2605,10 @@ bool Framework::ParseDrapeDebugCommand(string const & query)
     desiredStyle = MapStyleVehicleLight;
   else if (query == "?vdark" || query == "mapstyle:vehicle_dark")
     desiredStyle = MapStyleVehicleDark;
+  else if (query == "?clight" || query == "mapstyle:cycling_light")
+    desiredStyle = MapStyleCyclingLight;
+  else if (query == "?cdark" || query == "mapstyle:cycling_dark")
+    desiredStyle = MapStyleCyclingDark;
   else if (query == "?olight" || query == "mapstyle:outdoors_light")
     desiredStyle = MapStyleOutdoorsLight;
   else if (query == "?odark" || query == "mapstyle:outdoors_dark")

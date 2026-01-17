@@ -68,6 +68,7 @@ public:
   void OnRouteRecommendation(RoutingManager::Recommendation recommendation);
 
   void RefreshDrawingRules();
+  void SetMapStyleToCycling();
   void SetMapStyleToDefault();
   void SetMapStyleToVehicle();
   void SetMapStyleToOutdoors();

@@ -15,6 +15,8 @@ std::string const kSuffixVehicleDark = "_vehicle_dark";
 std::string const kSuffixVehicleLight = "_vehicle_light";
 std::string const kSuffixOutdoorsLight = "_outdoors_light";
 std::string const kSuffixOutdoorsDark = "_outdoors_dark";
+std::string const kSuffixCyclingLight = "_cycling_light";
+std::string const kSuffixCyclingDark = "_cycling_dark";
 
 std::string const kStylesOverrideDir = "styles";
 
@@ -35,6 +37,8 @@ std::string GetStyleRulesSuffix(MapStyle mapStyle)
   case MapStyleVehicleLight: return kSuffixVehicleLight;
   case MapStyleOutdoorsLight: return kSuffixOutdoorsLight;
   case MapStyleOutdoorsDark: return kSuffixOutdoorsDark;
+  case MapStyleCyclingLight: return kSuffixCyclingLight;
+  case MapStyleCyclingDark: return kSuffixCyclingDark;
   case MapStyleMerged: return {};
 
   case MapStyleCount: break;
@@ -55,9 +59,11 @@ std::string GetStyleResourcesSuffix(MapStyle mapStyle)
   {
   case MapStyleDefaultDark:
   case MapStyleVehicleDark:
+  case MapStyleCyclingDark:
   case MapStyleOutdoorsDark: return kSuffixDark;
   case MapStyleDefaultLight:
   case MapStyleVehicleLight:
+  case MapStyleCyclingLight:
   case MapStyleOutdoorsLight: return kSuffixLight;
   case MapStyleMerged: return {};
 

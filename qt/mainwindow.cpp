@@ -296,7 +296,13 @@ void MainWindow::CreateNavigationBar()
 
     m_layers->addAction(QIcon(":/navig64/isolines.png"), tr("Outdoors"),
                         std::bind(&MainWindow::OnLayerEnabled, this, LayerType::OUTDOORS), true);
+                        
+    m_layers->addAction(QIcon(":/navig64/isolines.png"), tr("Cycling"),
+                        std::bind(&MainWindow::OnLayerEnabled, this, LayerType::CYCLING), true);
+                        
+    /* TODO: drop OutdoorsEnabled in favor of a style selector */
     m_layers->setChecked(LayerType::OUTDOORS, m_pDrawWidget->GetFramework().LoadOutdoorsEnabled());
+    m_layers->setChecked(LayerType::CYCLING, m_pDrawWidget->GetFramework().LoadCyclingEnabled());
 
     pToolBar->addWidget(m_layers->create());
     m_layers->setMainIcon(QIcon(":/navig64/layers.png"));
@@ -875,9 +881,20 @@ void MainWindow::SetLayerEnabled(LayerType type, bool enable)
     frm.SaveIsolinesEnabled(enable);
     break;
   case LayerType::OUTDOORS:
-    frm.SaveOutdoorsEnabled(enable);
     if (enable)
+    {
+      m_layers->setChecked(LayerType::CYCLING, false);
       m_pDrawWidget->SetMapStyleToOutdoors();
+    }
+    else
+      m_pDrawWidget->SetMapStyleToDefault();
+    break;
+  case LayerType::CYCLING:
+    if (enable)
+    {
+      m_layers->setChecked(LayerType::OUTDOORS, false);
+      m_pDrawWidget->SetMapStyleToCycling();
+    }
     else
       m_pDrawWidget->SetMapStyleToDefault();
     break;
