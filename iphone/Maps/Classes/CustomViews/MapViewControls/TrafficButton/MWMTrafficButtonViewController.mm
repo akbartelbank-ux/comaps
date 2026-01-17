@@ -168,6 +168,8 @@ NSArray<UIImage *> *imagesWithName(NSString *name) {
     [self handleIsolinesState:[MWMMapOverlayManager isolinesState]];
   } else if ([MWMMapOverlayManager outdoorEnabled]) {
     btn.imageName = @"btn_isoMap_on";
+  } else if ([MWMMapOverlayManager cyclingEnabled]) {
+    btn.imageName = @"btn_isoMap_on";
   } else {
     btn.imageName = @"btn_layers";
   }
@@ -178,13 +180,15 @@ NSArray<UIImage *> *imagesWithName(NSString *name) {
   [MWMMapOverlayManager trafficEnabled] ||
   [MWMMapOverlayManager transitEnabled] ||
   [MWMMapOverlayManager isoLinesEnabled] ||
-  [MWMMapOverlayManager outdoorEnabled];
+  [MWMMapOverlayManager outdoorEnabled] ||
+  [MWMMapOverlayManager cyclingEnabled];
 
   if (needsToDisableMapLayer) {
     [MWMMapOverlayManager setTrafficEnabled:NO];
     [MWMMapOverlayManager setTransitEnabled:NO];
     [MWMMapOverlayManager setIsoLinesEnabled:NO];
     [MWMMapOverlayManager setOutdoorEnabled:NO];
+    [MWMMapOverlayManager setCyclingEnabled:NO];
   } else {
     MWMMapViewControlsManager.manager.menuState = MWMBottomMenuStateLayers;
   }
@@ -210,6 +214,9 @@ NSArray<UIImage *> *imagesWithName(NSString *name) {
   [self applyTheme];
 }
 - (void)onOutdoorStateUpdated {
+  [self applyTheme];
+}
+- (void)onCyclingStateUpdated {
   [self applyTheme];
 }
 

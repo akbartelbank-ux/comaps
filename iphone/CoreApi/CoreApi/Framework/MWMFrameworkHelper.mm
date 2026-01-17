@@ -41,14 +41,23 @@
         return NO;
     }
   }(style);
+  auto const isCycling = ^BOOL(MapStyle style) {
+    switch (style) {
+      case MapStyleCyclingLight:
+      case MapStyleCyclingDark:
+        return YES;
+      default:
+        return NO;
+    }
+  }(style);
   auto const newStyle = ^MapStyle(MWMTheme theme) {
     switch (theme) {
       case MWMThemeDay:
-        return isOutdoor ? MapStyleOutdoorsLight : MapStyleDefaultLight;
+        return isOutdoor ? MapStyleOutdoorsLight : (isCycling ? MapStyleCyclingLight : MapStyleDefaultLight);
       case MWMThemeVehicleDay:
         return MapStyleVehicleLight;
       case MWMThemeNight:
-        return isOutdoor ? MapStyleOutdoorsDark : MapStyleDefaultDark;
+        return isOutdoor ? MapStyleOutdoorsDark : (isCycling ? MapStyleCyclingDark : MapStyleDefaultDark);
       case MWMThemeVehicleNight:
         return MapStyleVehicleDark;
       case MWMThemeAuto:

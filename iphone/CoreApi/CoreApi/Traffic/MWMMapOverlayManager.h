@@ -29,6 +29,11 @@ typedef NS_ENUM(NSUInteger, MWMMapOverlayOutdoorState) {
   MWMMapOverlayOutdoorStateEnabled,
 } NS_SWIFT_NAME(MapOverlayOutdoorState);
 
+typedef NS_ENUM(NSUInteger, MWMMapOverlayCyclingState) {
+  MWMMapOverlayCyclingStateDisabled,
+  MWMMapOverlayCyclingStateEnabled,
+} NS_SWIFT_NAME(MapOverlayCyclingState);
+
 NS_SWIFT_NAME(MapOverlayManagerObserver)
 @protocol MWMMapOverlayManagerObserver <NSObject>
 
@@ -37,6 +42,7 @@ NS_SWIFT_NAME(MapOverlayManagerObserver)
 - (void)onTransitStateUpdated;
 - (void)onIsoLinesStateUpdated;
 - (void)onOutdoorStateUpdated;
+- (void)onCyclingStateUpdated;
 
 @end
 
@@ -50,16 +56,19 @@ NS_SWIFT_NAME(MapOverlayManager)
 + (MWMMapOverlayTransitState)transitState;
 + (MWMMapOverlayIsolinesState)isolinesState;
 + (MWMMapOverlayOutdoorState)outdoorState;
++ (MWMMapOverlayCyclingState)cyclingState;
 
 + (BOOL)trafficEnabled;
 + (BOOL)transitEnabled;
 + (BOOL)isoLinesEnabled;
 + (BOOL)isolinesVisible;
 + (BOOL)outdoorEnabled;
++ (BOOL)cyclingEnabled;
 
 + (void)setTrafficEnabled:(BOOL)enable;
 + (void)setTransitEnabled:(BOOL)enable;
 + (void)setIsoLinesEnabled:(BOOL)enable;
 + (void)setOutdoorEnabled:(BOOL)enable;
++ (void)setCyclingEnabled:(BOOL)enable;
 
 @end

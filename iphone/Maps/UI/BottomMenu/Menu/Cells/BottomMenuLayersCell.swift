@@ -13,6 +13,11 @@ class BottomMenuLayersCell: UITableViewCell {
       updateIsoLinesButton()
     }
   }
+  @IBOutlet private var cyclingButton: BottomMenuLayerButton! {
+    didSet {
+      updateCyclingButton()
+    }
+  }
   @IBOutlet private var outdoorButton: BottomMenuLayerButton! {
     didSet {
       updateOutdoorButton()
@@ -31,6 +36,7 @@ class BottomMenuLayersCell: UITableViewCell {
   private func setupButtons() {
     outdoorButton.setupWith(image: UIImage(resource: .btnMenuOutdoors), text: L("button_layer_outdoor"))
     isoLinesButton.setupWith(image: UIImage(resource: .btnMenuIsomaps), text: L("button_layer_isolines"))
+    cyclingButton.setupWith(image: UIImage(resource: .btnMenuCycling), text: L("button_layer_cycling"))
     subwayButton.setupWith(image: UIImage(resource: .btnMenuSubway), text: L("button_layer_subway"))
   }
 
@@ -50,6 +56,11 @@ class BottomMenuLayersCell: UITableViewCell {
   private func updateIsoLinesButton() {
     let enabled = MapOverlayManager.isoLinesEnabled()
     isoLinesButton.setStyleAndApply(styleFor(enabled))
+  }
+    
+  private func updateCyclingButton() {
+    let enabled = MapOverlayManager.cyclingEnabled()
+    cyclingButton.setStyleAndApply(styleFor(enabled))
   }
     
   private func updateOutdoorButton() {
@@ -75,6 +86,11 @@ class BottomMenuLayersCell: UITableViewCell {
     let enable = !MapOverlayManager.outdoorEnabled()
     MapOverlayManager.setOutdoorEnabled(enable)
   }
+    
+  @IBAction func onCyclingButton(_ sender: Any) {
+    let enable = !MapOverlayManager.cyclingEnabled()
+    MapOverlayManager.setCyclingEnabled(enable)
+  }
 }
 
 extension BottomMenuLayersCell: MapOverlayManagerObserver {
@@ -88,6 +104,10 @@ extension BottomMenuLayersCell: MapOverlayManagerObserver {
     
   func onOutdoorStateUpdated() {
     updateOutdoorButton()
+  }
+
+  func onCyclingStateUpdated() {
+    updateCyclingButton()
   }
 }
 

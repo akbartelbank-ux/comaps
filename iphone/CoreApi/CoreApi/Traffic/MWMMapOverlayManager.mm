@@ -4,6 +4,7 @@
 
 static NSString *kGuidesWasShown = @"guidesWasShown";
 static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
+static NSString *didChangeCyclingMapStyle = @"didChangeCyclingMapStyle";
 
 @interface MWMMapOverlayManager ()
 
@@ -53,6 +54,13 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
       for (id<MWMMapOverlayManagerObserver> observer in self.observers) {
         if ([observer respondsToSelector:@selector(onOutdoorStateUpdated)]) {
           [observer onOutdoorStateUpdated];
+        }
+      }
+    }];
+    [NSNotificationCenter.defaultCenter addObserverForName:didChangeCyclingMapStyle object:nil queue:nil usingBlock:^(NSNotification * _Nonnull notification) {
+      for (id<MWMMapOverlayManagerObserver> observer in self.observers) {
+        if ([observer respondsToSelector:@selector(onCyclingStateUpdated)]) {
+          [observer onCyclingStateUpdated];
         }
       }
     }];
@@ -127,6 +135,16 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
   }
 }
 
++ (MWMMapOverlayCyclingState)cyclingState {
+  switch (GetFramework().GetMapStyle()) {
+    case MapStyleCyclingLight:
+    case MapStyleCyclingDark:
+      return MWMMapOverlayCyclingStateEnabled;
+    default:
+      return MWMMapOverlayCyclingStateDisabled;
+  }
+}
+
 + (BOOL)trafficEnabled {
   return self.trafficState != MWMMapOverlayTrafficStateDisabled;
 }
@@ -147,6 +165,10 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
   return self.outdoorState != MWMMapOverlayOutdoorStateDisabled;
 }
 
++ (BOOL)cyclingEnabled {
+  return self.cyclingState != MWMMapOverlayCyclingStateDisabled;
+}
+
 + (void)setTrafficEnabled:(BOOL)enable {
   if (enable) {
     [self setTransitEnabled:false];
@@ -163,6 +185,7 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
     [self setTrafficEnabled:!enable];
     [self setIsoLinesEnabled:false];
     [self setOutdoorEnabled:false];
+    [self setCyclingEnabled:false];
   }
 
   auto &f = GetFramework();
@@ -185,6 +208,7 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
   if (enable) {
     [self setTransitEnabled:false];
     [self setTrafficEnabled:false];
+    [self setCyclingEnabled:false];
   }
 
   auto &f = GetFramework();
@@ -205,6 +229,33 @@ static NSString *didChangeOutdoorMapStyle = @"didChangeOutdoorMapStyle";
 
   // TODO: - Observing for the selected/deselected state of the Outdoor style should be implemented not by NSNotificationCenter but the same way as for IsoLines with 'GetFramework().GetIsolinesManager().SetStateListener'.
   [NSNotificationCenter.defaultCenter postNotificationName:didChangeOutdoorMapStyle object:nil];
+}
+
++ (void)setCyclingEnabled:(BOOL)enable {
+  if (enable) {
+    [self setTransitEnabled:false];
+    [self setTrafficEnabled:false];
+    [self setOutdoorEnabled:false];
+  }
+
+  auto &f = GetFramework();
+  switch (f.GetMapStyle()) {
+    case MapStyleDefaultLight:
+    case MapStyleVehicleLight:
+    case MapStyleCyclingLight:
+      f.SetMapStyle(enable ? MapStyleCyclingLight : MapStyleDefaultLight);
+      break;
+    case MapStyleDefaultDark:
+    case MapStyleVehicleDark:
+    case MapStyleCyclingDark:
+      f.SetMapStyle(enable ? MapStyleCyclingDark : MapStyleDefaultDark);
+      break;
+    default:
+      break;
+  }
+
+  // TODO: - Observing for the selected/deselected state of the Cycling style should be implemented not by NSNotificationCenter but the same way as for IsoLines with 'GetFramework().GetIsolinesManager().SetStateListener'.
+  [NSNotificationCenter.defaultCenter postNotificationName:didChangeCyclingMapStyle object:nil];
 }
 
 @end
