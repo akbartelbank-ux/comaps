@@ -38,6 +38,8 @@ BuildDrawingRules default  light _default_light
 BuildDrawingRules default  dark _default_dark
 BuildDrawingRules outdoors  light _outdoors_light
 BuildDrawingRules outdoors  dark _outdoors_dark
+BuildDrawingRules cycling  light _cycling_light
+BuildDrawingRules cycling  dark _cycling_dark
 # Keep vehicle style last to produce same visibility.txt & classificator.txt
 BuildDrawingRules vehicle  light _vehicle_light
 BuildDrawingRules vehicle  dark _vehicle_dark
@@ -57,6 +59,7 @@ python3 "$OMIM_PATH/tools/python/stylesheet/drules_merge.py" \
   "$DATA_PATH/drules_proto_default_light.bin" \
   "$DATA_PATH/drules_proto_vehicle_light.bin" \
   "$DATA_PATH/drules_proto_outdoors_light.bin" \
+  "$DATA_PATH/drules_proto_cycling_light.bin" \
   "$DATA_PATH/drules_proto.bin" \
   "$DATA_PATH/drules_proto.txt" \
    > /dev/null
