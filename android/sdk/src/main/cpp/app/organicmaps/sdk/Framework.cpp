@@ -1553,10 +1553,9 @@ JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeIsIsolinesLa
   return static_cast<jboolean>(frm()->LoadIsolinesEnabled());
 }
 
-JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetOutdoorsLayerEnabled(JNIEnv * env, jclass,
-                                                                                        jboolean enabled)
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeIsCyclingLayerEnabled(JNIEnv * env, jclass)
 {
-  frm()->SaveOutdoorsEnabled(enabled);
+  return static_cast<jboolean>(frm()->LoadCyclingEnabled());
 }
 
 JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeIsOutdoorsLayerEnabled(JNIEnv * env, jclass)

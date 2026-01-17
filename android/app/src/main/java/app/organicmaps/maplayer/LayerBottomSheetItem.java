@@ -40,6 +40,10 @@ public class LayerBottomSheetItem
             drawableResId = R.drawable.ic_layers_outdoors;
             yield R.string.button_layer_outdoor;
         }
+        case CYCLING -> {
+            drawableResId = R.drawable.ic_layers_cycling;
+            yield R.string.button_layercycling;
+        }
         case SUBWAY -> {
             drawableResId = R.drawable.ic_layers_subway;
             yield R.string.subway;

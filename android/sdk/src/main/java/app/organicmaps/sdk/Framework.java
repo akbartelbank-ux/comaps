@@ -298,6 +298,10 @@ public class Framework
 
   public static native boolean nativeIsOutdoorsLayerEnabled();
 
+  public static native void nativeSetCyclingLayerEnabled(boolean enabled);
+
+  public static native boolean nativeIsCyclingLayerEnabled();
+
   @NonNull
   public static native MapObject nativeDeleteBookmarkFromMapObject();
 

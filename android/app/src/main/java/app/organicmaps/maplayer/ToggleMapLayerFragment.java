@@ -76,6 +76,8 @@ public class ToggleMapLayerFragment extends Fragment
     // TODO: dirty hack :(
     if (mode == Mode.OUTDOORS)
       ThemeSwitcher.INSTANCE.restart(true);
+    else if (mode == Mode.CYCLING)
+      ThemeSwitcher.INSTANCE.restart(true);
     mAdapter.notifyDataSetChanged();
     mMapButtonsController.updateLayerButton();
     if (MwmApplication.from(context).getIsolinesManager().shouldShowNotification())

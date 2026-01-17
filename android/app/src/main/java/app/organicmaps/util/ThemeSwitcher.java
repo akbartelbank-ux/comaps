@@ -96,6 +96,8 @@ public enum ThemeSwitcher
         style = MapStyle.VehicleDark;
       else if (Framework.nativeIsOutdoorsLayerEnabled())
         style = MapStyle.OutdoorsDark;
+      else if (Framework.nativeIsCyclingLayerEnabled())
+        style = MapStyle.CyclingDark;
       else
         style = MapStyle.Dark;
     }
@@ -109,6 +111,8 @@ public enum ThemeSwitcher
         style = MapStyle.VehicleClear;
       else if (Framework.nativeIsOutdoorsLayerEnabled())
         style = MapStyle.OutdoorsClear;
+      else if (Framework.nativeIsCyclingLayerEnabled())
+        style = MapStyle.CyclingClear;
       else
         style = MapStyle.Clear;
     }
