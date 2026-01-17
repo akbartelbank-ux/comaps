@@ -96,26 +96,26 @@ amenity-fire_station                                # area z15- (also has icon z
 amenity-fuel                                        # area z15- (also has icon z14-, caption(optional) z14-)
 amenity-marketplace                                 # area z15- (also has icon z16-, caption(optional) z16-)
 amenity-police                                      # area z15- (also has icon z16-, caption(optional) z17-)
-amenity-ranger_station                              # area z13- (also has icon z13-, caption(optional) z14-)
+amenity-ranger_station                              # area z13- (also has icon z15-, caption(optional) z15-)
 amenity-recycling-centre                            # area z15- (also has icon z16-, caption(optional) z16-)
 amenity-social_facility                             # area z15- (also has icon z17-, caption(optional) z17-)
 amenity-vehicle_inspection                          # area z15- (also has icon z16-, caption(optional) z16-)
-emergency-mountain_rescue                           # area z13- (also has icon z12-, caption(optional) z12-)
+emergency-mountain_rescue                           # area z13- (also has icon z16-, caption(optional) z16-)
 highway-pedestrian-area                             # area z14- (also has line z13-, pathtext z14-)
 highway-pedestrian-square                           # area z14- (also has line z13-, pathtext z14-)
-highway-rest_area                                   # area z13- (also has icon z14-, caption(optional) z15-)
+highway-rest_area                                   # area z13- (also has icon z15-, caption(optional) z15-)
 highway-services                                    # area z13- (also has icon z14-, caption(optional) z14-)
 landuse-garages                                     # area z13- (also has caption z15-)
 leisure-dog_park                                    # area z15- (also has icon z16-, caption(optional) z16-)
 leisure-resort                                      # area z13- (also has icon z16-, caption(optional) z16-)
 leisure-water_park                                  # area z13- (also has icon z16-, caption(optional) z16-)
 office-diplomatic                                   # area z15- (also has icon z17-, caption(optional) z17-)
-tourism-camp_site                                   # area z13- (also has icon z13-, caption(optional) z13-)
-tourism-information-office                          # area z15- (also has icon z13-, caption(optional) z14-)
-tourism-information-visitor_centre                  # area z13- (also has icon z13-, caption(optional) z14-)
+tourism-camp_site                                   # area z13- (also has icon z16-, caption(optional) z16-)
+tourism-information-office                          # area z15- (also has icon z15-, caption(optional) z15-)
+tourism-information-visitor_centre                  # area z13- (also has icon z15-, caption(optional) z15-)
 === 170
 
-highway-footway-area                                # area z14- (also has line z11-, pathtext z13-)
+highway-footway-area                                # area z14- (also has line z15-, pathtext z15-)
 leisure-track-area                                  # area z15- (also has caption z16-)
 === 160
 
@@ -186,7 +186,7 @@ landuse-village_green                               # area z12-
 landuse-vineyard                                    # area z12- (also has caption z15-)
 leisure-fitness_station                             # area z15- (also has icon z17-, caption(optional) z17-)
 leisure-pitch                                       # area z15- (also has icon z17-, caption(optional) z17-)
-natural-bare_rock                                   # area z11- (also has caption z13-)
+natural-bare_rock                                   # area z11- (also has caption z14-)
 natural-scree                                       # area z11-
 natural-shingle                                     # area z12-
 === 80
@@ -200,10 +200,10 @@ leisure-park-permissive                             # area z10- (also has icon z
 leisure-park-private                                # area z10- (also has icon z14-, caption(optional) z14-)
 === 70
 
-landuse-forest                                      # area z10- (also has icon z12-, caption(optional) z13-)
-landuse-forest-coniferous                           # area z10- (also has icon z12-, caption(optional) z13-)
-landuse-forest-deciduous                            # area z10- (also has icon z12-, caption(optional) z13-)
-landuse-forest-mixed                                # area z10- (also has icon z12-, caption(optional) z13-)
+landuse-forest                                      # area z10- (also has icon z13-, caption(optional) z14-)
+landuse-forest-coniferous                           # area z10- (also has icon z13-, caption(optional) z14-)
+landuse-forest-deciduous                            # area z10- (also has icon z13-, caption(optional) z14-)
+landuse-forest-mixed                                # area z10- (also has icon z13-, caption(optional) z14-)
 === 60
 
 amenity-waste_transfer_station                      # area z13- (also has icon z17-, caption(optional) z18-)
@@ -218,13 +218,13 @@ power-generator                                     # area z13- (also has icon z
 power-generator-gas                                 # area z13- (also has icon z17-)
 power-generator-hydro                               # area z13- (also has icon z17-)
 power-generator-solar                               # area z13-
-power-generator-wind                                # area z13- (also has icon z13-, caption(optional) z16-)
+power-generator-wind                                # area z13- (also has icon z15-, caption(optional) z18-)
 power-plant                                         # area z13- (also has icon z17-)
 power-plant-coal                                    # area z13- (also has icon z17-)
 power-plant-gas                                     # area z13- (also has icon z17-)
 power-plant-hydro                                   # area z13- (also has icon z17-)
 power-plant-solar                                   # area z13- (also has icon z17-)
-power-plant-wind                                    # area z13- (also has icon z13-, caption(optional) z16-)
+power-plant-wind                                    # area z13- (also has icon z15-, caption(optional) z16-)
 power-substation                                    # area z13- (also has icon z17-, caption(optional) z18-)
 === 50
 
@@ -242,9 +242,9 @@ aeroway-aerodrome-international                     # area z10- (also has icon z
 landuse-education                                   # area z13-
 landuse-retail                                      # area z13- (also has caption z16-)
 leisure-beach_resort                                # area z10- (also has icon z16-, caption(optional) z16-)
-natural-beach                                       # area z10- (also has caption z14-)
-natural-beach-gravel                                # area z10- (also has caption z14-)
-natural-beach-sand                                  # area z10- (also has caption z14-)
+natural-beach                                       # area z10- (also has caption z15-)
+natural-beach-gravel                                # area z10- (also has caption z15-)
+natural-beach-sand                                  # area z10- (also has caption z15-)
 natural-desert                                      # area z1- (also has caption z14-)
 natural-glacier                                     # area z1-
 natural-sand                                        # area z1- (also has caption z15-)
