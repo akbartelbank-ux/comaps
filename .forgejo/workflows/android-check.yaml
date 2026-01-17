@@ -65,7 +65,7 @@ jobs:
     name: Android Lint
     runs-on: ubuntu-latest
     container:
-      image: codeberg.org/comaps/docker-android-sdk:e095e0487173
+      image: codeberg.org/comaps/docker-android-sdk:ubuntu-standalone-zy-docker
       options: --user root
     steps:
       - name: Checkout sources
@@ -101,7 +101,7 @@ jobs:
     name: Build Android Debug
     runs-on: ubuntu-latest
     container:
-      image: codeberg.org/comaps/docker-android-sdk:e095e0487173
+      image: codeberg.org/comaps/docker-android-sdk:ubuntu-standalone-zy-docker
       options: --user root
     strategy:
       fail-fast: false
