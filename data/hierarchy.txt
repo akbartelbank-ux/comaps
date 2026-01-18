@@ -503,13 +503,51 @@ India;Q668;in;hi,mr,en,gu,ta,te,bn,as,kn,ml,pa
  India_Chandigarh;Q43433
  India_Punjab;Q22424;;pa
 Indonesia;Q252;id;id
- Indonesia_Central;Q3812,Q3795
- Indonesia_West;Q3492
- Indonesia_Jawa Tengah;Q3557
- Indonesia_Jawa Barat;Q3724
- Indonesia_Nusa Tenggara;Q3803
- Indonesia_Jawa Timur;Q3586
- Indonesia_East;Q252-East
+ Indonesia_Sumatra;Q3492
+  Indonesia_Sumatra_Aceh;Q1823
+  Indonesia_Sumatra_North Sumatra;Q2140
+  Indonesia_Sumatra_West Sumatra;Q2772
+  Indonesia_Sumatra_Riau;Q2772
+  Indonesia_Sumatra_Jambi;Q2051
+  Indonesia_Sumatra_South Sumatra;Q2271
+  Indonesia_Sumatra_Bengkulu;Q1890
+  Indonesia_Sumatra_Lampung;Q2110
+  Indonesia_Sumatra_Bangka Belitung Islands;Q1866
+  Indonesia_Sumatra_Riau Islands;Q2223
+ Indonesia_Java;Q3757
+  Indonesia_Java_Jakarta;Q3630
+  Indonesia_Java_West Java;Q3724
+  Indonesia_Java_Central Java;Q3557
+  Indonesia_Java_Yogyakarta;Q3741
+  Indonesia_Java_East Java;Q3586
+  Indonesia_Java_Banten;Q3540
+ Indonesia_Lesser Sunda Islands;Q3803
+  Indonesia_Lesser Sunda Islands_Bali;Q3125978
+  Indonesia_Lesser Sunda Islands_West Nusa Tenggara;Q5062
+  Indonesia_Lesser Sunda Islands_East Nusa Tenggara;Q5061
+ Indonesia_Kalimantan;Q3795
+  Indonesia_Kalimantan_West Kalimantan;Q3916
+  Indonesia_Kalimantan_Central Kalimantan;Q3891
+  Indonesia_Kalimantan_South Kalimantan;Q3906
+  Indonesia_Kalimantan_East Kalimantan;Q3899
+  Indonesia_Kalimantan_North Kalimantan;Q3903
+ Indonesia_Sulawesi;Q3812
+  Indonesia_Sulawesi_North Sulawesi;Q5068
+  Indonesia_Sulawesi_Central Sulawesi;Q5065
+  Indonesia_Sulawesi_South Sulawesi;Q5078
+  Indonesia_Sulawesi_Southeast Sulawesi;Q5075
+  Indonesia_Sulawesi_Gorontalo;Q2501174
+  Indonesia_Sulawesi_West Sulawesi;Q5082
+ Indonesia_Maluku Islands;Q3827
+  Indonesia_Maluku Islands_Maluku;Q5093
+  Indonesia_Maluku Islands_North Maluku;Q5094
+ Indonesia_Papua;Q3845
+  Indonesia_Papua_Papua;Q5095
+  Indonesia_Papua_West Papua;Q5096
+  Indonesia_Papua_South Papua;Q61439296
+  Indonesia_Papua_Central Papua;Q12486766
+  Indonesia_Papua_Highland Papua;Q112810104
+  Indonesia_Papua_Southwest Papua;Q115253263
 Iran;Q794;ir;fa
  Iran_East;Q794-East
  Iran_South;Q794-South

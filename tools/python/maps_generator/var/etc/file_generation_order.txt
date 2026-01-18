@@ -80,7 +80,8 @@ Spain_Catalonia_Provincia de Barcelona	14078.539368
 US_Florida_Miami	13988.471148999999
 China_Yunnan	13600.030966999999
 Germany_North Rhine-Westphalia_Regierungsbezirk Koln_Koln	13565.935652
-Indonesia_Jawa Tengah	13561.327840000002
+Indonesia_Java_Central Java	13561.327840000002
+Indonesia_Java_Yogyakarta	13561.327840000002
 Hungary_Transdanubia	13178.985371
 US_Tennessee_West	13089.980008
 Mexico_Central_West	13055.474194
@@ -128,7 +129,9 @@ Netherlands_Limburg	9824.131619
 Germany_Lower Saxony_Oldenburg	9802.130115
 US_Wisconsin_Milwaukee	9781.374491
 Kazakhstan_South	9693.699182
-Indonesia_Jawa Barat	9679.6283
+Indonesia_Java_West Java	9679.6283
+Indonesia_Java_Jakarta	9679.6283
+Indonesia_Java_Banten	9679.6283
 US_Washington_Seattle	9643.148148
 Spain_Valencian Community	9626.420225
 US_Alabama_Montgomery	9621.983828
@@ -170,7 +173,7 @@ Spain_Castile and Leon_East	7930.384058000001
 Germany_North Rhine-Westphalia_Regierungsbezirk Koln_Aachen	7846.41325
 Bulgaria_West	7788.977175
 US_North Carolina_Greensboro	7707.53431
-Indonesia_Jawa Timur	7686.080061
+Indonesia_Java_East Java	7686.080061
 US_Missouri_St Louis	7669.313902999999
 France_Midi-Pyrenees_Haute-Garonne	7654.371497
 US_Virginia_Lynchburg	7609.159638
@@ -350,7 +353,17 @@ Philippines_Luzon_Manila	3924.951963
 US_Oklahoma_Oklahoma	3916.112697
 Germany_Free State of Bavaria_Upper Bavaria_Ingolstadt	3900.8861049999996
 US_Kentucky_East	3897.413584
-Indonesia_Central	3865.495089
+Indonesia_Kalimantan_West Kalimantan	3865.495089
+Indonesia_Kalimantan_Central Kalimantan	3865.495089
+Indonesia_Kalimantan_South Kalimantan	3865.495089
+Indonesia_Kalimantan_East Kalimantan	3865.495089
+Indonesia_Kalimantan_North Kalimantan	3865.495089
+Indonesia_Sulawesi_North Sulawesi	3865.495089
+Indonesia_Sulawesi_Central Sulawesi	3865.495089
+Indonesia_Sulawesi_South Sulawesi	3865.495089
+Indonesia_Sulawesi_Southeast Sulawesi	3865.495089
+Indonesia_Sulawesi_Gorontalo	3865.495089
+Indonesia_Sulawesi_West Sulawesi	3865.495089
 Slovakia_Region of Kosice	3862.9184480000004
 Germany_Lower Saxony_Bremen_Munster	3861.241729
 Canada_Alberta_South	3857.728177
@@ -870,7 +883,16 @@ The Gambia	607.196185
 Italy_Piemont_Biella	599.23614
 Jordan	599.197809
 Brazil_Goias_North	597.3709339999999
-Indonesia_West	597.212976
+Indonesia_Sumatra_Aceh	597.212976
+Indonesia_Sumatra_North Sumatra	597.212976
+Indonesia_Sumatra_West Sumatra	597.212976
+Indonesia_Sumatra_Riau	597.212976
+Indonesia_Sumatra_Jambi	597.212976
+Indonesia_Sumatra_South Sumatra	597.212976
+Indonesia_Sumatra_Bengkulu	597.212976
+Indonesia_Sumatra_Lampung	597.212976
+Indonesia_Sumatra_Bangka Belitung Islands	597.212976
+Indonesia_Sumatra_Riau Islands	597.212976
 Japan_Tohoku_Iwate	595.481178
 Russia_Vologda Oblast	588.492583
 Congo-Kinshasa_Kivu	583.310925
@@ -902,7 +924,9 @@ China_Liaoning	487.997632
 Japan_Kyushu Region_Nagasaki	485.67607
 Mongolia	480.398253
 Cyprus	479.851273
-Indonesia_Nusa Tenggara	478.93555
+Indonesia_Lesser Sunda Islands_Bali	478.93555
+Indonesia_Lesser Sunda Islands_West Nusa Tenggara	478.93555
+Indonesia_Lesser Sunda Islands_East Nusa Tenggara	478.93555
 Ukraine_Volyn Oblast	471.01777899999996
 Russia_Smolensk Oblast	469.402634
 Central African Republic	469.073648
@@ -1027,7 +1051,14 @@ China_Ningxia Hui	172.15796699999999
 Eritrea	171.898505
 Russia_Republic of Karelia_North	168.99328
 India_Meghalaya	166.699804
-Indonesia_East	166.318692
+Indonesia_Maluku Islands_Maluku	166.318692
+Indonesia_Maluku Islands_North Maluku	166.318692
+Indonesia_Papua_Papua	166.318692
+Indonesia_Papua_West Papua	166.318692
+Indonesia_Papua_South Papua	166.318692
+Indonesia_Papua_Central Papua	166.318692
+Indonesia_Papua_Highland Papua	166.318692
+Indonesia_Papua_Southwest Papua	166.318692
 Russia_Buryatia	166.28977799999998
 Russia_Yamalo-Nenets Autonomous Okrug	165.79313
 Canada_Northwest Territories_East	163.467569
