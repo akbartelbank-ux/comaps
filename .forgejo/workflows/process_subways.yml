@@ -1,6 +1,11 @@
 name: compare_subways
 on:
   workflow_dispatch: # Manual trigger
+    subways-branch:
+      description: 'Check out a different subways repo branch?'
+      required: true
+      type: string
+      default: master
   schedule:
     # Run daily at 00:00 UTC
     - cron: '0 0 * * *'
@@ -44,7 +49,7 @@ jobs:
         shell: bash
         run: |
           cd ~
-          git clone --depth 1 --single-branch https://codeberg.org/comaps/subways.git
+          git clone --depth 1 -b ${{ inputs.subways-branch }} --single-branch https://codeberg.org/comaps/subways.git
 
   update-planet-pbf:
     name: Update PBF Planet
