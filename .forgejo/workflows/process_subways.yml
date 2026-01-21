@@ -1,11 +1,12 @@
 name: compare_subways
 on:
   workflow_dispatch: # Manual trigger
-    subways-branch:
-      description: 'Check out a different subways repo branch?'
-      required: true
-      type: string
-      default: master
+    inputs:
+      subways-branch:
+        description: 'Check out a different subways repo branch?'
+        required: true
+        type: string
+        default: master
   schedule:
     # Run daily at 00:00 UTC
     - cron: '0 0 * * *'
