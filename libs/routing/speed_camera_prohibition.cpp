@@ -11,16 +11,16 @@ using CountrySetT = std::unordered_set<std::string_view>;
 
 // List of country names where mwm should be generated without speed cameras.
 CountrySetT kSpeedCamerasProhibitedCountries = {
-    "Germany",
-    "Macedonia",
+    "Bosnia and Herzegovina",
     "Switzerland",
     "Turkey",
-    "Bosnia and Herzegovina",
 };
 
 // List of country names where an end user should be warned about speed cameras.
 CountrySetT kSpeedCamerasPartlyProhibitedCountries = {
     "France",
+    "Germany",
+    "Macedonia",
 };
 
 bool IsMwmContained(platform::CountryFile const & mwm, CountrySetT const & countryList)
