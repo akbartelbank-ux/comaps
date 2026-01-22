@@ -22,16 +22,12 @@ jobs:
         shell: bash
         run: |
           apt-get update
-          apt-get install -y flatpak dbus --no-install-recommends
-          mkdir /run/dbus
-          dbus-daemon --system
-          flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install -y org.flatpak.Builder
+          apt-get install -y appstream flatpak-builder
 
       - name: Lint appstream data with flatpak Builder
         shell: bash
-        run: flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream packaging/app.comaps.comaps.metainfo.xml
+        run: flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
 
       - name: Run appstreamcli in pedantic mode
         shell: bash
-        run: flatpak run --command=appstreamcli org.flatpak.Builder validate --pedantic packaging/app.comaps.comaps.metainfo.xml
+        run: appstreamcli validate --pedantic packaging/app.comaps.comaps.metainfo.xml
