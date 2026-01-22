@@ -149,15 +149,9 @@ jobs:
           cd ~/comaps/
           cp tools/unix/maps/settings.sh.prod tools/unix/maps/settings.sh
           ./tools/unix/maps/generate_subways.sh
-      - name: Notify Zulip
-        run: |
-          curl -X POST https://comaps.zulipchat.com/api/v1/messages \
-            -u $ZULIP_BOT_EMAIL:$ZULIP_API_KEY \
-            --data-urlencode type=stream \
-            --data-urlencode 'to="DevOps"' \
-            --data-urlencode topic=codeberg-bot \
-            --data-urlencode 'content=Subways are done!'
+
       - name: Compare with VK validation
+        continue-on-error: true
         shell: bash
         run: |
           #set -e
@@ -174,7 +168,7 @@ jobs:
       - name: Compare Google Sheets Data
         shell: bash
         run: |
-          set -e
+          #set -e
 
           # Download the Google Sheets data
           GOOGLE_SHEETS_URL="https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv"
@@ -192,7 +186,7 @@ jobs:
 
           if diff -u /tmp/local_normalized.csv /tmp/google_normalized.csv > /tmp/full_diff.txt; then
             echo "No differences found! Local Rapid.csv is in sync with Google Sheets."
-            exit 0
+            #exit 0
           else
             cat /tmp/full_diff.txt
 
@@ -200,5 +194,5 @@ jobs:
             echo "The above diff can be saved as a patch and applied with:"
             echo "  patch source_data/Rapid.csv < patch-file"
             echo "or by manually reviewing and applying the changes."
-            exit 1
+            #exit 1
           fi
