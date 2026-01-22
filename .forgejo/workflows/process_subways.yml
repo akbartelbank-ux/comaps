@@ -170,6 +170,8 @@ jobs:
         run: |
           #set -e
 
+          cd ~/subways
+
           # Download the Google Sheets data
           GOOGLE_SHEETS_URL="https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv"
           echo "Downloading Google Sheets data from: $GOOGLE_SHEETS_URL"
