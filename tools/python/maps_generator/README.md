@@ -22,12 +22,14 @@ git checkout 2023.06.04-13-android
 
 The app version can be found in the "About" section of CoMaps.
 
-2. Build the `generator_tool` binary (run from the root of the repo):
+2. Build the `generator_tool` binary , and also `topography_generator_tool` if you want to generate isolines  ( From the root of the repo):
 
 ```sh
 ./tools/unix/build_omim.sh -r generator_tool
 ./tools/unix/build_omim.sh -r world_roads_builder_tool
 ./tools/unix/build_omim.sh -r mwm_diff_tool
+
+./tools/unix/build_omim.sh -r topography_generator_tool
 ```
 
 3. Go to the `python` directory:
@@ -53,6 +55,13 @@ cp maps_generator/var/etc/map_generator.ini.default maps_generator/var/etc/map_g
 Ensure that `OMIM_PATH` is set correctly.
 The default `PLANET_URL` setting makes the generator to download an OpenStreetMap dump file for the North Macedonia from [Geofabrik](http://download.geofabrik.de/index.html). Change `PLANET_URL` and `PLANET_MD5_URL` to get a region you want.
 
+Note: You don't need to download osm data file at each generation. You can put it in a local directory, without forgetting the .md5 checksum file. 
+
+In this case, use the file://  syntax, like   `file://${Developer:OMIM_PATH}/../pbf/macedonia-latest.osm.pbf`
+
+*Caution! On Unix do not use ~ to replace the home directory. It may work, but not in all cases ...*
+
+
 ## Basic Usage
 
 Make sure you are in the `tools/python` repo directory for starting the generator.
@@ -60,9 +69,19 @@ Make sure you are in the `tools/python` repo directory for starting the generato
 ```sh
 cd tools/python
 ```
+#### Generating isolines (optional)
+If you want the map to contain isolines, you must first generate them, using the instructions in [ISOLINES.md](../../../docs/ISOLINES.md)
 
+This work is to do only once.
+
+For the next step, do not forget to modify the configuration file `map_generator.ini` : declare directories used for isolines generation:
+- SRTM_PATH : directory containing .hgt files
+- ISOLINES_PATH : directory containing the generated isolines
+
+#### Building the map
 Build a `.mwm` map file for North Macedonia without using coastlines (it's a land-locked country anyway):
-```sh
+
+```
 python3 -m maps_generator --countries="Macedonia" --skip="Coastline"
 ```
 
@@ -184,3 +203,11 @@ E.g.,
 I(1) 0.11666 platform/string_storage_base.cpp:24 StringStorageBase(): Settings path: /Users/<user-name>/Library/Developer/CoreSimulator/Devices/EFE74BF2-2871-4364-A633-BC8F1BAB9DF3/data/Containers/Data/Application/252BDFA5-3E60-43A6-B09C-158BC55DC450/Documents/settings.ini
 ```
 In this folder the map file is in a YYMMDD subfolder
+
+## Changing Map Borders
+
+> TODO: this section is a work in progress and is probably missing parts.
+
+- Edit the various `data/borders/*.poly` files as needed, ideally sharing nodes between polygons to avoid gaps.
+  - These are Osmosis Polygon "osmpoly" files and there are multiple tools and editing options available: https://wiki.openstreetmap.org/wiki/Osmosis/Polygon_Filter_File_Format
+- Compile and run `generator_tool --generate_packed_borders` to generate `data/packed_polygons.bin` which is compiled into the app to define each "country" (MWM) name and perimeter.
