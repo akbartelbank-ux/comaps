@@ -184,7 +184,6 @@ node|z15-[historic=city_gate],
 node|z15-[tourism=museum],
 node|z15-[tourism=zoo],
 node|z15-[amenity=theatre],
-node|z15-[tourism=attraction],
 node|z15-[tourism=theme_park],
 node|z15-[tourism=viewpoint],
 node|z15-[historic=memorial],
@@ -202,6 +201,7 @@ node|z17-[historic=wayside_shrine],
 node|z17-[historic=archaeological_site],
 node|z17-[amenity=arts_centre],
 node|z18-[tourism=artwork],
+node|z18-[tourism=attraction],
 {text: name;text-offset: 1;font-size: 10;text-color: @poi_label;}
 
 node|z12-14[historic=fort],
@@ -299,14 +299,13 @@ node|z17-[historic=wayside_shrine],
 node|z18-[tourism=artwork]
 {icon-image: tourism-m.svg;}
 
+node|z18-[tourism=attraction],
+{icon-image: tourism-m.svg;icon-min-distance: 36;}
+
 node|z14[tourism=theme_park],
 {icon-image: theme_park-m.svg;icon-min-distance: 12;}
-node|z15[tourism=attraction],
-{icon-image: tourism-m.svg;icon-min-distance: 36;}
 node|z15[tourism=theme_park],
 {icon-image: theme_park-m.svg;icon-min-distance: 36;}
-node|z16-[tourism=attraction],
-{icon-image: tourism-m.svg;icon-min-distance: 36;}
 node|z16-[tourism=theme_park],
 {icon-image: theme_park-m.svg;icon-min-distance: 24;}
 

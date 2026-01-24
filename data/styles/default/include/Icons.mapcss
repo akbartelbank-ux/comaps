@@ -567,7 +567,6 @@ node|z13-[historic=monument],
 node|z13-[tourism=museum],
 node|z13-[tourism=zoo],
 node|z14-[amenity=theatre],
-node|z14-[tourism=attraction],
 node|z14-[tourism=theme_park],
 node|z14-[tourism=viewpoint],
 node|z15-[tourism=zoo][zoo=petting_zoo],
@@ -592,7 +591,7 @@ node|z16-[historic=cross],
 node|z16-[man_made=cross],
 node|z16-[historic=tomb],
 node|z16-[tourism=aquarium],
-node|z17-[attraction=animal],
+node|z16-[attraction=animal],
 node|z17-[attraction=amusement_ride],
 node|z17-[attraction=carousel],
 node|z17-[attraction=roller_coaster],
@@ -606,6 +605,7 @@ node|z17-[historic=archaeological_site],
 node|z17-[historic=gallows],
 node|z17-[historic=pillory],
 node|z17-[amenity=arts_centre],
+node|z18-[tourism=attraction],
 node|z18-[historic=anchor],
 node|z18-[historic=cannon],
 node|z18-[historic=stone],
@@ -801,11 +801,7 @@ node|z15[tourism=artwork][artwork_type=statue],
 node|z16-[tourism=artwork][artwork_type=statue],
 {icon-image: statue-m.svg;icon-min-distance: 24;}
 
-node|z14[tourism=attraction],
-{icon-image: tourism-s.svg;icon-min-distance: 12;}
-node|z15[tourism=attraction],
-{icon-image: tourism-m.svg;icon-min-distance: 36;}
-node|z16-[tourism=attraction],
+node|z18-[tourism=attraction],
 {icon-image: tourism-m.svg;icon-min-distance: 24;}
 
 node|z14[tourism=theme_park],
@@ -815,7 +811,7 @@ node|z15[tourism=theme_park],
 node|z16-[tourism=theme_park],
 {icon-image: theme_park-m.svg;icon-min-distance: 24;}
 
-node|z17-[attraction=animal],
+node|z16-[attraction=animal],
 {icon-image: animal-m.svg;icon-min-distance: 24;}
 
 node|z17-[attraction=amusement_ride],

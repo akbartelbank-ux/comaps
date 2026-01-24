@@ -499,6 +499,14 @@ public:
   DECLARE_CHECKER_INSTANCE(IsTaxiChecker);
 };
 
+class IsAttractionChecker : public BaseChecker
+{
+  IsAttractionChecker();
+
+public:
+  DECLARE_CHECKER_INSTANCE(IsAttractionChecker);
+};
+
 class IsChristmasChecker : public BaseChecker
 {
   IsChristmasChecker();

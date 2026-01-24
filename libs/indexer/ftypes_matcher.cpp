@@ -729,6 +729,12 @@ IsTaxiChecker::IsTaxiChecker()
   m_types.push_back(c.GetTypeByPath({"amenity", "taxi"}));
 }
 
+IsAttractionChecker::IsAttractionChecker() : BaseChecker(2 /* level */)
+{
+  Classificator const & c = classif();
+  m_types.push_back(c.GetTypeByPath({"tourism", "attraction"}));
+}
+
 IsChristmasChecker::IsChristmasChecker()
 {
   Classificator const & c = classif();

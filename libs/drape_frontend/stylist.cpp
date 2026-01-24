@@ -163,6 +163,7 @@ Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang)
     mainOverlayType = types.front();
   else
   {
+    auto const & attractionChecker = ftypes::IsAttractionChecker::Instance();
     // Determine main overlays type by priority. Priorities might be different across zoom levels
     // so a max value across all zooms is used to make sure main type doesn't change.
     int overlaysMaxPriority = std::numeric_limits<int>::min();
@@ -178,6 +179,7 @@ Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang)
   }
 
   auto const & hatchingChecker = IsHatchingTerritoryChecker::Instance();
+  auto const & attractionChecker = ftypes::IsAttractionChecker::Instance();
   auto const geomType = types.GetGeomType();
 
   drule::KeysT keys;
@@ -186,6 +188,7 @@ Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang)
     drule::KeysT typeKeys;
     cl.GetObject(t)->GetSuitable(zoomLevel, geomType, typeKeys);
     bool const hasHatching = hatchingChecker(t);
+    bool const isAttraction = attractionChecker(t);
 
     for (auto & k : typeKeys)
     {
@@ -195,6 +198,10 @@ Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang)
       {
         if (hasHatching && k.m_type == drule::area)
           k.m_hatching = true;
+
+        if (isAttraction && k.m_type == drule::symbol && k.m_priority < 4300)
+          k.SetPriority(4300);
+
         keys.push_back(k);
       }
     }

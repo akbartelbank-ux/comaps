@@ -370,7 +370,6 @@ amenity-community_centre                            # icon z15- (also has captio
 amenity-conference_centre                           # icon z16- (also has caption(optional) z16-)
 amenity-events_venue                                # icon z16- (also has caption(optional) z16-)
 amenity-exhibition_centre                           # icon z16- (also has caption(optional) z16-)
-tourism-attraction                                  # icon z14- (also has caption(optional) z14-)
 tourism-gallery                                     # icon z15- (also has caption(optional) z15-)
 === 4300
 
@@ -825,7 +824,7 @@ amenity-fountain                                    # icon z16- (also has captio
 amenity-nightclub                                   # icon z16- (also has caption(optional) z16-)
 amenity-post_office                                 # icon z17- (also has caption(optional) z17-)
 attraction-amusement_ride                           # icon z17- (also has caption(optional) z17-)
-attraction-animal                                   # icon z17- (also has caption(optional) z17-)
+attraction-animal                                   # icon z16- (also has caption(optional) z16-)
 attraction-big_wheel                                # icon z17- (also has caption(optional) z17-)
 attraction-bumper_car                               # icon z17- (also has caption(optional) z17-)
 attraction-carousel                                 # icon z17- (also has caption(optional) z17-)
@@ -914,6 +913,9 @@ amenity-dentist                                     # icon z17- (also has captio
 landuse-military                                    # icon z16- (also has caption(optional) z17-, area z12-)
 landuse-military-danger_area                        # icon z16- (also has caption(optional) z17-, area z10-)
 === 2000
+
+tourism-attraction                                  # icon z18- (also has caption(optional) z18-)
+=== 1900
 
 amenity-sanitary_dump_station                       # icon z15- (also has caption(optional) z15-)
 leisure-golf_course                                 # icon z15- (also has caption(optional) z17-, area z12-)
@@ -1646,7 +1648,6 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-conference_centre                         # caption(optional) z16- (also has icon z16-)
 # amenity-events_venue                              # caption(optional) z16- (also has icon z16-)
 # amenity-exhibition_centre                         # caption(optional) z16- (also has icon z16-)
-# tourism-attraction                                # caption(optional) z14- (also has icon z14-)
 # tourism-gallery                                   # caption(optional) z15- (also has icon z15-)
 # === -5700
 
@@ -1925,7 +1926,7 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # amenity-nightclub                                 # caption(optional) z16- (also has icon z16-)
 # amenity-post_office                               # caption(optional) z17- (also has icon z17-)
 # attraction-amusement_ride                         # caption(optional) z17- (also has icon z17-)
-# attraction-animal                                 # caption(optional) z17- (also has icon z17-)
+# attraction-animal                                 # caption(optional) z16- (also has icon z16-)
 # attraction-big_wheel                              # caption(optional) z17- (also has icon z17-)
 # attraction-bumper_car                             # caption(optional) z17- (also has icon z17-)
 # attraction-carousel                               # caption(optional) z17- (also has icon z17-)
@@ -2005,6 +2006,9 @@ leisure-swimming_pool-private                       # icon z17- (also has captio
 # landuse-military                                  # caption(optional) z17- (also has icon z16-, area z12-)
 # landuse-military-danger_area                      # caption(optional) z17- (also has icon z16-, area z10-)
 # === -8000
+
+# tourism-attraction                                # caption(optional) z18- (also has icon z18-)
+# === -8100
 
 # amenity-sanitary_dump_station                     # caption(optional) z15- (also has icon z15-)
 # leisure-golf_course                               # caption(optional) z17- (also has icon z15-, area z12-)
