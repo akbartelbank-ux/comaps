@@ -1,21 +1,25 @@
+# Map generation process
+
 Please refer to maps_generator tool [instructions](../tools/python/maps_generator/README.md). 
 
-You will find details for a better understanding of the map generation mechanisms in the following chapter
 
-# Map generation details
+
+# More knowledge about the internal magics ...
+
+Here some extra information that can help you to understand the internal mechanisms
 
 ## Tags manipulation
 The elements in the input osm .pbf file are associated with Tags ( like  highway=path  )
 
 Comaps will rework those tags
-- Modify them
+- Keep or Modify them
 - Create new tags ( eg:  tag `_path_grade` is a combination of `sac_scale` and `trail_visibility`
 
 This is done by:
 - configuration files ( see `data/replaced_tags.txt` )
 - C++ code ( see `generator/osm2type.cpp`  and also `generator/relation_tags.cpp`
 
-Note that the processing of Relation elements, can copy their attributes to the associated point and line elements.
+Note that the processing of Relation elements, can also copy the relation 's attributes to the associated point and line elements.
 
 ## Styles
 
@@ -26,7 +30,7 @@ Each style has 3 directories:
 - `light` : addons for light mode
 - `dark` : addons for dark mode
 
-## File mapcss-mapping.csv and Feature types
+## File mapcss-mapping.csv and Feature Types
 
 When a rule like `line|z11-[highway=path][_path_grade=expert]` is found in a .css style definition, the Generator expects to find a corresponding pattern in mapcss-mapping.csv
 
@@ -34,17 +38,14 @@ When a rule like `line|z11-[highway=path][_path_grade=expert]` is found in a .cs
 
 `highway-path-expert` is the "feature type" associated with the condition `[highway=path][_path_grade=expert]`    ( | is replaced by - )
 It is given index 465 .   
-This index is its line index in the generated file `data/types.txt`
+This index, named "type id" is its line index in the generated file `data/types.txt`
 
-Note: when the condition is simple ( tag=value ) a shortcut syntax is possible:  
-`highway|path ; [highway=path] ;  ;  name  ; int_name ; 18`  
-can be replaced by:  
-`highway|path ; 18`  
+This notion is important, because in the final map, elements do not contain the original tags ( highway , _path_grade .... ), but only the indexes of their feature types.   
+(That's why the mapcss-mapping.csv file is not used by the running application)
 
-Some details:
-- if column 3 is not empty, then the line is to be ignored
-- if column 1 begins by `deprecated:`  then column7 may contain the replacement value to use instead
-- most entries in types.txt begin by * . This is to differentiate them from types issued from a replacement mechanism
+In the header lines of mapcss-mapping.csv, you will find a detailed description, and the different possible syntaxes to use
+
+Note:  Most entries in types.txt begin by * . This is to differentiate them from types issued from a replacement mechanism
 
 ## Strategy for defining Feature Types
 
@@ -59,9 +60,8 @@ In this case, we rather define another separated feature type  `psurface-paved_g
 
 ## Elements in the  .mwm map
 The elements in the final .mwm map are named "features" .  
-They do not contain the original tags ( highway , _path_grade .... ), but only the indexes of their features types.   
-(That's why the mapcss-mapping.csv file is not used by the running application)
 
+As said before, they do not contain the original tags ( highway , _path_grade .... ), but only the indexes of their features types.   
 They also  contain the  value of some standard attributes ( name ...)
 
 There again, a simplification is done: if an element in the .mwm file,  has the type `highway-path-expert` , it does not contain `highway-path` . This type is automatically inherited
