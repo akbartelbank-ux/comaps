@@ -525,11 +525,10 @@ jobs:
         run: |
           shopt -s nullglob
           mkdir -p ~/keys
-          ls -al ~
+
           echo "$COUNTRIES_PUB_KEY" > ~/keys/countries_ed25519_pk.pem
           echo "$COUNTRIES_SECRET_KEY" > ~/keys/countries_ed25519_sk.pem
-          ls -al ~/keys
-          
+      
           buildfolder=$(find /mnt/4tbexternal/osm-maps/ -mindepth 1 -maxdepth 1 -iname "2*" -type d | sort -n -r | head -1 | cut -d/ -f5)
           builddate=$(find /mnt/4tbexternal/osm-maps/*/ -mindepth 1 -maxdepth 1 -iname "2*" -type d | sort -n -r | head -1 | cut -d/ -f6)
           cd /mnt/4tbexternal/osm-maps/$buildfolder/$builddate
