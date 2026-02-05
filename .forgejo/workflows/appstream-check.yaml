@@ -18,7 +18,7 @@ jobs:
           sparse-checkout: |
             packaging/app.comaps.comaps.metainfo.xml
 
-      - name: Install appstream validator and flatpak Builder
+      - name: Install appstream validator
         shell: bash
         run: |
           apt-get update
