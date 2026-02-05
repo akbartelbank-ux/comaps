@@ -22,12 +22,16 @@ jobs:
         shell: bash
         run: |
           apt-get update
-          apt-get install -y appstream flatpak-builder
-
-      - name: Lint appstream data with flatpak Builder
-        shell: bash
-        run: flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
+          apt-get install -y appstream
 
       - name: Run appstreamcli in pedantic mode
         shell: bash
         run: appstreamcli validate --pedantic packaging/app.comaps.comaps.metainfo.xml
+ validate-flatpak:
+    name: Lint appstream data with Flatpak Builder
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub/flatpak-builder-lint:latest
+    steps:
+      - name: Lint
+        run: appstream packaging/app.comaps.comaps.metainfo.xml
