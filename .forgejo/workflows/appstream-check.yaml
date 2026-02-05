@@ -10,27 +10,6 @@ jobs:
   validate-appstream:
     name: Validate appstream metadata xml
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          sparse-checkout: |
-            packaging/app.comaps.comaps.metainfo.xml
-
-      - name: Install appstream validator
-        shell: bash
-        run: |
-          apt-get update
-          apt-get install -y appstream
-
-      - name: Run appstreamcli in pedantic mode
-        shell: bash
-        run: appstreamcli validate --pedantic packaging/app.comaps.comaps.metainfo.xml
-
-  validate-flatpak:
-    name: Lint appstream data with Flatpak Builder
-    runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub/flatpak-builder-lint:latest
     steps:
@@ -41,7 +20,7 @@ jobs:
           sparse-checkout: |
             packaging/app.comaps.comaps.metainfo.xml
   
-      - name: Lint
+      - name: Lint appstream data with Flatpak Builder
         run: flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
 
       - name: Run appstreamcli in pedantic mode
