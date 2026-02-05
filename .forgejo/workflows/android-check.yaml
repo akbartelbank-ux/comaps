@@ -10,6 +10,7 @@ on:
       - configure.sh
       - cmake/**
       - '!cmake/windows/**'
+      - CMakeLists.txt
       - defines.hpp
       - .forgejo/workflows/android-check.yaml  # Run check on self change
       - libs/**
