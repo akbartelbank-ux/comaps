@@ -34,5 +34,12 @@ jobs:
     container:
       image: ghcr.io/flathub/flatpak-builder-lint:latest
     steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            packaging/app.comaps.comaps.metainfo.xml
+  
       - name: Lint
-        run: cat /etc/os-release;flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
+        run: flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
