@@ -43,3 +43,6 @@ jobs:
   
       - name: Lint
         run: flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
+
+      - name: Run appstreamcli in pedantic mode
+        run: appstreamcli validate --pedantic packaging/app.comaps.comaps.metainfo.xml
