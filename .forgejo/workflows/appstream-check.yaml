@@ -35,4 +35,4 @@ jobs:
       image: ghcr.io/flathub/flatpak-builder-lint:latest
     steps:
       - name: Lint
-        run: apt;apk;flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
+        run: apk;flatpak-builder-lint appstream packaging/app.comaps.comaps.metainfo.xml
