@@ -7,7 +7,7 @@ on:
       - .forgejo/workflows/appstream-check.yaml # Run check on self change
 
 jobs:
-    validate-appstream:
+  validate-appstream:
     name: Validate appstream metadata xml
     runs-on: ubuntu-latest
     steps:
@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: appstreamcli validate --pedantic packaging/app.comaps.comaps.metainfo.xml
 
-    validate-flatpak:
+  validate-flatpak:
     name: Lint appstream data with Flatpak Builder
     runs-on: ubuntu-latest
     container:
