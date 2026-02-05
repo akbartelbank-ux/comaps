@@ -5,8 +5,8 @@ on:
     paths-ignore: &paths
       - .gitignore
       - .forgejo/**
-      - !.forgejo/workflows/android-check.yaml  # Run check on self change
-      - **/*_tests/**
+      - '!.forgejo/workflows/android-check.yaml'  # Run check on self change
+      - '**/*_tests/**'
       - CONTRIBUTORS
       - LICENSE
       - NOTICE
