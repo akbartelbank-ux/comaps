@@ -2,14 +2,11 @@ name: Android Check
 on:
   workflow_dispatch: # Manual trigger
   push:
-    branches:
-      - main
-  pull_request:
-    paths-ignore:
+    paths-ignore: &paths
       - .gitignore
       - .forgejo/**
-      - '!.forgejo/workflows/android-check.yaml'  # Run check on self change
-      - '**/*_tests/**'
+      - !.forgejo/workflows/android-check.yaml  # Run check on self change
+      - **/*_tests/**
       - CONTRIBUTORS
       - LICENSE
       - NOTICE
@@ -31,6 +28,10 @@ on:
       - qt*/**
       - tools/**
       - xcode/**
+    branches:
+      - main
+  pull_request:
+    paths-ignore: *paths
 
 env:
   SUBMODULE_CACHE_PATHS: |
