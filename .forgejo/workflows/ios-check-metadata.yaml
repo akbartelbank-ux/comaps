@@ -15,7 +15,7 @@ jobs:
       - name: event
         run: |
           cat <<'EOF'
-          ${{ toJSON(forgejo) }}
+          ${{ toJSON(github) }}
           EOF
     
       - name: Checkout
