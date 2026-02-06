@@ -15,7 +15,7 @@ on:
       - NOTICE
       - README.md
       - android/**
-      - data/strings/**
+      - data/*-strings/**
       - docs/**
       - generator/**
       - packaging/**
