@@ -506,7 +506,7 @@
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%1$d of %2$d</string>
     <string name="download_over_mobile_header">Download over a cellular network connection?</string>
-    <string name="download_over_mobile_message">This could be considerably expensive with some plans or if roaming</string>
+    <string name="download_over_mobile_message">This can be very expensive on some mobile data plans, especially if you’re roaming.</string>
     <string name="error_enter_correct_house_number">Enter a valid building number</string>
     <string name="editor_building_levels">Floors (inc. ground floor, excl. roof)</string>
     <!-- Error message in Editor when a user tries to set the number of floors for a building higher than %d floors -->
