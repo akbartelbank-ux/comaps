@@ -579,7 +579,7 @@
     <string name="place_page_update_too_old_map">Update map region</string>
     <!-- Toast shown after pressing add place / edit OpenStreetMap when editing is disabled -->
     <string name="place_page_too_old_to_edit">OpenStreetMap editing is disabled because the map data is too old.</string>
-    <string name="osm_note_hint">Or, alternatively, leave a note to OpenStreetMap community so that someone else can add or fix a place here.</string>
+    <string name="osm_note_hint">Or, alternatively, leave a note for the OpenStreetMap community so that someone else can add or fix a place here.</string>
     <string name="osm_note_toast">Note will be sent to OpenStreetMap</string>
     <!-- Displayed when saving some edits to the map to warn against publishing personal data -->
     <string name="editor_share_to_all_dialog_title">Do you want to send it to all users?</string>
