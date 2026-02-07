@@ -292,7 +292,7 @@
     <string name="downloader_download_all_button">Download All</string>
     <string name="downloader_downloading">Downloading:</string>
     <!-- Displayed in a dialog that appears when a user tries to delete a map while the app is in the follow route mode -->
-    <string name="downloader_delete_map_while_routing_dialog">To delete map, please stop navigation</string>
+    <string name="downloader_delete_map_while_routing_dialog">To delete a map, please stop navigation first</string>
     <!-- PointsInDifferentMWM -->
     <string name="routing_failed_cross_mwm_building">Routes can only be created that are fully contained within a map of a single region.</string>
     <!-- Context menu item for downloader. -->
