@@ -613,7 +613,7 @@
     <string name="prefs_languages_information">We use system TTS for voice instructions. Many Android devices use Google TTS, you can download or update it from the Google Play Store (https://play.google.com/store/apps/details?id=com.google.android.tts)</string>
     <string name="prefs_languages_information_off">For some languages, you will need to install a speech synthesizer or an additional language pack from an app store (Google Play, Galaxy Store, App Gallery, F-Droid).
 \nOpen your device\'s settings → Language and input → Speech → Text to speech output.
-\nHere you can manage settings for speech synthesis (for example, download language pack for offline use) and select another text-to-speech engine.</string>
+\nHere you can manage the settings for speech synthesis (for example, to download language a pack for offline use) and select a different text-to-speech engine.</string>
     <string name="prefs_languages_information_off_link">For more information please check this guide</string>
     <string name="prefs_speed_cameras_information">Speed camera warnings are disabled in countries where alerts are prohibited by local law.</string>
     <string name="transliteration_title">Transliterate into Latin alphabet</string>
