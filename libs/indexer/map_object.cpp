@@ -201,6 +201,24 @@ vector<string> MapObject::GetLocalizedCuisines() const
   return feature::GetLocalizedCuisines(m_types);
 }
 
+string MapObject::GetLocalizedSacScale() const
+{
+  auto const & c = classif();
+  auto const & checker = ftypes::IsSacScaleChecker::Instance();
+  string name;
+
+  for (auto const & type : m_types)
+  {
+    if (checker(type))
+    {
+      name = c.GetReadableObjectName(type);
+      replace(name.begin(), name.end(), '-', '=');
+      return name;
+    }
+  }
+  return "";
+}
+
 string MapObject::GetLocalizedFeeType() const
 {
   return feature::GetLocalizedFeeType(m_types);

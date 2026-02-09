@@ -42,6 +42,14 @@ public:
   static uint32_t PrepareToMatch(uint32_t type, uint8_t level);
 };
 
+class IsSacScaleChecker : public BaseChecker
+{
+  IsSacScaleChecker();
+
+public:
+  DECLARE_CHECKER_INSTANCE(IsSacScaleChecker);
+};
+
 class IsPeakChecker : public BaseChecker
 {
   IsPeakChecker();

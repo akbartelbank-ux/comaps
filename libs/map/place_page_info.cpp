@@ -126,6 +126,11 @@ std::string Info::FormatSubtitle(bool withTypes, bool withMainType) const
   // Types
   append(GetLocalizedAllTypes(withMainType));
 
+  // sac_scale
+  auto const sac_scale = GetLocalizedSacScale();
+  if (sac_scale != "")
+    append("[" + sac_scale + "]");
+
   // Flats.
   auto const flats = GetMetadata(feature::Metadata::FMD_FLATS);
   if (!flats.empty())

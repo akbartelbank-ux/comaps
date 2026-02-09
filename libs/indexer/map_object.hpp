@@ -66,6 +66,9 @@ public:
     });
   }
 
+  /// @returns translated sac_scale type.
+  std::string GetLocalizedSacScale() const;
+
   /// @returns non-localized cuisines keys.
   std::vector<std::string> GetCuisines() const;
   /// @returns translated cuisine(s).

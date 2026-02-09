@@ -179,6 +179,12 @@ bool BaseChecker::operator()(vector<uint32_t> const & types) const
   return false;
 }
 
+IsSacScaleChecker::IsSacScaleChecker() : BaseChecker(1 /* search path is only one level */)
+{
+  Classificator const & c = classif();
+  m_types.push_back(c.GetTypeByPath({"sac_scale"}));
+}
+
 IsPeakChecker::IsPeakChecker()
 {
   Classificator const & c = classif();
