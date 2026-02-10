@@ -173,7 +173,7 @@ public class PlacePageOpeningHoursFragment extends Fragment implements Observer<
             {
               String allDay = resources.getString(R.string.editor_time_allday);
               openTime = Utils.unCapitalize(allDay);
-              refreshTodayOpeningHours("Today", openTime, color);
+              refreshTodayOpeningHours(resources.getString(R.string.today), openTime, color);
               UiUtils.clearTextAndHide(mTodayNonBusinessTime);
             }
             else
@@ -183,13 +183,13 @@ public class PlacePageOpeningHoursFragment extends Fragment implements Observer<
                     openTime = tt.workingTimespan.start + "\u2014" + tt.closedTimespans[0].start;
                     String secondShift = tt.closedTimespans[0].end + "\u2014" + tt.workingTimespan.end;
 
-                    refreshTodayOpeningHours("Today", openTime, color);
+                    refreshTodayOpeningHours(resources.getString(R.string.today), openTime, color);
                     UiUtils.setTextAndShow(mTodayNonBusinessTime, secondShift);
                 }
                 else
                 {
                     openTime = tt.workingTimespan.toWideString();
-                    refreshTodayOpeningHours("Today", openTime, color);
+                    refreshTodayOpeningHours(resources.getString(R.string.today), openTime, color);
                     UiUtils.clearTextAndHide(mTodayNonBusinessTime);
                 }
             }
