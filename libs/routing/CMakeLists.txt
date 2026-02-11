@@ -204,6 +204,7 @@ target_link_libraries(${PROJECT_NAME}
   traffic
   transit
   opening_hours
+  motislib
 )
 
 if (PLATFORM_DESKTOP)

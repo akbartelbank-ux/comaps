@@ -2,6 +2,8 @@
 
 #include "generator/generator_tests/common.hpp"
 
+using namespace generator_tests;
+
 namespace highway_full_name_tests
 {
 

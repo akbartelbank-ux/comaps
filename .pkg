@@ -1,0 +1,20 @@
+[motis]
+  url=git@github.com:motis-project/motis.git
+  branch=master
+  commit=6eb08ad886d3543190f28fff306c7fbee3f9279a
+[pugixml]
+  url=git@github.com:motis-project/pugixml.git
+  branch=master
+  commit=bb45e30c5bf21b3599eb5b4b7fa20547043c3e24
+[protobuf]
+  url=git@github.com:motis-project/protobuf.git
+  branch=main
+  commit=d8136b9c6a62db6ce09900ecdeb82bb793096cbd
+[expat]
+  url=git@github.com:motis-project/expat.git
+  branch=master
+  commit=636c9861e8e7c119f3626d1e6c260603ab624516
+[googletest]
+  url=git@github.com:motis-project/googletest.git
+  branch=master
+  commit=9758d168fd1ccff2d76f3bd6ef802943d0f8f7e5

@@ -1,5 +1,17 @@
 project(indexer)
 
+add_custom_command(
+        OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/drules_struct.pb.h
+        OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/drules_struct.pb.cc
+        COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} $<TARGET_FILE:protoc>
+        --cpp_out=${CMAKE_CURRENT_SOURCE_DIR}
+        --proto_path=${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/drules_struct.proto
+        DEPENDS protoc
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/drules_struct.proto
+        COMMENT "Generating drules_struct protocol buffers C++ code"
+)
+
 set(SRC
   altitude_loader.cpp
   altitude_loader.hpp

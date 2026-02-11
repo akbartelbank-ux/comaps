@@ -102,6 +102,7 @@ target_link_libraries(${PROJECT_NAME}
   ICU::i18n # For transliteration.
   minizip
   ZLIB::ZLIB
+  boost
 )
 
 omim_add_test_subdirectory(coding_tests)

@@ -80,14 +80,6 @@ Diff() {
 echo "Checking submodules..."
 git submodule update --init --recursive --depth 1
 
-if [ ! -d 3party/boost/boost ]; then
-  echo "Bootstrapping the boost C++ library..."
-  pushd 3party/boost/
-  ./bootstrap.sh
-  ./b2 headers
-  popd
-fi
-
 if [ -z "$SKIP_MAP_DOWNLOAD" ]; then
   pushd data
 

@@ -1,6 +1,7 @@
 project(track_analyzing_tests)
 
 set(SRC
+  ../../../libs/indexer/feature_utils.cpp
   ../track_analyzer/cmd_balance_csv.cpp
   ../track_analyzer/cmd_balance_csv.hpp
   ../track_analyzer/utils.cpp

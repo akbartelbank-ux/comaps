@@ -10,19 +10,6 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
   # for jansson
   set(CMAKE_POLICY_DEFAULT_CMP0063 NEW)
 
-  # Configure expat library.
-  set(EXPAT_BUILD_TOOLS OFF)
-  set(EXPAT_BUILD_EXAMPLES OFF)
-  set(EXPAT_BUILD_TESTS OFF)
-  set(EXPAT_BUILD_DOCS OFF)
-  set(EXPAT_BUILD_PKGCONFIG OFF)
-  set(EXPAT_ENABLE_INSTALL OFF)
-  set(EXPAT_SHARED_LIBS OFF)
-  set(EXPAT_GE OFF)
-  set(EXPAT_DTD OFF)
-  set(EXPAT_NS ON)
-  add_subdirectory(expat/expat)
-
   # Configure Jansson library.
   set(JANSSON_BUILD_DOCS OFF)
   set(JANSSON_BUILD_MAN OFF)
@@ -37,12 +24,6 @@ if (NOT WITH_SYSTEM_PROVIDED_3PARTY)
   set(GFLAGS_BUILD_PACKAGING OFF)
   add_subdirectory(gflags)
   target_compile_options(gflags_nothreads_static PRIVATE $<$<CXX_COMPILER_ID:GNU>:-Wno-subobject-linkage>)
-
-  # Add pugixml library.
-  add_subdirectory(pugixml)
-
-  # Add protobuf library.
-  add_subdirectory(protobuf)
 
   if (NOT PLATFORM_LINUX)
     add_subdirectory(freetype)

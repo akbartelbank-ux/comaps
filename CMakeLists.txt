@@ -2,8 +2,13 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project(omim C CXX)
 
+include(cmake/pkg.cmake)
+add_library(ZLIB::ZLIB ALIAS zlib)
+add_library(expat::expat ALIAS expat)
+add_library(protobuf ALIAS libprotobuf)
+
 set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD 99)
 # Our code does not rely on gnu extensions.
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -175,18 +180,6 @@ if (PLATFORM_LINUX)
   find_package(harfbuzz REQUIRED)
 endif()
 
-if (WITH_SYSTEM_PROVIDED_3PARTY)
-  set(GFLAGS_USE_TARGET_NAMESPACE ON)
-  find_package(gflags REQUIRED)
-
-  find_package(expat CONFIG REQUIRED)
-  find_package(jansson CONFIG REQUIRED)
-  find_package(pugixml REQUIRED)
-  find_package(utf8cpp REQUIRED)
-endif()
-
-find_package(ZLIB REQUIRED)
-
 # Include 3party dependencies.
 add_subdirectory(3party)
 
@@ -195,9 +188,6 @@ add_subdirectory(3party)
 if (PLATFORM_DESKTOP AND NOT WITH_SYSTEM_PROVIDED_3PARTY)
   include_directories("${PROJECT_BINARY_DIR}/3party/gflags/include")
 endif()
-
-# Fix for #include <boost/regex.hpp>
-include_directories("${OMIM_ROOT}/3party/boost")
 
 # Used in qt/ and shaders/
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
