@@ -50,13 +50,7 @@ jobs:
         shell: bash
         run: |
           cd ~
-          if [[ -z "${{ inputs.subways-branch }}" ]]
-          then
-            FORGEJO_REF_NAME=master
-          else
-            FORGEJO_REF_NAME="${{ inputs.subways-branch }}"
-          fi
-          git clone --depth 1 -b "$FORGEJO_REF_NAME" --single-branch https://codeberg.org/comaps/subways.git
+          git clone --depth 1 -b ${{ inputs.subways-branch || 'master' }} --single-branch https://codeberg.org/comaps/subways.git
 
   update-planet-pbf:
     name: Update PBF Planet
