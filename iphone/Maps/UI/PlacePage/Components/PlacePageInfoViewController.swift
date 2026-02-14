@@ -196,6 +196,7 @@ class PlacePageInfoViewController: UIViewController {
   private var outdoorSeatingView: InfoItemView?
   private var driveThroughView: InfoItemView?
   private var networkView: InfoItemView?
+  private var sacscaleView: InfoItemView?
 
   weak var placePageInfoData: PlacePageInfoData!
   weak var delegate: PlacePageInfoViewControllerDelegate?
@@ -226,6 +227,10 @@ class PlacePageInfoViewController: UIViewController {
     } else if let openingHoursString = placePageInfoData.openingHoursString {
       rawOpeningHoursView = createInfoItem(openingHoursString, icon: UIImage(named: "ic_placepage_open_hours"))
       rawOpeningHoursView?.infoLabel.numberOfLines = 0
+    }
+
+    if let sacscale = placePageInfoData.sacscale {
+      sacscaleView = createInfoItem(sacscale, icon: UIImage(named: "ic_placepage_sacscale"))
     }
 
     if let cuisine = placePageInfoData.cuisine {

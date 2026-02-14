@@ -125,6 +125,8 @@ public class PlacePageView extends Fragment
   private MaterialTextView mTvDistance;
   private MaterialTextView mTvAddress;
   // Details.
+  private MaterialTextView mTvSacscale;
+  private View mSacscale;
   private MaterialTextView mTvLatlon;
   private View mWifi;
   private MaterialTextView mTvWiFi;
@@ -297,6 +299,12 @@ public class PlacePageView extends Fragment
     openIn.setOnClickListener(this);
     openIn.setOnLongClickListener(this);
     openIn.setVisibility(VISIBLE);
+
+    // id for the frame elements
+    // mXxxxx =>  block ( LayoutLayer ) containing the icon and the text
+    // mTvXxx =>  MaterialTextView  area containing text
+    mSacscale = mFrame.findViewById(R.id.ll__place_sacscale);
+    mTvSacscale = mFrame.findViewById(R.id.tv__place_sacscale);
     mTvLatlon = mFrame.findViewById(R.id.tv__place_latlon);
     mWifi = mFrame.findViewById(R.id.ll__place_wifi);
     mTvWiFi = mFrame.findViewById(R.id.tv__place_wifi);
@@ -325,11 +333,15 @@ public class PlacePageView extends Fragment
     mTvCuisine = mFrame.findViewById(R.id.tv__place_cuisine);
     mEntrance = mFrame.findViewById(R.id.ll__place_entrance);
     mTvEntrance = mEntrance.findViewById(R.id.tv__place_entrance);
+    // other elements
     mTvLastChecked = mFrame.findViewById(R.id.place_page_last_checked);
     mEditPlace = mFrame.findViewById(R.id.ll__place_editor);
     mAddPlace = mFrame.findViewById(R.id.ll__place_add);
     mMapTooOld = mFrame.findViewById(R.id.cv__map_too_old);
     mEditTopSpace = mFrame.findViewById(R.id.edit_top_space);
+
+    // manage the LongClick event
+    mSacscale.setOnLongClickListener(this);
     latlon.setOnLongClickListener(this);
     address.setOnLongClickListener(this);
     mOperator.setOnLongClickListener(this);
@@ -656,6 +668,10 @@ public class PlacePageView extends Fragment
   private void refreshDetails()
   {
     refreshLatLon();
+
+    final String sacscale = mMapObject.getTypename("sac_scale");
+    final String sacscale_loc = getLocalizedFeatureType(getContext(), sacscale);
+    refreshMetadataOrHide(sacscale_loc, mSacscale, mTvSacscale);
 
     final String operator = mMapObject.getMetadata(Metadata.MetadataType.FMD_OPERATOR);
     refreshMetadataOrHide(!TextUtils.isEmpty(operator) ? getString(R.string.operator, operator) : "", mOperator,
@@ -1068,6 +1084,8 @@ public class PlacePageView extends Fragment
                                                    mMapObject.getName());
       PlacePageUtils.copyToClipboard(requireContext(), mFrame, uri);
     }
+    else if (id == R.id.ll__place_sacscale)
+      items.add(mTvSacscale.getText().toString());
     else if (id == R.id.ll__place_operator)
       items.add(mTvOperator.getText().toString());
     else if (id == R.id.ll__place_network)

@@ -7,6 +7,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface PlacePageInfoData : NSObject
 
+@property(nonatomic, readonly, nullable) NSString *sacscale;
 @property(nonatomic, readonly, nullable) NSString *openingHoursString;
 @property(nonatomic, readonly, nullable) NSDate *checkDate;
 @property(nonatomic, readonly, nullable) NSDate *checkDateOpeningHours;

@@ -175,6 +175,33 @@ std::string_view MapObject::GetMetadata(MetadataID type) const
   return m_metadata.Get(type);
 }
 
+// If the object contains type "sac_scale-alpine"
+//   GetTypenameFromRoot( "sac_scale" ) return sac_scale-alpine"
+// If not found, returns ""
+// The object is not supposed to contain several types matching rootname
+std::string MapObject::GetTypenameFromRoot(std::string rootname) const
+{
+  auto const & c = classif();
+  uint32_t search_id = c.GetTypeByReadableObjectName(rootname);
+  uint32_t root_id;
+  for (auto type : m_types)
+  {
+    // get the typeid for the first level ( highway-path => highway )
+    root_id = type;
+    ftype::TruncValue(root_id, 1);
+    // if match, return the full type name
+    if (search_id == root_id)
+      return c.GetReadableObjectName(type);
+  }
+  // not found
+  return "";
+}
+
+std::string MapObject::GetSacscale() const
+{
+  return MapObject::GetTypenameFromRoot("sac_scale");
+}
+
 std::string_view MapObject::GetOpeningHours() const
 {
   return m_metadata.Get(MetadataID::FMD_OPEN_HOURS);

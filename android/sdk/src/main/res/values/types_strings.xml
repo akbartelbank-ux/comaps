@@ -1516,4 +1516,11 @@
     <!-- https://wiki.openstreetmap.org/wiki/Tag:leisure=sports_hall -->
     <string name="type.leisure.sports_hall">Sports hall</string>
     <string name="type.xmas.tree">Christmas Tree</string>
+    <string name="type.sac_scale.strolling">T0: Strolling</string>
+    <string name="type.sac_scale.hiking">T1: Hiking</string>
+    <string name="type.sac_scale.mountain">T2: Mountain hiking</string>
+    <string name="type.sac_scale.demanding_mountain">T3: Demanding mountain hiking</string>
+    <string name="type.sac_scale.alpine">T4: Alpine hiking</string>
+    <string name="type.sac_scale.demanding_alpine">T5: Demanding alpine hiking</string>
+    <string name="type.sac_scale.difficult_alpine">T6: Difficult alpine hiking</string>
 </resources>

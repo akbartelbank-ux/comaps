@@ -88,6 +88,10 @@ public class MapObject implements PlacePageData
          routePointInfo, openingMode, popularity, wikiArticle, osmDescription, roadWarningType, rawTypes);
   }
 
+  // This is the MapObject provided when we click an element on the map
+  // title:  title computed inside Info::SetFromFeatureType   from libs/indexer/place_page_info.cpp
+  // subtitle : subtitle computed inside Info::FormatSubtitle   from libs/map/place_page_info.cpp
+  // rawTypes: array of all the FeatureType names, like  ["psurface-unpaved_bad",  "highway-path-difficult"]
   public MapObject(@NonNull FeatureId featureId, @MapObjectType int mapObjectType, String title,
                    @Nullable String secondaryTitle, String subtitle, String address, double lat, double lon,
                    Metadata metadata, String apiId, @Nullable RoutePointInfo routePointInfo,
@@ -288,6 +292,21 @@ public class MapObject implements PlacePageData
   public String getApiId()
   {
     return mApiId;
+  }
+
+  // goes through all the typenames associated to the object, and returns the first one beginning by wanted
+  // returns "" if not found
+  // getTypename("sac_scale")  => "sac_scale-alpine"
+  public String getTypename(String wanted)
+  {
+    for (String element : mRawTypes)
+    {
+      if (element.startsWith(wanted))
+      {
+        return element;
+      }
+    }
+    return "";
   }
 
   public void setLat(double lat)
