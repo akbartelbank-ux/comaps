@@ -123,7 +123,7 @@ namespace ui
 TimeTable TimeTable::GetPredefinedTimeTable()
 {
   TimeTable tt;
-  tt.m_isTwentyFourHours = true;
+  tt.m_isTwentyFourHours = false;
   tt.m_weekdays = {osmoh::Weekday::Sunday,   osmoh::Weekday::Monday, osmoh::Weekday::Tuesday, osmoh::Weekday::Wednesday,
                    osmoh::Weekday::Thursday, osmoh::Weekday::Friday, osmoh::Weekday::Saturday};
 
