@@ -17,10 +17,6 @@ static constexpr std::string_view kToiletsSymbol = "🚻";
 static constexpr std::string_view kAtmSymbol = "💳";
 static constexpr std::string_view kWheelchairSymbol = "♿️";
 static constexpr std::string_view kWifiSymbol = "🛜";
-static constexpr std::string_view kCarSymbol = "🚘";
-static constexpr std::string_view kBicycleSymbol = "🚲";
-static constexpr std::string_view kMotorcycleSymbol = "🏍";
-static constexpr std::string_view kLevelSymbol = "🛗";
 
 /// OSM internet_access tag values.
 enum class Internet

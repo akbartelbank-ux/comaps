@@ -719,12 +719,6 @@ IsParkingChecker::IsParkingChecker()
   m_types.push_back(c.GetTypeByPath({"amenity", "parking"}));
 }
 
-IsCarChargingChecker::IsCarChargingChecker() : BaseChecker(3 /* level */)
-{
-  Classificator const & c = classif();
-  m_types.push_back(c.GetTypeByPath({"amenity", "charging_station", "motorcar"}));
-}
-
 IsBicycleParkingChecker::IsBicycleParkingChecker()
 {
   Classificator const & c = classif();
@@ -732,10 +726,10 @@ IsBicycleParkingChecker::IsBicycleParkingChecker()
   m_types.push_back(c.GetTypeByPath({"amenity", "bicycle_rental"}));
 }
 
-IsBicycleChargingChecker::IsBicycleChargingChecker() : BaseChecker(3 /* level */)
+IsChargingStationChecker::IsChargingStationChecker() : BaseChecker(2 /* level */)
 {
   Classificator const & c = classif();
-  m_types.push_back(c.GetTypeByPath({"amenity", "charging_station", "bicycle"}));
+  m_types.push_back(c.GetTypeByPath({"amenity", "charging_station"}));
 }
 
 IsMotorcycleParkingChecker::IsMotorcycleParkingChecker()

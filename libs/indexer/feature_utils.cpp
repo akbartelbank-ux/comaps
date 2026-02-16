@@ -563,12 +563,11 @@ string FormatCapacity(std::string_view capacity, TypesHolder const & types)
 {
   if (!capacity.empty())
   {
-    if (ftypes::IsParkingChecker::Instance()(types) || ftypes::IsCarChargingChecker::Instance()(types))
-      return std::string{capacity} + " " + std::string{feature::kCarSymbol};
-    else if (ftypes::IsBicycleParkingChecker::Instance()(types) || ftypes::IsBicycleChargingChecker::Instance()(types))
-      return std::string{capacity} + " " + std::string{feature::kBicycleSymbol};
-    else if (ftypes::IsMotorcycleParkingChecker::Instance()(types))
-      return std::string{capacity} + " " + std::string{feature::kMotorcycleSymbol};
+    if (ftypes::IsParkingChecker::Instance()(types)
+        || ftypes::IsBicycleParkingChecker::Instance()(types)
+        || ftypes::IsMotorcycleParkingChecker::Instance()(types)
+        || ftypes::IsChargingStationChecker::Instance()(types))
+      return "Capacity: " + std::string{capacity};
   }
   return {};
 }
@@ -576,7 +575,7 @@ string FormatCapacity(std::string_view capacity, TypesHolder const & types)
 std::string FormatLevel(std::string_view level)
 {
   if (!level.empty())
-    return std::string{feature::kLevelSymbol} + std::string{level};
+    return "Level " + std::string{level};
   return {};
 }
 

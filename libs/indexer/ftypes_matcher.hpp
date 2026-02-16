@@ -494,14 +494,6 @@ public:
   DECLARE_CHECKER_INSTANCE(IsParkingChecker);
 };
 
-class IsCarChargingChecker : public BaseChecker
-{
-  IsCarChargingChecker();
-
-public:
-  DECLARE_CHECKER_INSTANCE(IsCarChargingChecker);
-};
-
 class IsBicycleParkingChecker : public BaseChecker
 {
   IsBicycleParkingChecker();
@@ -510,12 +502,12 @@ public:
   DECLARE_CHECKER_INSTANCE(IsBicycleParkingChecker);
 };
 
-class IsBicycleChargingChecker : public BaseChecker
+class IsChargingStationChecker : public BaseChecker
 {
-  IsBicycleChargingChecker();
+  IsChargingStationChecker();
 
 public:
-  DECLARE_CHECKER_INSTANCE(IsBicycleChargingChecker);
+  DECLARE_CHECKER_INSTANCE(IsChargingStationChecker);
 };
 
 class IsMotorcycleParkingChecker : public BaseChecker
