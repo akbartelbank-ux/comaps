@@ -126,10 +126,6 @@ if (NOT SKIP_TESTS)
   endif ()
 endif()
 
-if (NOT PYTHON_VERSION)
-  # FDroid build server has 3.5.3 Python installed.
-  set(PYTHON_VERSION 3.5)
-endif()
 
 # End of setting environment variables
 
@@ -205,23 +201,41 @@ set(Python3_FIND_VIRTUALENV FIRST)
 # Used in qt/ and shaders/
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
-execute_process(
-    COMMAND ${Python3_EXECUTABLE} -c "import google.protobuf; 
-print(google.protobuf.__version__)"
-    RESULT_VARIABLE PROTOBUF_CHECK
-    OUTPUT_VARIABLE PROTOBUF_VERSION
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    ERROR_QUIET
-)
-
-if(PROTOBUF_CHECK EQUAL 0)
-    if(PROTOBUF_VERSION VERSION_LESS "4.0.0")
-        message(STATUS "Python protobuf ${PROTOBUF_VERSION} found (< 4.0)")
-    else()
-        message(FATAL_ERROR "Python protobuf ${PROTOBUF_VERSION} found, but version < 4.0 required")
-    endif()
+# Detect Python dependency management: uv (PEP 723) or protobuf pre-installed.
+find_program(UV_EXECUTABLE uv)
+if(UV_EXECUTABLE)
+  message(STATUS "Found uv: ${UV_EXECUTABLE} (PEP 723 deps resolved automatically)")
 else()
-    message(FATAL_ERROR "Python protobuf not found. Install version <4.0")
+  execute_process(
+      COMMAND ${Python3_EXECUTABLE} -c "import google.protobuf"
+      RESULT_VARIABLE PROTOBUF_CHECK
+      ERROR_QUIET
+  )
+  if(PROTOBUF_CHECK EQUAL 0)
+    message(STATUS "No uv found, but Python protobuf is available")
+  else()
+    # Auto-create .venv with protobuf
+    set(VENV_DIR "${OMIM_ROOT}/.venv")
+    if(NOT EXISTS "${VENV_DIR}/bin/python3")
+      message(STATUS "Creating virtualenv at ${VENV_DIR}...")
+      execute_process(
+          COMMAND ${Python3_EXECUTABLE} -m venv "${VENV_DIR}"
+          RESULT_VARIABLE VENV_RESULT
+      )
+      if(NOT VENV_RESULT EQUAL 0)
+        message(FATAL_ERROR "Failed to create virtualenv. Install uv instead: https://docs.astral.sh/uv/getting-started/installation/")
+      endif()
+    endif()
+    message(STATUS "Installing protobuf into ${VENV_DIR}...")
+    execute_process(
+        COMMAND "${VENV_DIR}/bin/pip" install --quiet "protobuf<3.21"
+        RESULT_VARIABLE PIP_RESULT
+    )
+    if(NOT PIP_RESULT EQUAL 0)
+      message(FATAL_ERROR "Failed to install protobuf into ${VENV_DIR}")
+    endif()
+    message(STATUS "Using virtualenv at ${VENV_DIR}")
+  endif()
 endif()
 
 

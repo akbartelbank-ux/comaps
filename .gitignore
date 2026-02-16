@@ -38,6 +38,9 @@ data/patterns_design.txt
 # Auto-generated from data/categories-strings/* by tools/unix/generate_categories.sh
 data/categories.txt
 
+# Python virtualenv directories
+.venv/
+
 # Compiled Python
 *.pyc
 

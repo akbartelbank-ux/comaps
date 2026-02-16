@@ -129,8 +129,13 @@ xcode-select --install
 #### Homebrew packages
 ```bash
 brew install wget optipng cmake ninja qt
-pip3 install "protobuf<3.21"
 ```
+
+Optionally install [uv](https://docs.astral.sh/uv/) for automatic Python dependency management via [PEP 723](https://peps.python.org/pep-0723/):
+```bash
+brew install uv
+```
+If uv is not installed, `configure.sh` will auto-create a `.venv` with required Python dependencies.
 
 #### Clone the repository
 ```bash
