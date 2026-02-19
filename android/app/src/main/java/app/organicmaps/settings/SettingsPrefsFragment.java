@@ -65,7 +65,7 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
     initAutoDownloadPrefsCallbacks();
     initLargeFontSizePrefsCallbacks();
     initTransliterationPrefsCallbacks();
-    initOnlyUseSysLangsInTheirRegionCallbacks();
+    initAlternativeMapLanguageHandlingCallbacks();
     init3dModePrefsCallbacks();
     initPerspectivePrefsCallbacks();
     initAutoZoomPrefsCallbacks();
@@ -146,7 +146,7 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
     else
     {
       Locale locale = new Locale(mapLanguageCode);
-      pref.setSummary(locale.getDisplayLanguage());
+      pref.setSummary(locale.getDisplayLanguage()); //FIXME: doesn't match?
     }
   }
 
@@ -223,16 +223,20 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
     });
   }
 
-  private void initOnlyUseSysLangsInTheirRegionCallbacks()
+  private void initAlternativeMapLanguageHandlingCallbacks()
   {
-    final Preference pref = getPreference(getString(R.string.pref_set_only_use_syslangs_in_their_region));
-    ((TwoStatePreference) pref).setChecked(Config.isAlternativeMapLanguageHandling());
-    pref.setOnPreferenceChangeListener((preference, newValue) -> {
-      final boolean oldVal = Config.isAlternativeMapLanguageHandling();
-      final boolean newVal = (Boolean) newValue;
-      if (oldVal != newVal)
-        Config.setAlternativeMapLanguageHandling(newVal);
+    final Preference pref = getPreference(getString(R.string.pref_set_alternative_map_language_handling));
+    final int curValue = Config.getAlternativeMapLanguageHandling();
+    pref.setSummary(getResources().getStringArray(R.array.alt_map_lang_mode)[curValue]);
 
+    pref.setOnPreferenceChangeListener((preference, newValue) -> {
+      final int oldVal = Config.getAlternativeMapLanguageHandling();
+      final int newValParsed = Integer.parseInt((String) newValue);
+      if (oldVal != newValParsed)
+      {
+        Config.setAlternativeMapLanguageHandling(newValParsed);
+        pref.setSummary(getResources().getStringArray(R.array.alt_map_lang_mode)[newValParsed]);
+      }
       return true;
     });
   }

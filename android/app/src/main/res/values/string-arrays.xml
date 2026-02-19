@@ -88,4 +88,16 @@
     <item>3</item>
     <item>4</item>
   </string-array>
+
+  <string-array name="alt_map_lang_mode">
+    <item>@string/ignore_alternatives</item>
+    <item>@string/system_order</item>
+    <item>@string/local_only</item>
+  </string-array>
+
+  <string-array name="alt_map_lang_mode_values">
+    <item>0</item>
+    <item>1</item>
+    <item>2</item>
+  </string-array>
 </resources>

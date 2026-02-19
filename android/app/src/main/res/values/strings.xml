@@ -991,4 +991,8 @@
     <string name="route_finished">Route finished</string>
     <string name="not_following_route">Not following route</string>
     <string name="rebuilding_route">Rebuilding route…</string>
+  <string name="alternative_map_language_handling">Alternative Map Language Handling</string>
+  <string name="ignore_alternatives">Ignore Alternatives</string>
+  <string name="system_order">System Order</string>
+  <string name="local_only">Local Only</string>
 </resources>

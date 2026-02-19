@@ -65,13 +65,13 @@
        app:singleLineTitle="false"
        android:persistent="false"
        android:order="7"/>
-    <SwitchPreferenceCompat
-      android:key="@string/pref_set_only_use_syslangs_in_their_region"
-      android:title="@string/limit_map_language_alternatives_to_local"
+    <ListPreference
+      android:key="@string/pref_set_alternative_map_language_handling"
+      android:title="@string/alternative_map_language_handling"
       app:singleLineTitle="false"
       app:icon="@drawable/ic_translate"
-      android:defaultValue="false"
-      android:widgetLayout="@layout/preference_switch"
+      android:entries="@array/alt_map_lang_mode"
+      android:entryValues="@array/alt_map_lang_mode_values"
       android:order="8"/>
     <SwitchPreferenceCompat
       android:key="@string/pref_transliteration"
