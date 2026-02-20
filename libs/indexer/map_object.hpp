@@ -66,12 +66,6 @@ public:
     });
   }
 
-  /// @returns the full typename matching a root name . returns "" if not found
-  std::string GetTypenameFromRoot(std::string rootname) const;
-
-  /// @returns non-localized sacscale key or "" if not found
-  std::string GetSacscale() const;
-
   /// @returns non-localized cuisines keys.
   std::vector<std::string> GetCuisines() const;
   /// @returns translated cuisine(s).

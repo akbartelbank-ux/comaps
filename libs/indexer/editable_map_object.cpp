@@ -214,6 +214,8 @@ void EditableMapObject::ForEachMetadataItem(function<void(string_view tag, strin
     case MetadataID::FMD_EXTERNAL_URI:
     case MetadataID::FMD_WHEELCHAIR:  // Value is runtime only, data is taken from the classificator types, should not
                                       // be used to update the OSM database
+    case MetadataID::FMD_SAC_SCALE:   // Value is runtime only, data is taken from the classificator types, should not
+                                        // be used to update the OSM database
     case MetadataID::FMD_CHARGE_SOCKETS:  // multiple keys; handled via the edit journal
       break;
     default: fn(ToString(type), value); break;
@@ -1017,7 +1019,8 @@ void EditableMapObject::ApplyBusinessReplacement(uint32_t new_type)
   constexpr MetadataID metadataToKeep[] = {MetadataID::FMD_WHEELCHAIR,      MetadataID::FMD_POSTCODE,
                                            MetadataID::FMD_LEVEL,           MetadataID::FMD_ELE,
                                            MetadataID::FMD_HEIGHT,          MetadataID::FMD_MIN_HEIGHT,
-                                           MetadataID::FMD_BUILDING_LEVELS, MetadataID::FMD_BUILDING_MIN_LEVEL};
+                                           MetadataID::FMD_BUILDING_LEVELS, MetadataID::FMD_BUILDING_MIN_LEVEL,
+                                           MetadataID::FMD_SAC_SCALE        };
 
   for (MetadataID const & metadataID : metadataToKeep)
     new_metadata.Set(metadataID, std::string(m_metadata.Get(metadataID)));

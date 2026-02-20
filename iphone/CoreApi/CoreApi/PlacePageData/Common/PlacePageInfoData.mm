@@ -63,10 +63,6 @@ NSDate * _Nullable ParseDateString(NSString * _Nullable dateString) {
   self = [super init];
   if (self)
   {
-    auto const sacscale = rawData.GetSacscale();
-    if (!sacscale.empty())
-      _sacscale = ToNSString(platform::GetLocalizedTypeName(sacscale));
-
     auto const cuisines = rawData.FormatCuisines();
     if (!cuisines.empty())
       _cuisine = ToNSString(cuisines);
@@ -129,6 +125,7 @@ NSDate * _Nullable ParseDateString(NSString * _Nullable dateString) {
         case MetadataID::FMD_CAPACITY: _capacity = [NSString stringWithFormat:NSLocalizedString(@"capacity", nil), ToNSString(value)]; break;
         case MetadataID::FMD_ROOMS: _rooms = [NSString stringWithFormat:NSLocalizedString(@"rooms", nil), ToNSString(value)]; break;
         case MetadataID::FMD_WHEELCHAIR: _wheelchair = ToNSString(platform::GetLocalizedTypeName(value)); break;
+        case MetadataID::FMD_SAC_SCALE: _sacscale = ToNSString(platform::GetLocalizedTypeName(value)); break;
         case MetadataID::FMD_DRIVE_THROUGH:
           if (value == "yes")
             _driveThrough = NSLocalizedString(@"drive_through", nil);

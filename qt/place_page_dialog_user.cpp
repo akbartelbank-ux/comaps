@@ -5,6 +5,7 @@
 
 #include "indexer/validate_and_format_contacts.hpp"
 #include "map/place_page_info.hpp"
+#include "platform/localization.hpp"
 #include "platform/settings.hpp"
 
 #include <QtWidgets/QDialog>
@@ -153,10 +154,13 @@ PlacePageDialogUser::PlacePageDialogUser(QWidget * parent, place_page::Info cons
       data->addWidget(wikiButton, row++, 0, 1, 2, Qt::AlignLeft);
     }
 
-    // sacscale fragment
-    if (auto sacscale = info.GetSacscale(); sacscale != "")
-      addEntry("Difficulty", std::string(sacscale));
-
+    using MetadataID = osm::MapObject::MetadataID;
+    info.ForEachMetadataReadable([&](MetadataID metaID, std::string const & value)
+    {
+      if (metaID == MetadataID::FMD_SAC_SCALE)
+        addEntry("Difficulty", platform::GetLocalizedTypeName(value));
+    });
+    
     // Opening hours fragment
     if (auto openingHours = info.GetOpeningHours(); !openingHours.empty())
       addEntry("Opening hours", std::string(openingHours));

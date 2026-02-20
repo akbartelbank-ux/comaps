@@ -669,10 +669,6 @@ public class PlacePageView extends Fragment
   {
     refreshLatLon();
 
-    final String sacscale = mMapObject.getTypename("sac_scale");
-    final String sacscale_loc = getLocalizedFeatureType(getContext(), sacscale);
-    refreshMetadataOrHide(sacscale_loc, mSacscale, mTvSacscale);
-
     final String operator = mMapObject.getMetadata(Metadata.MetadataType.FMD_OPERATOR);
     refreshMetadataOrHide(!TextUtils.isEmpty(operator) ? getString(R.string.operator, operator) : "", mOperator,
                           mTvOperator);
@@ -701,6 +697,9 @@ public class PlacePageView extends Fragment
     final String wheelchair =
         getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_WHEELCHAIR));
     refreshMetadataOrHide(wheelchair, mWheelchair, mTvWheelchair);
+
+    final String sacscale = getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_SAC_SCALE));
+   refreshMetadataOrHide(sacscale_loc, mSacscale, mTvSacscale);
 
     final String driveThrough = mMapObject.getMetadata(Metadata.MetadataType.FMD_DRIVE_THROUGH);
     refreshMetadataOrHide(driveThrough.equals("yes") ? getString(R.string.drive_through) : "", mDriveThrough,

@@ -294,21 +294,6 @@ public class MapObject implements PlacePageData
     return mApiId;
   }
 
-  // goes through all the typenames associated to the object, and returns the first one beginning by wanted
-  // returns "" if not found
-  // getTypename("sac_scale")  => "sac_scale-alpine"
-  public String getTypename(String wanted)
-  {
-    for (String element : mRawTypes)
-    {
-      if (element.startsWith(wanted))
-      {
-        return element;
-      }
-    }
-    return "";
-  }
-
   public void setLat(double lat)
   {
     mLat = lat;

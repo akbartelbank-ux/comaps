@@ -7,7 +7,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface PlacePageInfoData : NSObject
 
-@property(nonatomic, readonly, nullable) NSString *sacscale;
 @property(nonatomic, readonly, nullable) NSString *openingHoursString;
 @property(nonatomic, readonly, nullable) NSDate *checkDate;
 @property(nonatomic, readonly, nullable) NSDate *checkDateOpeningHours;
@@ -37,6 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic, readonly, nullable) NSString *capacity;
 @property(nonatomic, readonly, nullable) NSString *rooms;
 @property(nonatomic, readonly, nullable) NSString *wheelchair;
+@property(nonatomic, readonly, nullable) NSString *sacscale;
 @property(nonatomic, readonly, nullable) NSString *driveThrough;
 @property(nonatomic, readonly, nullable) NSString *websiteMenu;
 @property(nonatomic, readonly, nullable) NSString *selfService;

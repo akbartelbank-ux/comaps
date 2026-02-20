@@ -101,6 +101,50 @@ class Wheelchair : public TraitsBase<Wheelchair, WheelchairAvailability>
   }
 };
 
+enum class SacScaleType
+{
+  T0,
+  T1,
+  T2,
+  T3,
+  T4,
+  T5,
+  T6,
+};
+
+inline std::string DebugPrint(SacScaleType sacScaleType)
+{
+  switch (sacScaleType)
+  {
+  case SacScaleType::T0: return "T0";
+  case SacScaleType::T1: return "T1";
+  case SacScaleType::T2: return "T2";
+  case SacScaleType::T3: return "T3";
+  case SacScaleType::T4: return "T4";
+  case SacScaleType::T5: return "T5";
+  case SacScaleType::T6: return "T6";
+  }
+  UNREACHABLE();
+}
+
+class SacScale : public TraitsBase<SacScale, SacScaleType>
+{
+  friend TraitsBase;
+
+  using TypesInitializer = std::initializer_list<std::initializer_list<char const *>>;
+
+  SacScale()
+  {
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "strolling"}}, SacScaleType::T0);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "hiking"}}, SacScaleType::T1);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "mountain"}}, SacScaleType::T2);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "demanding_mountain"}}, SacScaleType::T3);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "alpine"}}, SacScaleType::T4);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "demanding_alpine"}}, SacScaleType::T5);
+    m_matcher.Append<TypesInitializer>({{"sac_scale", "difficult_alpine"}}, SacScaleType::T6);
+  }
+};
+
 enum class DrinkingWaterAvailability
 {
   No,

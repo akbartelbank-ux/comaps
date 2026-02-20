@@ -507,6 +507,25 @@ string GetReadableWheelchairType(TypesHolder const & types)
   UNREACHABLE();
 }
 
+string GetReadableSacScaleType(TypesHolder const & types)
+{
+  auto const value = ftraits::SacScale::GetValue(types);
+  if (!value.has_value())
+    return "";
+
+  switch (*value)
+  {
+  case ftraits::SacScaleType::T0: return "sac_scale-strolling";
+  case ftraits::SacScaleType::T1: return "sac_scale-hiking";
+  case ftraits::SacScaleType::T2: return "sac_scale-mountain";
+  case ftraits::SacScaleType::T3: return "sac_scale-demanding_mountain";
+  case ftraits::SacScaleType::T4: return "sac_scale-alpine";
+  case ftraits::SacScaleType::T5: return "sac_scale-demanding_alpine";
+  case ftraits::SacScaleType::T6: return "sac_scale-difficult_alpine";
+  }
+  UNREACHABLE();
+}
+
 std::optional<ftraits::WheelchairAvailability> GetWheelchairType(TypesHolder const & types)
 {
   return ftraits::Wheelchair::GetValue(types);

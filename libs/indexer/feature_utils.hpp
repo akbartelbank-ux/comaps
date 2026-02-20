@@ -166,6 +166,9 @@ std::string GetLocalizedFeeType(TypesHolder const & types);
 // Returns readable wheelchair type.
 std::string GetReadableWheelchairType(TypesHolder const & types);
 
+// Returns readable sac scale type.
+std::string GetReadableSacScaleType(TypesHolder const & types);
+
 /// @returns wheelchair availability.
 std::optional<ftraits::WheelchairAvailability> GetWheelchairType(TypesHolder const & types);
 

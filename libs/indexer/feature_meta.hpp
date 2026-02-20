@@ -126,6 +126,7 @@ public:
     FMD_BRANCH = 55,
     FMD_CHARGE_SOCKETS = 56,
     FMD_ROOMS = 57,
+    FMD_SAC_SCALE = 58,  // Value is runtime only, data is taken from the classificator types
     FMD_COUNT
   };
 
