@@ -699,7 +699,7 @@ public class PlacePageView extends Fragment
     refreshMetadataOrHide(wheelchair, mWheelchair, mTvWheelchair);
 
     final String sacscale = getLocalizedFeatureType(getContext(), mMapObject.getMetadata(Metadata.MetadataType.FMD_SAC_SCALE));
-   refreshMetadataOrHide(sacscale_loc, mSacscale, mTvSacscale);
+   refreshMetadataOrHide(sacscale, mSacscale, mTvSacscale);
 
     final String driveThrough = mMapObject.getMetadata(Metadata.MetadataType.FMD_DRIVE_THROUGH);
     refreshMetadataOrHide(driveThrough.equals("yes") ? getString(R.string.drive_through) : "", mDriveThrough,
