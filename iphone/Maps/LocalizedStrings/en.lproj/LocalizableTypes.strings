@@ -1622,12 +1622,12 @@
 "type.xmas.tree" = "Christmas Tree";
 
 /* sac_scale values for path difficulty/danger */
-"type.sac_scale.strolling" = "T0: Strolling"
-"type.sac_scale.hiking" = "T1: Hiking"
-"type.sac_scale.mountain" = "T2: Mountain hiking"
-"type.sac_scale.demanding_mountain" = "T3: Demanding mountain hiking"
-"type.sac_scale.alpine" = "T4: Alpine hiking"
-"type.sac_scale.demanding_alpine" = "T5: Demanding alpine hiking"
-"type.sac_scale.difficult_alpine" = "T6: Difficult alpine hiking"
+"type.sac_scale.strolling" = "T0: Strolling";
+"type.sac_scale.hiking" = "T1: Hiking";
+"type.sac_scale.mountain" = "T2: Mountain hiking";
+"type.sac_scale.demanding_mountain" = "T3: Demanding mountain hiking";
+"type.sac_scale.alpine" = "T4: Alpine hiking";
+"type.sac_scale.demanding_alpine" = "T5: Demanding alpine hiking";
+"type.sac_scale.difficult_alpine" = "T6: Difficult alpine hiking";
 
  

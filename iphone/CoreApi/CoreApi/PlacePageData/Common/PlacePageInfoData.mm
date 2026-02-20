@@ -63,7 +63,9 @@ NSDate * _Nullable ParseDateString(NSString * _Nullable dateString) {
   self = [super init];
   if (self)
   {
-    _sacscale = ToNSString(platform::GetLocalizedTypeName(rawData.GetSacscale()));
+    auto const sacscale = rawData.GetSacscale();
+    if (!sacscale.empty())
+      _sacscale = ToNSString(platform::GetLocalizedTypeName(sacscale));
 
     auto const cuisines = rawData.FormatCuisines();
     if (!cuisines.empty())

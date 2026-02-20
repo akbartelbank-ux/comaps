@@ -230,7 +230,7 @@ class PlacePageInfoViewController: UIViewController {
     }
 
     if let sacscale = placePageInfoData.sacscale {
-      sacscaleView = createInfoItem(sacscale, icon: UIImage(named: "ic_placepage_sacscale"))
+      sacscaleView = createInfoItem(sacscale, icon: UIImage(named: "hiking"))
     }
 
     if let cuisine = placePageInfoData.cuisine {
