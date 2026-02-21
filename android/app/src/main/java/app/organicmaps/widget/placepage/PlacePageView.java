@@ -125,8 +125,6 @@ public class PlacePageView extends Fragment
   private MaterialTextView mTvDistance;
   private MaterialTextView mTvAddress;
   // Details.
-  private MaterialTextView mTvSacscale;
-  private View mSacscale;
   private MaterialTextView mTvLatlon;
   private View mWifi;
   private MaterialTextView mTvWiFi;
@@ -144,6 +142,8 @@ public class PlacePageView extends Fragment
   private MaterialTextView mTvRooms;
   private View mWheelchair;
   private MaterialTextView mTvWheelchair;
+  private View mSacscale;
+  private MaterialTextView mTvSacscale;
   private View mDriveThrough;
   private MaterialTextView mTvDriveThrough;
   private View mSelfService;
@@ -303,8 +303,6 @@ public class PlacePageView extends Fragment
     // id for the frame elements
     // mXxxxx =>  block ( LayoutLayer ) containing the icon and the text
     // mTvXxx =>  MaterialTextView  area containing text
-    mSacscale = mFrame.findViewById(R.id.ll__place_sacscale);
-    mTvSacscale = mFrame.findViewById(R.id.tv__place_sacscale);
     mTvLatlon = mFrame.findViewById(R.id.tv__place_latlon);
     mWifi = mFrame.findViewById(R.id.ll__place_wifi);
     mTvWiFi = mFrame.findViewById(R.id.tv__place_wifi);
@@ -325,6 +323,8 @@ public class PlacePageView extends Fragment
     mTvRooms = mFrame.findViewById(R.id.tv__place_rooms);
     mWheelchair = mFrame.findViewById(R.id.ll__place_wheelchair);
     mTvWheelchair = mFrame.findViewById(R.id.tv__place_wheelchair);
+    mSacscale = mFrame.findViewById(R.id.ll__place_sacscale);
+    mTvSacscale = mFrame.findViewById(R.id.tv__place_sacscale);
     mDriveThrough = mFrame.findViewById(R.id.ll__place_drive_through);
     mTvDriveThrough = mFrame.findViewById(R.id.tv__place_drive_through);
     mSelfService = mFrame.findViewById(R.id.ll__place_self_service);
@@ -333,15 +333,11 @@ public class PlacePageView extends Fragment
     mTvCuisine = mFrame.findViewById(R.id.tv__place_cuisine);
     mEntrance = mFrame.findViewById(R.id.ll__place_entrance);
     mTvEntrance = mEntrance.findViewById(R.id.tv__place_entrance);
-    // other elements
     mTvLastChecked = mFrame.findViewById(R.id.place_page_last_checked);
     mEditPlace = mFrame.findViewById(R.id.ll__place_editor);
     mAddPlace = mFrame.findViewById(R.id.ll__place_add);
     mMapTooOld = mFrame.findViewById(R.id.cv__map_too_old);
     mEditTopSpace = mFrame.findViewById(R.id.edit_top_space);
-
-    // manage the LongClick event
-    mSacscale.setOnLongClickListener(this);
     latlon.setOnLongClickListener(this);
     address.setOnLongClickListener(this);
     mOperator.setOnLongClickListener(this);
@@ -351,6 +347,7 @@ public class PlacePageView extends Fragment
     mCapacity.setOnLongClickListener(this);
     mRooms.setOnLongClickListener(this);
     mWheelchair.setOnLongClickListener(this);
+    mSacscale.setOnLongClickListener(this);
     mDriveThrough.setOnLongClickListener(this);
     mSelfService.setOnLongClickListener(this);
     mOutdoorSeating.setOnLongClickListener(this);

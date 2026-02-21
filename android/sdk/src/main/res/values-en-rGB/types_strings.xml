@@ -289,11 +289,4 @@
     <string name="type.railway.station.subway.qingdao">Metro Station</string>
     <string name="type.addr_interpolation">Address/Block</string>
     <string name="type.addr_interpolation.even">Address/Block</string>
-    <string name="type.sac_scale.strolling">T0: Strolling</string>
-    <string name="type.sac_scale.hiking">T1: Hiking</string>
-    <string name="type.sac_scale.mountain">T2: Mountain hiking</string>
-    <string name="type.sac_scale.demanding_mountain">T3: Demanding mountain hiking</string>
-    <string name="type.sac_scale.alpine">T4: Alpine hiking</string>
-    <string name="type.sac_scale.demanding_alpine">T5: Demanding alpine hiking</string>
-    <string name="type.sac_scale.difficult_alpine">T6: Difficult alpine hiking</string>
 </resources>
