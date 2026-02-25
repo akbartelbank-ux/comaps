@@ -5,10 +5,12 @@ import android.os.Parcelable;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Metadata implements Parcelable
+public class Metadata implements Parcelable, Serializable
 {
   // Values must correspond to the Metadata definition from indexer/feature_meta.hpp.
   // Remember to also update IntRange below to match the max ID

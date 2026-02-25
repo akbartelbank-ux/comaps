@@ -56,6 +56,7 @@ import app.organicmaps.backup.PeriodicBackupRunner;
 import app.organicmaps.base.BaseMwmFragmentActivity;
 import app.organicmaps.base.OnBackPressListener;
 import app.organicmaps.bookmarks.BookmarkCategoriesActivity;
+import app.organicmaps.destinations.RecentDestinationsActivity;
 import app.organicmaps.downloader.DownloaderActivity;
 import app.organicmaps.downloader.DownloaderFragment;
 import app.organicmaps.downloader.OnmapDownloader;
@@ -381,6 +382,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private void showBookmarks()
   {
     BookmarkCategoriesActivity.start(this);
+  }
+
+  private void showRecentDestinations()
+  {
+    RecentDestinationsActivity.start(this);
   }
 
   private void onAddPlace()
@@ -904,6 +910,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     case toggleMapLayer -> toggleMapLayerBottomSheet();
     case bookmarks -> showBookmarks();
     case search -> showSearch("");
+    case recent -> showRecentDestinations();
     case menu ->
     {
       closeFloatingPanels();
@@ -1270,6 +1277,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     mPowerSaveSettings = null;
     if (mRemoveDisplayListener && !isChangingConfigurations())
       mDisplayManager.removeListener(DisplayType.Device);
+    RoutingController.get().saveRecentDestinations(this);
   }
 
   @Override

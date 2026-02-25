@@ -143,6 +143,7 @@ public class MwmApplication extends Application implements Application.ActivityL
 
     registerActivityLifecycleCallbacks(this);
     mDisplayManager = new DisplayManager();
+    RoutingController.get().loadRecentDestinations(this);
   }
 
   public boolean initOrganicMaps(@NonNull Runnable onComplete) throws IOException

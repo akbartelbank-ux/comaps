@@ -170,8 +170,16 @@ public class MapButtonsController extends Fragment
     View searchButton = mFrame.findViewById(R.id.btn_search);
     if (searchButton != null)
     {
-      searchButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.bookmarks));
+      searchButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.search));
       mButtonsMap.put(MapButtons.search, searchButton);
+    }
+
+    // recent button
+    View recentButton = mFrame.findViewById(R.id.btn_recent);
+    if (recentButton != null)
+    {
+      recentButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.recent));
+      mButtonsMap.put(MapButtons.recent, recentButton);
     }
 
     // menu button
@@ -523,6 +531,7 @@ public class MapButtonsController extends Fragment
     zoom,
     search,
     bookmarks,
+    recent,
     menu,
     help,
     trackRecordingStatus

@@ -6,11 +6,13 @@ import android.text.TextUtils;
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 
+import java.io.Serializable;
+
 // Used by JNI.
 @Keep
 /// @todo Review using of this class, because seems like it has no any useful purpose.
 /// Just creating in JNI and assigning ..
-public class FeatureId implements Parcelable
+public class FeatureId implements Parcelable, Serializable
 {
   public static final Creator<FeatureId> CREATOR = new Creator<>() {
     @Override

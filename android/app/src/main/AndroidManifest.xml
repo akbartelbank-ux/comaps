@@ -439,6 +439,15 @@
         android:windowSoftInputMode="adjustResize" />
 
     <activity
+      android:name="app.organicmaps.destinations.RecentDestinationsActivity"
+      android:theme="@style/MwmTheme.WindowBg"
+      android:configChanges="orientation|screenLayout|screenSize"
+      android:screenOrientation="fullUser"
+      android:label="@string/recent_destinations"
+      android:parentActivityName="app.organicmaps.MwmActivity"
+      android:windowSoftInputMode="adjustResize" />
+
+    <activity
         android:name="app.organicmaps.editor.EditorActivity"
         android:configChanges="orientation|screenLayout|screenSize"
         android:screenOrientation="fullUser"

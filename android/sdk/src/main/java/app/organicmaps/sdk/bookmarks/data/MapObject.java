@@ -11,6 +11,8 @@ import androidx.core.os.ParcelCompat;
 import app.organicmaps.sdk.routing.RoutePointInfo;
 import app.organicmaps.sdk.search.Popularity;
 import app.organicmaps.sdk.widget.placepage.PlacePageData;
+
+import java.io.Serializable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -22,7 +24,7 @@ import java.util.Objects;
 // separate them. Simple getters from jni place_page::Info and osm::EditableFeature should be enough.
 // Used from JNI.
 @Keep
-public class MapObject implements PlacePageData
+public class MapObject implements PlacePageData, Serializable
 {
   @Retention(RetentionPolicy.SOURCE)
   @IntDef({POI, API_POINT, BOOKMARK, MY_POSITION, SEARCH, TRACK})

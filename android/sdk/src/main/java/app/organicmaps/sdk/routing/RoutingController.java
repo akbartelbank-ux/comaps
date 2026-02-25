@@ -1,5 +1,6 @@
 package app.organicmaps.sdk.routing;
 
+import android.content.Context;
 import android.text.TextUtils;
 import androidx.annotation.IntRange;
 import androidx.annotation.MainThread;
@@ -11,9 +12,18 @@ import app.organicmaps.sdk.Router;
 import app.organicmaps.sdk.bookmarks.data.FeatureId;
 import app.organicmaps.sdk.bookmarks.data.MapObject;
 import app.organicmaps.sdk.location.LocationHelper;
+import app.organicmaps.sdk.util.StorageUtils;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.util.log.Logger;
 import app.organicmaps.sdk.widget.placepage.CoordinatesFormat;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 @androidx.annotation.UiThread
 public class RoutingController
@@ -83,6 +93,11 @@ public class RoutingController
 
   private int mInvalidRoutePointsTransactionId;
   private int mRemovingIntermediatePointsTransactionId;
+
+  // Recent destinations variables.
+  private ArrayList<MapObject> mRecentDestinations = new ArrayList<>();
+  private static final int MAX_RECENT_DESTINATIONS = 30;
+  private final String RECENT_DESTINATIONS_DATA_FILE = "recent_destinations.dat";
 
   @SuppressWarnings("FieldCanBeLocal")
   private final RoutingListener mRoutingListener = new RoutingListener() {
@@ -319,6 +334,7 @@ public class RoutingController
     Logger.d(TAG, "prepare (" + (endPoint == null ? "route)" : "p2p)"));
     initLastRouteType(startPoint, endPoint);
     prepare(startPoint, endPoint, mLastRouterType);
+    addRecentDestination(endPoint);
   }
 
   private void initLastRouteType(@Nullable MapObject startPoint, @Nullable MapObject endPoint)
@@ -360,6 +376,7 @@ public class RoutingController
   public void addStop(@NonNull MapObject mapObject)
   {
     addRoutePoint(RouteMarkType.Intermediate, mapObject);
+    addRecentDestination(mapObject);
     build();
     if (mContainer != null)
       mContainer.onAddedStop();
@@ -862,5 +879,73 @@ public class RoutingController
     }
 
     mWaitingPoiPickType = null;
+  }
+
+  public List<MapObject> getRecentDestinations()
+  {
+    return mRecentDestinations;
+  }
+
+  private void addRecentDestination(MapObject destination)
+  {
+    if (destination == null)
+      return;
+
+    // Remove destination from list (if it already exists).
+    mRecentDestinations.remove(destination);
+
+    // Add destination at the beginning of list.
+    mRecentDestinations.add(0, destination);
+
+    // Limit number of recent destinations to MAX_RECENT_DESTINATIONS.
+    while (mRecentDestinations.size() > MAX_RECENT_DESTINATIONS)
+    {
+      // Delete last recent destination.
+      mRecentDestinations.remove(mRecentDestinations.size() - 1);
+    }
+  }
+
+  public void loadRecentDestinations(Context context)
+  {
+    try
+    {
+      String path = StorageUtils.getPrivatePath(context) + RECENT_DESTINATIONS_DATA_FILE;
+      FileInputStream fis = new FileInputStream(path);
+      ObjectInputStream ois = new ObjectInputStream(fis);
+      int size = ois.readInt();
+      while(size > 0)
+      {
+        MapObject object = (MapObject) ois.readObject();
+        mRecentDestinations.add(object);
+        size--;
+      }
+      ois.close();
+    }
+    catch (IOException e)
+    {
+      e.printStackTrace();
+    }
+    catch (ClassNotFoundException e)
+    {
+      e.printStackTrace();
+    }
+  }
+
+  public void saveRecentDestinations(Context context)
+  {
+    try
+    {
+      String path = StorageUtils.getPrivatePath(context) + RECENT_DESTINATIONS_DATA_FILE;
+      FileOutputStream fos = new FileOutputStream(path);
+      ObjectOutputStream oos = new ObjectOutputStream(fos);
+      oos.writeInt(mRecentDestinations.size());
+      for(MapObject object: mRecentDestinations)
+        oos.writeObject(object);
+      oos.close();
+    }
+    catch (IOException e)
+    {
+      e.printStackTrace();
+    }
   }
 }
