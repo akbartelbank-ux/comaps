@@ -214,9 +214,7 @@ JNIEXPORT jobject JNICALL Java_app_organicmaps_sdk_editor_OpeningHours_nativeGet
     JNIEnv * env, jclass clazz, jobjectArray timetables)
 {
   TimeTableSet const tts = NativeTimetableSet(env, timetables);
-  auto complement_tt = tts.GetComplementTimeTable();
-  complement_tt.SetTwentyFourHours(false);
-  return JavaTimetable(env, complement_tt);
+  return JavaTimetable(env, tts.GetComplementTimeTable());
 }
 
 JNIEXPORT jobjectArray JNICALL Java_app_organicmaps_sdk_editor_OpeningHours_nativeRemoveWorkingDay(
