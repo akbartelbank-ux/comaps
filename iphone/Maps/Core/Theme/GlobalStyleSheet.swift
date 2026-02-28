@@ -38,6 +38,7 @@ enum GlobalStyleSheet: String, CaseIterable {
   case searchStatusBarView = "SearchStatusBarView"
   case flatNormalButton = "FlatNormalButton"
   case flatNormalButtonBig = "FlatNormalButtonBig"
+  case flatNormalGrayButtonBig = "FlatNormalGrayButtonBig"
   case flatNormalTransButton = "FlatNormalTransButton"
   case flatNormalTransButtonBig = "FlatNormalTransButtonBig"
   case flatGrayTransButton = "FlatGrayTransButton"
@@ -298,6 +299,13 @@ extension GlobalStyleSheet: IStyleSheet {
         s.cornerRadius = .buttonDefaultBig
         s.backgroundColor = colors.linkBlue
         s.backgroundColorDisabled = colors.linkBlueHighlighted
+      }
+    case .flatNormalGrayButtonBig:
+      return .addFrom(Self.flatGrayTransButton) { s in
+        s.font = fonts.semibold16
+        s.cornerRadius = .buttonDefaultBig
+        s.clip = true
+        s.tintColor = colors.blackSecondaryText
       }
     case .flatNormalTransButton:
       return .add { s in
