@@ -609,6 +609,9 @@ area|z16-[landuse=garages],
 node|z16-[tourism=caravan_site],
 node|z17-[amenity=car_wash],
 node|z17-[amenity=toilets],
+node|z17-[amenity=toilets][access=private],
+node|z17-[amenity=toilets][access=customers],
+node|z17-[amenity=toilets][access=not],
 node|z18-[tourism=camp_site],
 node|z18-[amenity=motorcycle_rental],
 node|z18-[amenity=car_rental],
@@ -699,7 +702,16 @@ node|z18-[amenity=car_wash],
 
 node|z17-[amenity=toilets],
 {icon-image: toilets-m.svg; font-size: 13.75;}
+node|z17-[amenity=toilets][access=customers],
+{icon-image: toilets-m.svg; font-size: 13.75;}
+node|z17-[amenity=toilets][access=private],
+node|z17-[amenity=toilets][access=not],
+{icon-image: toilets_private-m.svg; font-size: 13.75;}
 node|z18-[amenity=toilets],
+node|z18-[amenity=toilets][access=customers],
+{font-size: 14.5;}
+node|z18-[amenity=toilets][access=private],
+node|z18-[amenity=toilets][access=not],
 {font-size: 14.5;}
 
 node|z18-[amenity=motorcycle_rental],

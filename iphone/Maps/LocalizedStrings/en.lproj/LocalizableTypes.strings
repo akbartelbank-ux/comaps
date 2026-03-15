@@ -184,6 +184,9 @@
 "type.amenity.telephone" = "Phone";
 "type.amenity.theatre" = "Theatre";
 "type.amenity.toilets" = "Toilet";
+"type.amenity.toilets.customers" = "Customer Toilet";
+"type.amenity.toilets.no.access" = "Private Toilet";
+"type.amenity.toilets.private" = "Private Toilet";
 "type.toilets.yes" = "Toilet";
 "type.amenity.townhall" = "Town Hall";
 "type.amenity.university" = "University";

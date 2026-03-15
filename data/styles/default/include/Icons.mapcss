@@ -1110,6 +1110,9 @@ node|z18-[emergency=disaster_help_point],
 node|z19-[emergency=life_ring],
 node|z18-[emergency=lifeguard],
 node|z18-[amenity=toilets],
+node|z18-[amenity=toilets][access=private],
+node|z18-[amenity=toilets][access=customers],
+node|z18-[amenity=toilets][access=not],
 node|z18-[amenity=atm],
 node|z18-[amenity=bureau_de_change],
 node|z18-[amenity=money_transfer],
@@ -1822,6 +1825,11 @@ node|z18-[amenity=fire_station],
 {font-size: 11;}
 node|z18-[amenity=toilets],
 {icon-image: toilets-m.svg;font-size: 11;}
+node|z18-[amenity=toilets][access=customers],
+{icon-image: toilets-m.svg;font-size: 11;}
+node|z18-[amenity=toilets][access=private],
+node|z18-[amenity=toilets][access=not],
+{icon-image: toilets_private-m.svg;font-size: 11;}
 node|z18-[amenity=atm],
 {icon-image: atm-m.svg;font-size: 11;}
 

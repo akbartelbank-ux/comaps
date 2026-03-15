@@ -205,7 +205,7 @@
 "amenity-stripclub": "Stripclub|strip club",
 "amenity-telephone": "2Phone|U+260E|U+1F4DE|5Telephone",
 "@category_toilet": "3Toilet|toilets|4Restroom|potty|WC|water closet",
-"amenity-toilets|toilets-yes|@category_toilet": "wc|4Bathroom|loo|lavatory|U+1F6BD|U+1F6BE|U+1F4A9|U+1F6BB|U+1F6B9|U+1F6BA",
+"amenity-toilets|amenity-toilets-private|amenity-toilets-no-access|amenity-toilets-customers|toilets-yes|@category_toilet": "wc|4Bathroom|loo|lavatory|U+1F6BD|U+1F6BE|U+1F4A9|U+1F6BB|U+1F6B9|U+1F6BA",
 "amenity-university": "4University|U+1F393|Uni",
 "place-continent": "Continent|U+1F30D|U+1F30E|U+1F30F",
 "place-country": "Country",

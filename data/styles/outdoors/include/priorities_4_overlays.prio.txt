@@ -1262,6 +1262,9 @@ shop-wholesale                                      # icon z18- (also has captio
 
 amenity-shower                                      # icon z17- (also has caption(optional) z17-)
 amenity-toilets                                     # icon z15- (also has caption(optional) z18-)
+amenity-toilets-customers                           # icon z15- (also has caption(optional) z18-)
+amenity-toilets-no-access                           # icon z15- (also has caption(optional) z18-)
+amenity-toilets-private                             # icon z15- (also has caption(optional) z18-)
 man_made-embankment                                 # pathtext z18- (also has line z16-)
 office                                              # icon z18- (also has caption(optional) z18-)
 office-security                                     # icon z17- (also has caption(optional) z18-)
@@ -2328,6 +2331,9 @@ natural-tree                                        # icon z16- (also has captio
 
 # amenity-shower                                    # caption(optional) z17- (also has icon z17-)
 # amenity-toilets                                   # caption(optional) z18- (also has icon z15-)
+# amenity-toilets-customers                         # caption(optional) z18- (also has icon z15-)
+# amenity-toilets-no-access                         # caption(optional) z18- (also has icon z15-)
+# amenity-toilets-private                           # caption(optional) z18- (also has icon z15-)
 # office                                            # caption(optional) z18- (also has icon z18-)
 # office-security                                   # caption(optional) z18- (also has icon z17-)
 # post_office-post_partner                          # caption(optional) z18- (also has icon z18-)

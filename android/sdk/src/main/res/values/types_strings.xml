@@ -188,6 +188,9 @@
     <string name="type.amenity.telephone">Phone</string>
     <string name="type.amenity.theatre">Theatre</string>
     <string name="type.amenity.toilets">Toilet</string>
+    <string name="type.amenity.toilets.customers">Customer Toilet</string>
+    <string name="type.amenity.toilets.no.access">Private Toilet</string>
+    <string name="type.amenity.toilets.private">Private Toilet</string>
     <string name="type.toilets.yes">Toilet</string>
     <string name="type.amenity.townhall">Town Hall</string>
     <string name="type.amenity.university">University</string>
