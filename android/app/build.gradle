@@ -387,7 +387,7 @@ androidComponents {
     def taskName = variant.name.capitalize()
     tasks.register("run${taskName}", Exec) {
       dependsOn("install${taskName}")
-      commandLine android.getAdbExe(), 'shell', 'am', 'start', '-n', "$applicationId/app.organicmaps.DownloadResourcesActivity", '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER'
+      commandLine android.getBundle(), 'shell', 'am', 'start', '-n', "$applicationId/app.organicmaps.DownloadResourcesActivity", '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER'
     }
   }
 }
