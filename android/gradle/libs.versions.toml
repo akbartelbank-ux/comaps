@@ -1,11 +1,13 @@
 [versions]
-androidGradlePlugin = "9.1.0"
+androidGradlePlugin = "9.0.1"
 androidxCarApp = "1.7.0"
+tripletPlay = "4.0.0"
+huaweiPublish = "1.4.2"
 
 [libraries]
 android-tools = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
-triplet-play-publisher = { module = "com.github.triplet.gradle:play-publisher", version = "3.13.0" }
-huawei-publish = { module = "ru.cian:huawei-publish-gradle-plugin", version = "1.4.2" }
+triplet-play-publisher = { module = "com.github.triplet.gradle:play-publisher", version.ref = "tripletPlay" }
+huawei-publish = { module = "ru.cian:huawei-publish-gradle-plugin", version.ref = "huaweiPublish" }
 android-tools-desugar = { module = "com.android.tools:desugar_jdk_libs", version = "2.1.5" }
 microg-services-location = { module = "org.microg.gms:play-services-location", version = "0.3.6.244735" }
 androidx-core = { module = "androidx.core:core", version = "1.17.0" }
@@ -31,4 +33,6 @@ mockito-core = { module = "org.mockito:mockito-core", version = "5.21.0" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
-android-library= { id = "com.android.library", version.ref = "androidGradlePlugin" }
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
+triplet = { id = "com.github.triplet.play", version.ref = "tripletPlay" }
+huawei = { id = "ru.cian.huawei-publish-gradle-plugin", version.ref = "huaweiPublish" }

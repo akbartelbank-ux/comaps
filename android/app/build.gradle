@@ -16,9 +16,9 @@ buildscript {
 }
 
 plugins {
-  id('com.android.application')
-  id('com.github.triplet.play') version "4.0.0"
-  id('ru.cian.huawei-publish-gradle-plugin') version "1.5.0"
+  alias(libs.plugins.android.application)
+  alias(libs.plugins.triplet)
+  alias(libs.plugins.huawei)
 }
 
 import com.github.triplet.gradle.androidpublisher.ReleaseStatus
@@ -391,7 +391,6 @@ androidComponents {
     }
   }
 }
-
 
 play {
   enabled.set(false)
