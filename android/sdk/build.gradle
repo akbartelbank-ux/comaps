@@ -150,25 +150,26 @@ project.afterEvaluate {
       nativeTask.onlyIf { false }
     }
   }
+}
 
-  final taskName = gradle.startParameter.taskNames
+def configureSdkEnvironmentTask = tasks.register("configureSdkEnvironment", Exec){
+  workingDir '../..'
 
-  if (['assemble', 'bundle', 'compile', 'install', 'lint', 'publish', 'run'].any{taskName.any{task->task.startsWith(it)}}) {
-    exec {
-      workingDir '../..'
+  def isWindows = DefaultNativePlatform.getCurrentOperatingSystem().isWindows()
+  def bash = isWindows ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
 
-      def isWindows = DefaultNativePlatform.getCurrentOperatingSystem().isWindows()
-      def bash = isWindows ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
-
-      if (!taskName.toString().contains('Google')) {
-        environment 'SKIP_MAP_DOWNLOAD', '1'
-      }
-
-      commandLine bash, './configure.sh'
-    }
+  final taskNames = gradle.startParameter.taskNames
+  if (!taskNames.toString().contains('Google')) {
+    environment 'SKIP_MAP_DOWNLOAD', '1'
   }
+
+  commandLine bash, './configure.sh'
 }
 
 tasks.withType(JavaCompile).configureEach {
   options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
+  final taskNames = gradle.startParameter.taskNames
+  if (['assemble', 'bundle', 'compile', 'install', 'lint', 'publish', 'run'].any{taskNames.any{taskName->taskName.containsIgnoreCase(it)}}) {
+    dependsOn(configureSdkEnvironmentTask)
+  }
 }
