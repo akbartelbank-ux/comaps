@@ -131,9 +131,10 @@ When adding new strings, first check the base file of the component for existing
 
 Changing of existing category key in [data/categories-strings/en.json/localize.json](https://codeberg.org/comaps/comaps/src/branch/main/data/categories-strings/en.json/localize.json) (e.g. from `amenity-toilets` to `amenity-toilets|toilets-yes`) will effectively discard all existing original key translations in all other languages. So a key change had to be done for all languages simultaneously.
 
-Feature types match their subtypes also, e.g. a search keyword defined for `historic-memorial`
-will also match `historic-memorial-statue`, `historic-memorial-plaque`, etc.
-If a subtype like `historic-memorial-statue` has its own aliases defined then it'll be searchable by both common and individual synonyms (see `generator/search_index_builder.cpp::GetCategoryTypes()`).
+Subtypes like `leisure-sports_centre-sport-golf` inherit parents' synonyms (i.e. `leisure-sports_centre`) only if their own synonyms are not defined explicitly.
+E.g. `leisure-swimming_pool-private` is defined explicitly to prevent matching by a `swimming pool` search.
+This also means that if e.g. `historic-memorial-statue` is to be matched by both specific (`statue`) and parent's (`monument`) keywords then the latter ones has to be duplicated explicitly or via use of `@` grouping.
+(see `generator/search_index_builder.cpp::GetCategoryTypes()`)
 
 Maps regeneration is required for new types added to [data/categories-strings/](https://codeberg.org/comaps/comaps/src/branch/main/data/categories-strings/) to become searchable.
 
