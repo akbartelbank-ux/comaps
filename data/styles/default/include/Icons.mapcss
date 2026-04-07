@@ -1301,10 +1301,9 @@ node|z17-[leisure=sauna]
 {icon-image: sauna-m.svg;icon-min-distance: 10;}
 node|z17-[leisure=playground],
 {icon-image: playground-m.svg;font-size: 11;icon-min-distance: 10;}
-node|z17-[leisure=swimming_pool],
+node|z17-[leisure=swimming_pool][access=public],
+node|z17-[leisure=swimming_pool][access=yes],
 {icon-image: swimming-m.svg;icon-min-distance: 10;}
-node|z17-[leisure=swimming_pool][access=private],
-{icon-image: zero-icon.svg;}
 node|z15-[leisure=golf_course],
 {icon-image: golf-m.svg;icon-min-distance: 10;}
 node|z16-[leisure=miniature_golf],
