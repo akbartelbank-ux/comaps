@@ -29,7 +29,7 @@ git checkout 2023.06.04-13-android
 
 The app version can be found in the "About" section of CoMaps.
 
-2. Build the `generator_tool` binary, and also `topography_generator_tool` if you want to generate isolines  ( From the root of the repo):
+2. Build the `generator_tool` binary  ( From the root of the repo):
 
 ```sh
 ./tools/unix/build_omim.sh -r generator_tool
@@ -58,6 +58,7 @@ pip install -r maps_generator/requirements_dev.txt
 cp maps_generator/var/etc/map_generator.ini.default maps_generator/var/etc/map_generator.ini
 ```
 
+
 6. Read through and edit the configuration file.
 
 Ensure that `OMIM_PATH` is set correctly.
@@ -65,6 +66,7 @@ The default `PLANET_URL` setting makes the generator to download an OpenStreetMa
 
 Note: You don't need to download osm data file at each generation. You can put it in a local directory, without forgetting the .md5 checksum file. ( see the default .ini file for detailed syntax )
 
+If you intend to generate isolines, you must also set specific variables: See instructions in ISOLINES.md  
 
 *Caution! On Unix do not use ~ to replace the home directory. It may work, but not in all cases ...*
 
