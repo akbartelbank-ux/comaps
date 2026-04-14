@@ -37,7 +37,7 @@ The app version can be found in the "About" section of CoMaps.
 ./tools/unix/build_omim.sh -r mwm_diff_tool
 
 ```
-If you intend to generate isolines, you must also build the topography_generator_tool.  See instructions in ISOLINES.md   
+If you intend to generate isolines, you must also build the topography_generator_tool.  See instructions in [ISOLINES.md](../../../docs/ISOLINES.md)  
 
 
 3. Go to the `python` directory:
@@ -65,8 +65,6 @@ Ensure that `OMIM_PATH` is set correctly.
 The default `PLANET_URL` setting makes the generator to download an OpenStreetMap dump file for the North Macedonia from [Geofabrik](http://download.geofabrik.de/index.html). Change `PLANET_URL` and `PLANET_MD5_URL` to get a region you want.
 
 Note: You don't need to download osm data file at each generation. You can put it in a local directory, without forgetting the .md5 checksum file. ( see the default .ini file for detailed syntax )
-
-If you intend to generate isolines, you must also set specific variables: See instructions in ISOLINES.md  
 
 *Caution! On Unix do not use ~ to replace the home directory. It may work, but not in all cases ...*
 

@@ -69,7 +69,7 @@ The .mapcss format allows to define conditions and associate them to styles defi
 You might believe that you are free to assemble those conditions as you like... This is not true !
 
 If you have defined 2 independant feature types `highway|path;[highway=path]`  and `routebike|mtb;[routebike=mtb]`  in mapping-mapcss.csv,   
-you cannot write a style condition like `[highway=path]routebike=mtb]{ width:10;}`  because the combination `[highway=path][routebike=mtb]` does not directly match a feature-type, and the map drawer will not try to check that the element contains both the individual feature-types `highway|path`  and `routebike|mtb`    
+you cannot write a style condition like `[highway=path][routebike=mtb]{ width:10;}`  because the combination `[highway=path][routebike=mtb]` does not directly match a feature-type, and the map drawer will not try to check that the element contains both the individual feature-types `highway|path`  and `routebike|mtb`    
 In this case, the Generator may not complain when compiling the rules, but the map renderer will complain and do nothing.
 
 Have a look at the proto*.txt ( see STYLES.md ) to get a clear view of the drawing rules that will be applied !
