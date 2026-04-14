@@ -539,15 +539,7 @@ Indonesia;Q252;id;id
   Indonesia_Sulawesi_Gorontalo;Q2501174
   Indonesia_Sulawesi_West Sulawesi;Q5082
  Indonesia_Maluku Islands;Q3827
-  Indonesia_Maluku Islands_Maluku;Q5093
-  Indonesia_Maluku Islands_North Maluku;Q5094
  Indonesia_Papua;Q3845
-  Indonesia_Papua_Papua;Q5095
-  Indonesia_Papua_West Papua;Q5096
-  Indonesia_Papua_South Papua;Q61439296
-  Indonesia_Papua_Central Papua;Q12486766
-  Indonesia_Papua_Highland Papua;Q112810104
-  Indonesia_Papua_Southwest Papua;Q115253263
 Iran;Q794;ir;fa
  Iran_East;Q794-East
  Iran_South;Q794-South

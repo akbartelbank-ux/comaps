@@ -1051,14 +1051,8 @@ China_Ningxia Hui	172.15796699999999
 Eritrea	171.898505
 Russia_Republic of Karelia_North	168.99328
 India_Meghalaya	166.699804
-Indonesia_Maluku Islands_Maluku	166.318692
-Indonesia_Maluku Islands_North Maluku	166.318692
-Indonesia_Papua_Papua	166.318692
-Indonesia_Papua_West Papua	166.318692
-Indonesia_Papua_South Papua	166.318692
-Indonesia_Papua_Central Papua	166.318692
-Indonesia_Papua_Highland Papua	166.318692
-Indonesia_Papua_Southwest Papua	166.318692
+Indonesia_Maluku Islands	166.318692
+Indonesia_Papua	166.318692
 Russia_Buryatia	166.28977799999998
 Russia_Yamalo-Nenets Autonomous Okrug	165.79313
 Canada_Northwest Territories_East	163.467569
