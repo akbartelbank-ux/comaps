@@ -9,21 +9,29 @@ People  may use different names for this:
 
 SRTM  (Shuttle Radar Topography Mission) is just a provider for such data
 
-The standard format is .hgt files, which contain elevation data for points in a square having a one degree longitude width, and one degree latitude width. Values are 16 bits integers
+The standard format is .hgt files, which contain elevation data for points in a square having a one degree longitude width, and one degree latitude width.   
+A detailed description of this format can be found at the end of this page : [https://viewfinderpanoramas.org/dem3.html#hgt](https://viewfinderpanoramas.org/dem3.html#hgt)
 
-A file named  N41E003.hgt means that the botton-left corner of the square is latitude N41 and longitude E3
+The name of those files is important ! A file named  N41E003.hgt means that the bottom-left corner of the square is latitude N41 and longitude E3
 
 Two levels of precision exist:
-- srtm1/dem1/dtm1:  1 arc-second precision : each file contains 3601*3601 values  
-- srtm1/dem1/dtm1:  3 arc-second precision : each file contains 1201*1201 values  
+- SRTM1 / DEM1 :  1 arc-second precision : each file contains 3601*3601 values  
+- SRTM3 / DEM3 :  3 arc-second precision : each file contains 1201*1201 values  
 
 There are different providers for .hgt files.  ( often coming from other sources than the original SRTM ) .  Examples for Europe :
 - [viewfinderpanorama](https://viewfinderpanoramas.org/Coverage%20map%20viewfinderpanoramas_org1.htm)  Note: this url is not obvious to find from the root of the web site
-- [sonny](https://sonny.4lima.de/)
+- [Sonny](https://sonny.4lima.de/)
 
-Note:  some areas in Eastern Europe have only 3 arc-seconds precision files
+Note:  some areas in Eastern Europe have only 3 arc-seconds precision files.   
+This can be a trouble if your tools work only with 1 arc-second precision, and suddently encounter lower precision files.
 
-## Generation
+## Preparation: compile the topography_generator_tool
+
+```
+./tools/unix/build_omim.sh -r topography_generator_tool
+```
+
+## Generation for a specific country
 
 
 ### Step1: Download .hgt files
@@ -32,11 +40,11 @@ Create a directory like `../SRTM` to store the downloaded files
 
 Find out the areas needed to cover the country you want to generate. Download and uncompress files, so that  the directory contains .hgt files 
 
-Caution! If you do not  get 1 arc-second precision .hgt files, the topography_generator tool main complain with "bad file size" error...
+Caution! If you do not  get 1 arc-second precision .hgt files, the topography_generator tool will  complain with "bad file size" error...
 
 ### Step2: Generate isolines
 
-Fron the root of the repository:
+From the root of the repository:
 
 Create a directory like `../isolines` to contain the isolines which will be generated 
 
@@ -53,4 +61,15 @@ Go to comaps directory, and launch generation
 
 ```
 
-Note:  while bug  #3198 is not fixed,  10m isolines are generated without label
+### Step3: Make Generator import isolines to the map
+
+The Generator configuration file `map_generator.ini` : must be modified so that it imports isolines into the map:   
+Declare directories used for isolines generation:
+- SRTM_PATH : directory containing .hgt files
+- ISOLINES_PATH : directory containing the generated isolines
+
+In our example:
+```
+SRTM_PATH: ${Developer:OMIM_PATH}/../SRTM
+ISOLINES_PATH: ${Developer:OMIM_PATH}/../isolines
+```
