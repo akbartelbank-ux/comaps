@@ -42,6 +42,24 @@ cd tools/python/
 pip install -r maps_generator/requirements_dev.txt
 ```
 
+If you are on a managed environment (which may be the case if you installed python via your system package manager) and `pip install` fails for that reason, the cleanest workaround is to install a virtual environment:
+
+* Make sure you have `python3-full` installed using your package manager.
+
+* Create a virtual environment for CoMaps in a path of your choice:
+
+```sh
+python3 -m venv /path/to/venv
+```
+
+* Re-run `pip`, this time using the version in your virtual environment:
+
+```sh
+/path/to/venv/bin/pip install -r maps_generator/requirements_dev.txt
+```
+
+* In all future commands, use `/path/to/venv/bin/python` and `/path/to/venv/bin/pip` instead of `python` and `pip`, respectively.
+
 5. Create a [configuration file with defaults](https://codeberg.org/comaps/comaps/src/branch/main/tools/python/maps_generator/var/etc/map_generator.ini.default):
 
 ```sh
