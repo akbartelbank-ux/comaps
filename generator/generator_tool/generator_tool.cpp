@@ -134,6 +134,8 @@ DEFINE_bool(generate_maxspeed, false, "Generate section with maxspeed of road fe
 // Sponsored-related.
 DEFINE_string(complex_hierarchy_data, "", "Path to complex hierarchy in csv format.");
 
+DEFINE_string(reviews_path, "", "Path to reviews file. If set, adds reviews section.");
+
 DEFINE_string(wikipedia_pages, "", "Input dir with wikipedia pages.");
 DEFINE_string(idToWikidata, "", "Path to file with id to wikidata mapping.");
 DEFINE_string(dump_wikipedia_urls, "", "Output file with wikipedia urls.");
@@ -520,6 +522,12 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
         BuildTransitCrossMwmSection(path, dataFile, country, *countryParentGetter, transitEdgeFeatureIds,
                                     false /* experimentalTransit */);
       }
+    }
+
+    if (!FLAGS_reviews_path.empty())
+    {
+      LOG(LINFO, ("Populating reviews from ", FLAGS_reviews_path));
+      // TODO: call the section builder
     }
 
     // Check !generate_popular_places to avoid mixing, generate_popular_places stage uses the same wiki flags.
