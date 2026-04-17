@@ -20,6 +20,7 @@
 #include "generator/postcode_points_builder.hpp"
 #include "generator/raw_generator.hpp"
 #include "generator/restriction_generator.hpp"
+#include "generator/reviews_section_builder.hpp"
 #include "generator/road_access_generator.hpp"
 #include "generator/road_penalty_generator.hpp"
 #include "generator/routing_index_generator.hpp"
@@ -526,8 +527,7 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
 
     if (!FLAGS_reviews_path.empty())
     {
-      LOG(LINFO, ("Populating reviews from ", FLAGS_reviews_path));
-      // TODO: call the section builder
+      BuildReviewsSection(FLAGS_reviews_path, dataFile);
     }
 
     // Check !generate_popular_places to avoid mixing, generate_popular_places stage uses the same wiki flags.
