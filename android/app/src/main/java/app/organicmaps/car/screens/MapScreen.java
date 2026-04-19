@@ -57,8 +57,11 @@ public class MapScreen extends BaseMapScreen
     final Action.Builder freeDriveScreenBuilder = new Action.Builder();
     freeDriveScreenBuilder.setIcon(
         new CarIcon.Builder(IconCompat.createWithResource(getCarContext(), R.drawable.ic_steering_wheel)).build());
-    freeDriveScreenBuilder.setOnClickListener(
-        () -> getScreenManager().push(new FreeDriveScreen(getCarContext(), getSurfaceRenderer())));
+    freeDriveScreenBuilder.setOnClickListener(() -> {
+      if (getScreenManager().getTop() != this)
+        return;
+      getScreenManager().push(new FreeDriveScreen(getCarContext(), getSurfaceRenderer()));
+    });
 
     final ActionStrip.Builder builder = new ActionStrip.Builder();
     builder.addAction(freeDriveScreenBuilder.build());
