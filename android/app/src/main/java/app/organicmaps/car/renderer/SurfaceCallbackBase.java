@@ -16,6 +16,8 @@ abstract class SurfaceCallbackBase implements SurfaceCallback
 
   private static final int CLICK_DEAD_ZONE_DP = 48;
 
+  private final float mClickDeadZonePx;
+
   @NonNull
   protected final CarContext mCarContext;
 
@@ -26,6 +28,7 @@ abstract class SurfaceCallbackBase implements SurfaceCallback
   {
     TAG = getClass().getSimpleName();
     mCarContext = carContext;
+    mClickDeadZonePx = CLICK_DEAD_ZONE_DP * carContext.getResources().getDisplayMetrics().density;
   }
 
   @Override
@@ -95,7 +98,7 @@ abstract class SurfaceCallbackBase implements SurfaceCallback
     Logger.d(TAG, "x: " + x + ", y: " + y);
     if (!mVisibleArea.isEmpty())
     {
-      final float margin = CLICK_DEAD_ZONE_DP * mCarContext.getResources().getDisplayMetrics().density;
+      final float margin = mClickDeadZonePx;
       if (x < mVisibleArea.left + margin || x > mVisibleArea.right - margin ||
           y < mVisibleArea.top + margin || y > mVisibleArea.bottom - margin)
         return;
