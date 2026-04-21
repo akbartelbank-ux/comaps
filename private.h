@@ -12,7 +12,4 @@
 #define USER_BINDING_PKCS12 ""
 #define USER_BINDING_PKCS12_PASSWORD ""
 #define MIN_COMPAT_APP_V "2026.02.09-4"
-
-// The public key for verifying the countries.txt signature 
-// can be found here: libs/storage/countries_txt_signature.hpp
-// Note: It cannot be moved here because it would break the iOS build.
+#define COUNTRIES_TXT_SIGNATURE_HEX "91c0a9f6aa182371f047e256ab46489211acc2b51b13197fbe8c94eaa9749c7b"

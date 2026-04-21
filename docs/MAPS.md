@@ -12,20 +12,16 @@ to verify integrity/authenticity.
 
 ### Files and paths
 
-The app expects these two files at:
+The app expects these two files at (`MIN_COMPAT_APP_V` defined in private.h, e.g., `2026.02.09`):
 
-- `maps/latest/countries.txt`
-- `maps/latest/countries.txt.sig` (raw 64-byte Ed25519 signature)
+- `maps/<MIN_COMPAT_APP_V>/countries.txt`
+- `maps/<MIN_COMPAT_APP_V>/countries.txt.sig` (raw 64-byte Ed25519 signature)
 
-Map `.mwm` files are still downloaded from versioned directories, e.g.:
+Map `.mwm` files are downloaded from versioned directories, e.g.:
 
-- `maps/260106/<region>.mwm`
+- `maps/<MIN_COMPAT_APP_V>/260106/<region>.mwm`
 
-So `/latest` only needs to contain the metadata files (and signature). 
-It does **not** need to contain MWMs.
-
-> Note: If your CDN doesn't support symlinks, you can just upload and overwrite 
-> the two files at `maps/latest/` on every publish.
+So `/<MIN_COMPAT_APP_V>` contains both the metadata files + signature and map (MWM) files.
 
 ---
 
@@ -53,8 +49,7 @@ openssl pkey -pubin -in countries_ed25519_pk.pem -outform DER \
   | tail -c 32 | xxd -p -c 32
 ```
 
-Take the resulting 32-byte hex string and convert it into the `0x.. `
-initializer used in [`kCountriesTxtPublicKey`](../libs/storage/countries_txt_signature.hpp).
+Take the resulting 32-byte hex string and put it in the [`private.h`](../private.h).
 
 ### 3) Sign countries.txt (every release)
 
@@ -77,18 +72,12 @@ openssl pkeyutl -verify -pubin -inkey countries_ed25519_pk.pem -rawin \
 For a new map release (e.g., `260106`):
 
 1. Upload MWMs to:
-    * maps/260106/...
+    * `maps/<MIN_COMPAT_APP_V>/260106/...`
 2. Publish metadata + signature to:
-   * maps/latest/countries.txt
-   * maps/latest/countries.txt.sig
-
-If you have symlink support, you may point `maps/latest/countries.txt` 
-to `maps/260106/countries.txt` and same for `.sig`, but it's optional; 
-overwriting the two `maps/latest/*` files works everywhere.
+   * `maps/<MIN_COMPAT_APP_V>/countries.txt`
+   * `maps/<MIN_COMPAT_APP_V>/countries.txt.sig`
 
 ### Notes about custom servers
 
-* Custom servers may optionally provide `maps/latest/countries.txt.sig`.
-* The signature files for custom servers are currently ignored.
-* A future enhancement may allow configuring a trusted public key for 
-custom servers so signatures can be enforced there too.
+* There is no option to change the used pubkey, only official maps are supported, ATM. 
+* A future enhancement may allow configuring a trusted public key for custom servers so custom maps will be possible.

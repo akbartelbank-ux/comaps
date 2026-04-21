@@ -393,7 +393,7 @@ namespace
 {
 int64_t ParseMinCompatibleAppVersion(std::string s)
 {
-  // Get yyMMdd app version from string value (e.g., "2026.01.05-5"). 
+  // Get yyMMdd app version from string value (e.g., "2026.01.05"). 
   strings::Trim(s);
 
   auto suffixDash = s.find('-');

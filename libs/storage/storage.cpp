@@ -1,10 +1,9 @@
 #include "storage/storage.hpp"
 
+#include "private.h"
 #include "storage/country_tree_helpers.hpp"
 #include "storage/diff_scheme/apply_diff.hpp"
 // #include "storage/diff_scheme/diff_scheme_loader.hpp"
-#include "private.h"
-#include "storage/countries_txt_signature.hpp"
 #include "storage/downloader.hpp"
 #include "storage/map_files_downloader.hpp"
 #include "storage/storage_helpers.hpp"
@@ -345,8 +344,15 @@ void Storage::RunCountriesCheckAsyncSaveOnly()
         return false;
       }
 
+      std::array<uint8_t, 32> kCountriesTxtPublicKey{};
+      if (!DecodeHex32(COUNTRIES_TXT_SIGNATURE_HEX, kCountriesTxtPublicKey))
+      {
+        LOG(LWARNING, ("COUNTRIES: invalid signature hex."));
+        return false;
+      }
+
       LOG(LDEBUG, ("COUNTRIES: verifying signature."));
-      if (!platform::crypto::VerifyEd25519(storage::kCountriesTxtPublicKey.data(),
+      if (!platform::crypto::VerifyEd25519(kCountriesTxtPublicKey.data(),
                                            reinterpret_cast<uint8_t const *>(buf->data()), buf->size(),
                                            reinterpret_cast<uint8_t const *>(sigBuf.data())))
       {
@@ -384,7 +390,7 @@ Storage::Storage(string const & pathToCountriesFile /* = COUNTRIES_FILE */, stri
   m_downloader->ResetMetaConfig();
   m_downloader->SetDataVersion(m_currentVersion);
 
-  LOG(LDEBUG, ("COUNTRIES: after LoadCountriesFile. m_currentVersion=", m_currentVersion));
+  LOG(LINFO, ("COUNTRIES: Loaded countries.txt version=", m_currentVersion));
 
   // Fetch, persist, and apply.
   RunCountriesCheckAsyncSaveOnly();
