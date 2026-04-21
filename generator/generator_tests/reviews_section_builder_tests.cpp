@@ -44,7 +44,7 @@ UNIT_TEST(Reviews_ParseJson)
 }
 )";
   OsmIdToFeatureIdMap osmIdToFeatureId = {};
-  osmIdToFeatureId[GeoObjectId(GeoObjectId::Type::OsmNode, 12930342733)] = 23456;
+  osmIdToFeatureId[GeoObjectId(GeoObjectId::Type::ObsoleteOsmNode, 12930342733)] = 23456;
 
   Json const root(reviewsJson.c_str());
   FeatureReviewsMap reviewsByFeatureId;

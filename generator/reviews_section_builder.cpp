@@ -20,6 +20,7 @@ bool LoadOsmIdToFeatureIdMapping(std::string const & osmIdsToFeatureIdsFile, Osm
       ForEachOsmId2FeatureId(osmIdsToFeatureIdsFile, [&osmIdToFeatureId](auto const & compositeId, auto featureId)
   { osmIdToFeatureId[compositeId.m_mainId] = featureId; });
   CHECK(mappedIds, (osmIdsToFeatureIdsFile));
+  LOG(LDEBUG, ("loaded", osmIdToFeatureId.size(), " mappings"));
   return true;
 }
 
@@ -34,11 +35,11 @@ base::GeoObjectId ParseGeoObjectId(std::string const & id)
 
   GeoObjectId::Type type;
   if ("node" == typeStr)
-    type = GeoObjectId::Type::OsmNode;
+    type = GeoObjectId::Type::ObsoleteOsmNode;
   else if ("relation" == typeStr)
-    type = GeoObjectId::Type::OsmRelation;
+    type = GeoObjectId::Type::ObsoleteOsmRelation;
   else if ("way" == typeStr)
-    type = GeoObjectId::Type::OsmWay;
+    type = GeoObjectId::Type::ObsoleteOsmWay;
   else
     MYTHROW(ParseError, ("invalid OSM element type", typeStr, "in", id));
 
@@ -115,17 +116,20 @@ void ParseReviews(json_t * json, OsmIdToFeatureIdMap const & osmIdToFeatureId, F
     char const * osmIdStr = json_object_iter_key(it);
     json_t const * featureReviewsJson = json_object_iter_value(it);
     auto const osmId = ParseGeoObjectId(osmIdStr);
-    // it is expected that some reviewed place ids will not exist in the id map:
-    // 1. the map only covers the current MWM file while the reviews JSON is global;
-    // 2. there is no guarantee the JSON is perfectly in sync with the source OSM data.
     if (!osmIdToFeatureId.contains(osmId))
+    {
+      // it is expected that some reviewed place ids will not exist in the id map:
+      // 1. the map only covers the current MWM file while the reviews JSON is global;
+      // 2. there is no guarantee the JSON is perfectly in sync with the source OSM data.
+      LOG(LDEBUG, ("unmatched", osmId));
       continue;
+    }
     auto const featureId = osmIdToFeatureId.at(osmId);
 
-    FeatureReviews reviews;
-    reviews.average_rating = ParseAverageRating(json_object_get(featureReviewsJson, "average_rating"), osmIdStr);
-    reviews.reviews = ParseReviewsArray(json_object_get(featureReviewsJson, "reviews"), osmIdStr);
-    featureToReviews[featureId] = reviews;
+    featureToReviews[featureId] = FeatureReviews{
+        ParseAverageRating(json_object_get(featureReviewsJson, "average_rating"), osmIdStr),
+        ParseReviewsArray(json_object_get(featureReviewsJson, "reviews"), osmIdStr),
+    };
   }
 }
 
@@ -137,63 +141,56 @@ void ParseReviews(json_t * json, OsmIdToFeatureIdMap const & osmIdToFeatureId, F
  * \param[out] reviews a vector of reviews, in the order of \p featureIds
  * \return \c true if the load succeeded
  */
-bool LoadReviews(std::string const & reviewsFile, OsmIdToFeatureIdMap const & osmIdToFeatureId,
+void LoadReviews(std::string const & reviewsFile, OsmIdToFeatureIdMap const & osmIdToFeatureId,
                  std::vector<FeatureId> & featureIds, std::vector<FeatureReviews> & reviews)
 {
   FeatureReviewsMap reviewsByFeatureId;
 
   std::string jsonBuffer;
-  try
-  {
-    GetPlatform().GetReader(reviewsFile)->ReadAsString(jsonBuffer);
-  }
-  catch (RootException const & e)
-  {
-    LOG(LERROR, ("Can't open", reviewsFile, e.Msg()));
-    return false;
-  }
+  GetPlatform().GetReader(reviewsFile)->ReadAsString(jsonBuffer);
 
-  try
-  {
-    base::Json const root(jsonBuffer.c_str());
-    CHECK(root.get() != nullptr, ("Cannot parse the json file:", reviewsFile));
-    ParseReviews(root.get(), osmIdToFeatureId, reviewsByFeatureId);
-  }
-  catch (base::Json::Exception const &)
-  {
-    LOG(LERROR, ("Cannot create base::Json from", reviewsFile));
-    return false;
-  }
-  catch (ParseError const & e)
-  {
-    LOG(LERROR, ("Invalid data in", reviewsFile, e.Msg()));
-    return false;
-  }
+  base::Json const root(jsonBuffer.c_str());
+  CHECK(root.get() != nullptr, ("Cannot parse the json file:", reviewsFile));
+  ParseReviews(root.get(), osmIdToFeatureId, reviewsByFeatureId);
 
-  // TODO: populate the vectors from reviewsByFeatureId
+  for (auto const & [featureId, featureReviews] : reviewsByFeatureId)
+  {
+    featureIds.push_back(featureId);
+    reviews.push_back(featureReviews);
+  }
 
   LOG(LINFO, ("Found reviews for", featureIds.size(), "features"));
-  return true;
 }
 
 }  // namespace reviews
 
 void BuildReviewsSection(std::string const & reviewsFile, std::string const & mwmFile)
 {
+  using namespace reviews;
+
   LOG(LINFO, ("Populating", REVIEWS_FILE_TAG, "section from", reviewsFile));
-  reviews::OsmIdToFeatureIdMap osmIdToFeatureId;
+  OsmIdToFeatureIdMap osmIdToFeatureId;
 
   if (std::string const osmIdsToFeatureIdsFile = mwmFile + OSM2FEATURE_FILE_EXTENSION;
-      !reviews::LoadOsmIdToFeatureIdMapping(osmIdsToFeatureIdsFile, osmIdToFeatureId))
+      !LoadOsmIdToFeatureIdMapping(osmIdsToFeatureIdsFile, osmIdToFeatureId))
   {
-    LOG(LERROR, ("Mapping parse error for file ", osmIdsToFeatureIdsFile));
+    LOG(LERROR, ("Error parsing mapping file ", osmIdsToFeatureIdsFile));
     return;
   }
 
-  // ankerl::unordered_dense::map<FeatureId, std::vector<Review>> if (!LoadReviews)
-  // TODO
-  // 2. process JSON, extracting reviews for each feature/osm id in the list
-  // ...use the collected data in collector to build the section
+  std::vector<FeatureId> featureIds;
+  std::vector<FeatureReviews> reviews;
+  try
+  {
+    LoadReviews(reviewsFile, osmIdToFeatureId, featureIds, reviews);
+  }
+  catch (RootException const & e)
+  {
+    LOG(LERROR, ("Error loading reviews from", reviewsFile, e.Msg()));
+    return;
+  }
+
+  // TODO: use the collected data to build the section
 
   LOG(LINFO, ("Section", REVIEWS_FILE_TAG, "is built for", mwmFile));
 }
