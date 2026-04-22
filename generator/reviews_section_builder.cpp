@@ -15,7 +15,7 @@ using namespace ::reviews;
 
 bool LoadOsmIdToFeatureIdMapping(std::string const & osmIdsToFeatureIdsFile, OsmIdToFeatureIdMap & osmIdToFeatureId)
 {
-  // TODO: what if there are multiple feature ids for each osm id?
+  // TODO: what if there are multiple feature ids for an osm id?
   bool const mappedIds =
       ForEachOsmId2FeatureId(osmIdsToFeatureIdsFile, [&osmIdToFeatureId](auto const & compositeId, auto featureId)
   { osmIdToFeatureId[compositeId.m_mainId] = featureId; });
@@ -139,7 +139,8 @@ void ParseReviews(json_t * json, OsmIdToFeatureIdMap const & osmIdToFeatureId, F
  * \param[in] osmIdToFeatureId a map from OSM id to MSM feature id
  * \param[out] featureIds an ordered vector of feature ids
  * \param[out] reviews a vector of reviews, in the order of \p featureIds
- * \return \c true if the load succeeded
+ * \throws ParseError when an error occurs during JSON parsing
+ * \throws RootException (other subclasses) for other errors
  */
 void LoadReviews(std::string const & reviewsFile, OsmIdToFeatureIdMap const & osmIdToFeatureId,
                  std::vector<FeatureId> & featureIds, std::vector<FeatureReviews> & reviews)
