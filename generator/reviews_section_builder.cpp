@@ -51,14 +51,14 @@ base::GeoObjectId ParseGeoObjectId(std::string const & id)
   return GeoObjectId(type, num);
 }
 
-rating_t ParseAverageRating(json_t const * json, char const * osmId)
+Rating ParseAverageRating(json_t const * json, char const * osmId)
 {
   if (!json_is_integer(json))
     MYTHROW(ParseError, (osmId, ": invalid value type for 'average_rating':", json->type));
-  return static_cast<rating_t>(json_integer_value(json));
+  return static_cast<Rating>(json_integer_value(json));
 }
 
-Review ParseReview(json_t const * json, char const * osmId, uint reviewIdx)
+Review ParseReview(json_t const * json, char const * osmId, uint const reviewIdx)
 {
   if (!json_is_object(json))
     MYTHROW(ParseError, (osmId, reviewIdx, ": invalid value type for review:", json->type));
@@ -67,13 +67,14 @@ Review ParseReview(json_t const * json, char const * osmId, uint reviewIdx)
     json_t const * const val = json_object_get(json, "iat");
     if (!json_is_integer(val))
       MYTHROW(ParseError, (osmId, reviewIdx, ": invalid value type for 'iat':", val->type));
-    review.date = static_cast<time_t>(json_integer_value(val));
+    using namespace std::chrono;
+    review.date = year_month_day{floor<days>(local_seconds{seconds{json_integer_value(val)}})};
   }
   {
     json_t const * const val = json_object_get(json, "rating");
     if (!json_is_integer(val))
       MYTHROW(ParseError, (osmId, reviewIdx, ": invalid value type for 'rating':", val->type));
-    review.rating = static_cast<rating_t>(json_integer_value(val));
+    review.rating = static_cast<Rating>(json_integer_value(val));
   }
   {
     json_t const * const val = json_object_get(json, "opinion");

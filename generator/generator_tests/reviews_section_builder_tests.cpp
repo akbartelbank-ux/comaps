@@ -5,6 +5,7 @@
 
 namespace generator_tests
 {
+using namespace std::chrono;
 using namespace generator::reviews;
 using namespace ::reviews;
 using base::GeoObjectId;
@@ -17,13 +18,13 @@ UNIT_TEST(Reviews_ParseJson)
     "average_rating": 83,
     "reviews": [
       {
-        "iat": 1773140318,
+        "iat": 1776978300,
         "rating": 90,
         "opinion": "Very good coffee.",
         "author": "reviewer 2"
       },
       {
-        "iat": 1773130000,
+        "iat": 1767297908,
         "rating": 75,
         "opinion": "Okay coffee",
         "author": "reviewer 1"
@@ -54,16 +55,16 @@ UNIT_TEST(Reviews_ParseJson)
   constexpr uint32_t expectedKey = 23456;
   TEST(reviewsByFeatureId.contains(expectedKey), ());
   auto const [average_rating, reviews] = reviewsByFeatureId.at(expectedKey);
-  TEST_EQUAL(83, (uint16_t) average_rating, ());
+  TEST_EQUAL(83, (uint16_t)average_rating, ());
   TEST_EQUAL(2, reviews.size(), ());
 
-  TEST_EQUAL(1773140318, reviews[0].date, ());
-  TEST_EQUAL(90, (uint16_t) reviews[0].rating, ());
+  TEST_EQUAL(2026y / April / 23, reviews[0].date, ());
+  TEST_EQUAL(90, (uint16_t)reviews[0].rating, ());
   TEST_EQUAL("Very good coffee.", reviews[0].opinion, ());
   TEST_EQUAL("reviewer 2", reviews[0].author, ());
 
-  TEST_EQUAL(1773130000, reviews[1].date, ());
-  TEST_EQUAL(75, (uint16_t) reviews[1].rating, ());
+  TEST_EQUAL(2026y / January / 1, reviews[1].date, ());
+  TEST_EQUAL(75, (uint16_t)reviews[1].rating, ());
   TEST_EQUAL("Okay coffee", reviews[1].opinion, ());
   TEST_EQUAL("reviewer 1", reviews[1].author, ());
 }
