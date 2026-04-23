@@ -50,22 +50,22 @@ UNIT_TEST(Reviews_ParseJson)
   FeatureReviewsMap reviewsByFeatureId;
   ParseReviews(root.get(), osmIdToFeatureId, reviewsByFeatureId);
 
-  ASSERT_EQUAL(1, reviewsByFeatureId.size(), ("actual:", reviewsByFeatureId.size()));
+  TEST_EQUAL(1, reviewsByFeatureId.size(), ("actual:", reviewsByFeatureId.size()));
   constexpr uint32_t expectedKey = 23456;
-  ASSERT(reviewsByFeatureId.contains(expectedKey), ());
+  TEST(reviewsByFeatureId.contains(expectedKey), ());
   auto const [average_rating, reviews] = reviewsByFeatureId.at(expectedKey);
-  ASSERT_EQUAL(83, (uint16_t) average_rating, ());
-  ASSERT_EQUAL(2, reviews.size(), ());
+  TEST_EQUAL(83, (uint16_t) average_rating, ());
+  TEST_EQUAL(2, reviews.size(), ());
 
-  ASSERT_EQUAL(1773140318, reviews[0].date, ());
-  ASSERT_EQUAL(90, (uint16_t) reviews[0].rating, ());
-  ASSERT_EQUAL("Very good coffee.", reviews[0].opinion, ());
-  ASSERT_EQUAL("reviewer 2", reviews[0].author, ());
+  TEST_EQUAL(1773140318, reviews[0].date, ());
+  TEST_EQUAL(90, (uint16_t) reviews[0].rating, ());
+  TEST_EQUAL("Very good coffee.", reviews[0].opinion, ());
+  TEST_EQUAL("reviewer 2", reviews[0].author, ());
 
-  ASSERT_EQUAL(1773130000, reviews[1].date, ());
-  ASSERT_EQUAL(75, (uint16_t) reviews[1].rating, ());
-  ASSERT_EQUAL("Okay coffee", reviews[1].opinion, ());
-  ASSERT_EQUAL("reviewer 1", reviews[1].author, ());
+  TEST_EQUAL(1773130000, reviews[1].date, ());
+  TEST_EQUAL(75, (uint16_t) reviews[1].rating, ());
+  TEST_EQUAL("Okay coffee", reviews[1].opinion, ());
+  TEST_EQUAL("reviewer 1", reviews[1].author, ());
 }
 
 }  // namespace generator_tests
