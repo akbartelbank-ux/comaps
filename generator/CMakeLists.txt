@@ -250,6 +250,7 @@ target_link_libraries(${PROJECT_NAME}
   routing
   storage
   descriptions
+  reviews
   indexer
   cppjansson
   expat::expat
