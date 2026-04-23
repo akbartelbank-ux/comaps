@@ -3,6 +3,7 @@
 #include "base/logging.hpp"
 #include "cppjansson/cppjansson.hpp"
 #include "defines.hpp"
+#include "reviews/serdes.hpp"
 #include "utils.hpp"
 
 namespace generator
@@ -191,9 +192,12 @@ void BuildReviewsSection(std::string const & reviewsFile, std::string const & mw
     return;
   }
 
-  // TODO: use the collected data to build the section
+  FilesContainerW cont(mwmFile, FileWriter::OP_WRITE_EXISTING);
+  auto const writer = cont.GetWriter(REVIEWS_FILE_TAG);
+  uint64_t sectionSize = writer->Pos();
+  Serialize(*writer, featureIds, reviews);
+  sectionSize = writer->Pos() - sectionSize;
 
-  LOG(LINFO, ("Section", REVIEWS_FILE_TAG, "is built for", mwmFile));
+  LOG(LINFO, ("Section", REVIEWS_FILE_TAG, "is built in", mwmFile, "Disk size =", sectionSize, "bytes"));
 }
-
 }  // namespace generator
