@@ -1,6 +1,13 @@
 # Reviews
 
+This file documents how place reviews are handled in CoMaps. It contains both the ops instructions as well as pointers
+to the relevant parts of codebase. If you're primarily interested in generating MWM files with reviews, see
+the [Operation](#operation) section. If you'd like to make changes to where the reviews are sourced, how they are stored
+or displayed, head to [Development](#development).
+
 ## Operation
+
+TODO: overview of the reviews pipeline
 
 TODO: describe how to set up a map generator pipeline
 
@@ -44,7 +51,19 @@ tools/unix/build_omim.sh -d generator_tests && \
 
 ### Apps
 
+#### Common
+
+TODO: common code: `place_page`
+
+#### Android
+
 TODO
+
+#### iOS
+
+TODO
+
+#### QT
 
 ### Manual End-to-End Testing
 
@@ -61,9 +80,13 @@ TODO
       --countries="Poland_Masovian Voivodeship" \
       --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
     ```
+4. build the desktop app
+   ```shell
+   tools/unix/build_omim.sh -d desktop
+   ```
 
-When we are making code changes, it is useful to be able to rerun just the reviews part of the generator. This can be
-done using the python tool:
+When we are iterating on the MWM generator code changes, it is useful to be able to rerun just the reviews stage of the
+generator. This can be done using the python tool:
 
 ```shell
     python3 -m maps_generator \
@@ -73,11 +96,12 @@ done using the python tool:
       --from_stage=Reviews
 ```
 
-Alternatively, the `generator_tool` can be run directly to just process the reviews data:
+Alternatively, the `generator_tool` can be run directly to just process the reviews data (set the `BASE` and `TS`
+variables as appropriate for your system and maps build):
 
 ```shell
 cd ../omim-build-debug
-BASE='/home/maciek/Projects/OSS/comaps/'
+BASE='/home/me/Projects/OSS/comaps/'
 TS='2026_04_17__14_03_23'
 MAPS_BUILD="$BASE/maps_build/$TS/"
 ./generator_tool \
