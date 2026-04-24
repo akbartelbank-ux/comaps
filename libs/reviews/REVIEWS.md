@@ -12,7 +12,7 @@ The code to support reviews is split into three categories:
 2. the map generator stage;
 3. the app code that reads and displays the reviews.
 
-### The library
+### The Library
 
 The library resides in `libs/reviews` and contains:
 
@@ -46,3 +46,54 @@ tools/unix/build_omim.sh -d generator_tests && \
 
 TODO
 
+### Manual End-to-End Testing
+
+1. build the generator
+    ```shell
+    tools/unix/build_omim.sh -d generator_tool mwm_diff_tool
+    ```
+2. configure the generator (TODO: how)
+3. run the generator
+    ```shell
+    cd tools/python
+    source .venv/bin/activate
+    python3 -m maps_generator \
+      --countries="Poland_Masovian Voivodeship" \
+      --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
+    ```
+
+When we are making code changes, it is useful to be able to rerun just the reviews part of the generator. This can be
+done using the python tool:
+
+```shell
+    python3 -m maps_generator \
+      --countries="Poland_Masovian Voivodeship" \
+      --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
+      --continue
+      --from_stage=Reviews
+```
+
+Alternatively, the `generator_tool` can be run directly to just process the reviews data:
+
+```shell
+cd ../omim-build-debug
+BASE='/home/maciek/Projects/OSS/comaps/'
+TS='2026_04_17__14_03_23'
+MAPS_BUILD="$BASE/maps_build/$TS/"
+./generator_tool \
+  --threads_count=1 \
+  --data_path=$MAPS_BUILD/intermediate_data \
+  --intermediate_data_path=$MAPS_BUILD/intermediate_data \
+  --cache_path=$MAPS_BUILD/intermediate_data \
+  --osm_file_type=o5m \
+  --osm_file_name=$MAPS_BUILD/planet.o5m \
+  --node_storage=map \
+  --user_resource_path=$BASE/comaps/data \
+  --cities_boundaries_data=$MAPS_BUILD/intermediate_data/cities_boundaries.bin \
+  --generate_features=true \
+  --addresses_path= \
+  --generate_packed_borders=true
+```
+
+This is more direct, but also more sensitive to changes in the `generator_tool` command line interface, so if you
+struggle to get that to work using the python `maps_generator` tool is a safer option.

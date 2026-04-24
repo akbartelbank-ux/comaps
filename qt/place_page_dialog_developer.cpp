@@ -50,6 +50,9 @@ PlacePageDialogDeveloper::PlacePageDialogDeveloper(QWidget * parent, place_page:
   if (auto const & subTitle = info.GetSubtitle(); !subTitle.empty())
     addEntry("Subtitle", subTitle);
 
+  if (auto const & reviewsSummary = info.GetReviewsSummary(); !reviewsSummary.empty())
+    addEntry("Reviews", reviewsSummary);
+
   addEntry("Address", address.FormatAddress());
 
   if (info.IsBookmark())

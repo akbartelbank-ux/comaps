@@ -2,6 +2,8 @@
 
 #include "map/routing_mark.hpp"
 
+#include "reviews/model.hpp"
+
 #include "storage/storage_defines.hpp"
 
 #include "drape_frontend/frontend_renderer.hpp"
@@ -125,6 +127,7 @@ public:
   std::string const & GetSecondaryTitle() const { return m_uiSecondaryTitle; }
   /// Convenient wrapper for type, cuisines, elevation, stars, wifi etc.
   std::string const & GetSubtitle() const { return m_uiSubtitle; }
+  std::string const & GetReviewsSummary() const { return m_reviewsSummary; }
   std::string const & GetSecondarySubtitle() const
   {
     return !m_uiTrackStatistics.empty() ? m_uiTrackStatistics : m_uiAddress;
@@ -199,6 +202,13 @@ public:
   /// MapObject
   void SetFromFeatureType(FeatureType & ft);
 
+  void SetReviews(reviews::FeatureReviews && reviews)
+  {
+    m_reviewsSummary =
+        std::format("average rating: {}; number of reviews: {}", reviews.averageRating, reviews.reviews.size());
+    // @todo store the reviews too
+  }
+
   void SetWikiDescription(std::string && description) { m_wikiDescription = std::move(description); }
   void SetOSMDescription(std::string && description) { m_osmDescription = std::move(description); }
 
@@ -227,6 +237,7 @@ private:
   std::string m_uiSecondaryTitle;
   std::string m_uiAddress;
   std::string m_uiTrackStatistics;
+  std::string m_reviewsSummary;
   std::string m_wikiDescription;
   std::string m_osmDescription;
   /// Booking rating string

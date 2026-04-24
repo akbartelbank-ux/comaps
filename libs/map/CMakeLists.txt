@@ -91,6 +91,7 @@ target_link_libraries(${PROJECT_NAME}
   indexer
   search
   descriptions
+  reviews
   transit
   kml
   ge0
