@@ -175,6 +175,7 @@ FeatureEstimator const & GetFeatureEstimator()
 }  // namespace
 
 static constexpr std::string_view kStarSymbol = "★";
+static constexpr std::string_view kHalfStarSymbol = "⯨";
 static constexpr std::string_view kMountainSymbol = "▲";
 static constexpr std::string_view kDrinkingWaterYes = "🚰";
 static constexpr std::string_view kDrinkingWaterNo = "🚱";
@@ -304,6 +305,19 @@ string FormatStars(uint8_t starsCount)
   std::string stars;
   for (int i = 0; i < starsCount && i < kMaxStarsCount; ++i)
     stars.append(kStarSymbol);
+  return stars;
+}
+
+string FormatStarsFractional(float const starsCount)
+{
+  std::string stars;
+  float fraction = starsCount - floor(starsCount);
+  uint8_t fullStars = fraction <= 0.75 ? floor(starsCount) : ceil(starsCount);
+  bool halfStar = 0.25 <= fraction && fraction <= 0.75;
+  for (int i = 0; i < fullStars; ++i)
+    stars.append(kStarSymbol);
+  if (halfStar)
+    stars.append(kHalfStarSymbol);
   return stars;
 }
 

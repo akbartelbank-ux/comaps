@@ -7,7 +7,10 @@
 namespace reviews
 {
 
+/*! An integral rating in the range [0..100] */
 using Rating = uint8_t;
+constexpr Rating MIN_RATING = 0;
+constexpr Rating MAX_RATING = 100;
 
 /*! A review of a feature. */
 struct Review

@@ -20,6 +20,8 @@
 #include <string>
 #include <vector>
 
+#include "reviews/display.hpp"
+
 namespace place_page
 {
 std::string_view constexpr kDebugAllTypesSetting = "DebugAllTypes";
@@ -202,12 +204,7 @@ public:
   /// MapObject
   void SetFromFeatureType(FeatureType & ft);
 
-  void SetReviews(reviews::FeatureReviews && reviews)
-  {
-    m_reviewsSummary =
-        std::format("average rating: {}; number of reviews: {}", reviews.averageRating, reviews.reviews.size());
-    // @todo store the reviews too
-  }
+  void SetReviews(reviews::FeatureReviews const && reviews);
 
   void SetWikiDescription(std::string && description) { m_wikiDescription = std::move(description); }
   void SetOSMDescription(std::string && description) { m_osmDescription = std::move(description); }

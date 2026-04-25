@@ -19,6 +19,7 @@ set(SRC
   feature_charge_sockets_test.cpp
   feature_metadata_test.cpp
   feature_names_test.cpp
+  feature_reviews_test.cpp
   feature_to_osm_tests.cpp
   feature_types_test.cpp
   features_offsets_table_test.cpp

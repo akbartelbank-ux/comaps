@@ -81,6 +81,13 @@ PlacePageDialogUser::PlacePageDialogUser(QWidget * parent, place_page::Info cons
       header->addWidget(subtitleLabel);
     }
 
+    if (auto const & reviewsSummary = info.GetReviewsSummary(); !reviewsSummary.empty())
+    {
+      QLabel * reviewSummaryLabel = new QLabel(QString::fromStdString(reviewsSummary));
+      reviewSummaryLabel->setWordWrap(false);
+      header->addWidget(reviewSummaryLabel);
+    }
+
     if (auto const addressFormatted = address.FormatAddress(); !addressFormatted.empty())
     {
       QLabel * addressLabel = new QLabel(QString::fromStdString(addressFormatted));

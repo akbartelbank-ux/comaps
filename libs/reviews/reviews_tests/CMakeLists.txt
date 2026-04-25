@@ -1,7 +1,8 @@
 project(reviews_tests)
 
 set(SRC
-  reviews_tests.cpp
+        display_tests.cpp
+        serdes_tests.cpp
 )
 
 omim_add_test(${PROJECT_NAME} ${SRC} NO_PLATFORM_INIT)

@@ -89,6 +89,9 @@ std::string FormatDrinkingWater(TypesHolder const & types);
 /// @returns starsCount of ★ symbol.
 std::string FormatStars(uint8_t starsCount);
 
+/// @returns starsCount of ★ symbol, including half-stars.
+std::string FormatStarsFractional(float starsCount);
+
 /// @returns formatted elevation with ▲ symbol and units.
 std::string FormatElevation(std::string_view elevation);
 
