@@ -93,6 +93,24 @@ PlacePageDialogDeveloper::PlacePageDialogDeveloper(QWidget * parent, place_page:
   QDialogButtonBox * dbb = new QDialogButtonBox();
   place_page_dialog::addCommonButtons(this, dbb, info.ShouldShowEditPlace());
 
+  if (auto const & reviews = info.GetReviews(); !reviews.empty())
+  {
+    auto * reviewsButton = new QPushButton("Reviews");
+    std::string content;
+    for (auto const & review : reviews)
+    {
+      content +=
+          std::format("<p>{} {:%Y-%m-%d} {}<br>{}</p>", feature::FormatStarsFractional(reviews::ToStarRating(review.rating)),
+                      review.date, review.author, review.opinion);
+    }
+    connect(reviewsButton, &QAbstractButton::clicked, this, [this, content, title]
+    {
+      auto textDialog = TextDialog(this, QString::fromStdString(content), QString::fromStdString("Reviews: " + title));
+      textDialog.exec();
+    });
+    dbb->addButton(reviewsButton, QDialogButtonBox::ActionRole);
+  }
+
   if (auto const & descr = info.GetWikiDescription(); !descr.empty())
   {
     QPushButton * wikiButton = new QPushButton("Wiki Description");

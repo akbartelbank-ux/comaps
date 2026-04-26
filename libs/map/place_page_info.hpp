@@ -130,6 +130,7 @@ public:
   /// Convenient wrapper for type, cuisines, elevation, stars, wifi etc.
   std::string const & GetSubtitle() const { return m_uiSubtitle; }
   std::string const & GetReviewsSummary() const { return m_reviewsSummary; }
+  std::vector<reviews::Review> const & GetReviews() const { return m_reviews; }
   std::string const & GetSecondarySubtitle() const
   {
     return !m_uiTrackStatistics.empty() ? m_uiTrackStatistics : m_uiAddress;
@@ -204,7 +205,7 @@ public:
   /// MapObject
   void SetFromFeatureType(FeatureType & ft);
 
-  void SetReviews(reviews::FeatureReviews const && reviews);
+  void SetReviews(reviews::FeatureReviews && reviews);
 
   void SetWikiDescription(std::string && description) { m_wikiDescription = std::move(description); }
   void SetOSMDescription(std::string && description) { m_osmDescription = std::move(description); }
@@ -234,11 +235,14 @@ private:
   std::string m_uiSecondaryTitle;
   std::string m_uiAddress;
   std::string m_uiTrackStatistics;
-  std::string m_reviewsSummary;
   std::string m_wikiDescription;
   std::string m_osmDescription;
   /// Booking rating string
   std::string m_localizedRatingString;
+
+  /// Reviews
+  std::string m_reviewsSummary;
+  std::vector<reviews::Review> m_reviews;
 
   /// CountryId
   storage::CountryId m_countryId = storage::kInvalidCountryId;
