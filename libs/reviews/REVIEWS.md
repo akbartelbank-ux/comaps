@@ -53,7 +53,7 @@ tools/unix/build_omim.sh -d generator_tests && \
 
 #### Common
 
-TODO: common code: `place_page`
+The review information is stored as a part of `place_page::Info` object.
 
 #### Android
 
@@ -63,16 +63,20 @@ TODO
 
 TODO
 
-#### QT
+#### Qt
+
+The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialogDeveloper`. They use a custom
+`qt::StarRatingWidget` to render the star rating.
 
 ### Manual End-to-End Testing
 
-1. build the generator
+1. prepare a reviews file (TODO: how)
+2. build the generator
     ```shell
     tools/unix/build_omim.sh -d generator_tool mwm_diff_tool
     ```
-2. configure the generator (TODO: how)
-3. run the generator
+3. configure the generator (TODO: how)
+4. run the generator
     ```shell
     cd tools/python
     source .venv/bin/activate
@@ -80,7 +84,7 @@ TODO
       --countries="Poland_Masovian Voivodeship" \
       --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
     ```
-4. build the desktop app
+5. build the desktop app
    ```shell
    tools/unix/build_omim.sh -d desktop
    ```
