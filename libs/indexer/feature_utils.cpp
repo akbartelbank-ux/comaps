@@ -15,8 +15,8 @@
 #include "coding/string_utf8_multilang.hpp"
 #include "coding/transliteration.hpp"
 
-#include "base/localisation_translation.hpp"
 #include "base/control_flow.hpp"
+#include "base/localisation_translation.hpp"
 
 #include <utility>
 
@@ -305,19 +305,6 @@ string FormatStars(uint8_t starsCount)
   std::string stars;
   for (int i = 0; i < starsCount && i < kMaxStarsCount; ++i)
     stars.append(kStarSymbol);
-  return stars;
-}
-
-string FormatStarsFractional(float const starsCount)
-{
-  std::string stars;
-  float fraction = starsCount - floor(starsCount);
-  uint8_t fullStars = fraction <= 0.75 ? floor(starsCount) : ceil(starsCount);
-  bool halfStar = 0.25 <= fraction && fraction <= 0.75;
-  for (int i = 0; i < fullStars; ++i)
-    stars.append(kStarSymbol);
-  if (halfStar)
-    stars.append(kHalfStarSymbol);
   return stars;
 }
 

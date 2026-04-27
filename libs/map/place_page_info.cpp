@@ -101,13 +101,6 @@ void Info::SetFromFeatureType(FeatureType & ft)
   m_isHotel = ftypes::IsHotelChecker::Instance()(ft);
 }
 
-void Info::SetReviews(reviews::FeatureReviews && reviews)
-{
-  m_reviewsSummary = std::format(
-      "{} ({})", feature::FormatStarsFractional(reviews::ToStarRating(reviews.averageRating)), reviews.reviews.size());
-  m_reviews = std::move(reviews.reviews);
-}
-
 void Info::SetMercator(m2::PointD const & mercator)
 {
   m_mercator = mercator;

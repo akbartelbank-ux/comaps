@@ -1,9 +1,11 @@
 #include "qt/place_page_dialog_developer.hpp"
 #include "qt/place_page_dialog_common.hpp"
+#include "qt/star_rating_widget.hpp"
 
 #include "qt/qt_common/text_dialog.hpp"
 
 #include "map/place_page_info.hpp"
+#include "reviews/display.hpp"
 
 #include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QGridLayout>
@@ -50,8 +52,21 @@ PlacePageDialogDeveloper::PlacePageDialogDeveloper(QWidget * parent, place_page:
   if (auto const & subTitle = info.GetSubtitle(); !subTitle.empty())
     addEntry("Subtitle", subTitle);
 
-  if (auto const & reviewsSummary = info.GetReviewsSummary(); !reviewsSummary.empty())
-    addEntry("Reviews", reviewsSummary);
+  if (auto const & reviews = info.GetReviews(); reviews.has_value())
+  {
+    grid->addWidget(new QLabel(QString::fromStdString("Reviews")), row, 0);
+    auto const & fr = reviews.value();
+    QHBoxLayout * reviewLine = new QHBoxLayout();
+    reviewLine->setSpacing(5);
+    grid->addLayout(reviewLine, row++, 1);
+    auto const starRating = reviews::ToStarRating(fr.averageRating);
+    reviewLine->addWidget(new qt::StarRatingWidget(starRating));
+    std::string summary =
+        std::format("avg rating: {} stars: {:.1f} review count: {}", fr.averageRating, starRating, fr.reviews.size());
+    QLabel * label = new QLabel(QString::fromStdString(summary));
+    reviewLine->addWidget(label);
+    reviewLine->addStretch(1);
+  }
 
   addEntry("Address", address.FormatAddress());
 
@@ -93,15 +108,14 @@ PlacePageDialogDeveloper::PlacePageDialogDeveloper(QWidget * parent, place_page:
   QDialogButtonBox * dbb = new QDialogButtonBox();
   place_page_dialog::addCommonButtons(this, dbb, info.ShouldShowEditPlace());
 
-  if (auto const & reviews = info.GetReviews(); !reviews.empty())
+  if (auto const & reviews = info.GetReviews(); reviews.has_value())
   {
     auto * reviewsButton = new QPushButton("Reviews");
     std::string content;
-    for (auto const & review : reviews)
+    for (auto const & review : reviews.value().reviews)
     {
-      content +=
-          std::format("<p>{} {:%Y-%m-%d} {}<br>{}</p>", feature::FormatStarsFractional(reviews::ToStarRating(review.rating)),
-                      review.date, review.author, review.opinion);
+      content += std::format("<p>{:.1f} {:%Y-%m-%d} {}<br>{}</p>", reviews::ToStarRating(review.rating), review.date,
+                             review.author, review.opinion);
     }
     connect(reviewsButton, &QAbstractButton::clicked, this, [this, content, title]
     {

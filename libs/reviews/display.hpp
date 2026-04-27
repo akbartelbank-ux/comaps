@@ -2,8 +2,6 @@
 
 #include <reviews/model.hpp>
 
-#include <cstdint>
-
 namespace reviews
 {
 
