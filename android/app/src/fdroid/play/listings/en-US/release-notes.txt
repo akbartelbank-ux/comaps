@@ -1,8 +1,10 @@
-• OpenStreetMap data as of March 21
-• Added sports: four square and boules
-• Added Czech, Thai, Turkish and Ukrainian Wikipedia articles
-• Prevent secondary name from appearing for e.g. streets in multi-language regions
-• Improved wheel progress indicators with smoother animation
-• Support maxspeed definitions for more road types in different countries
+• OpenStreetMap data as of April 21
+• Added app user interface language setting
+• Android Auto: show speed limit during navigation
+• Android Auto: use standard background colors instead of custom green
+• Added navigation panel toggling between next stop and final destination info
+• Fixed several voice navigation bugs
+• Various UI tweaks and fixes
+• More contrast water labels in light mode
 
 More details on comaps.app/latest

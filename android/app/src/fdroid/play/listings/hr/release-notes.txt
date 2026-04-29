@@ -1,8 +1,10 @@
-• OpenStreetMap podaci od 21. ožujka
-• Dodani sportovi: foursquare i boćanje
-• Dodani članci na češkoj, tajlandskoj, turskoj i ukrajinskoj Wikipediji
-• Spriječeno prikazivanje sekundarnog naziva npr. za ulice u višejezičnim regijama
-• Poboljšani indikatori napretka glatkijom animacijom
-• Podrška za pretpostavljene maksimalne brzine za više tipova cesta u različitim državama
+• OpenStreetMap podaci od 21. travnja
+• Dodana postavka za podešavanje jezika korisničkog sučelja
+• Android Auto: prikaz ograničenja brzine tijekom navigacije
+• Android Auto: standardne pozadinske boje umjesto prilagođene zelene
+• Dodan izbor prikaza između međuodredišta i odredišta u navigacijskom panelu
+• Ispravljeno nekoliko grešaka glasovne navigacije
+• Razne dorade i ispravci sučelja
+• Bolji kontrast oznaka vodenih površina u svijetlom načinu
 
 Više detalja na comaps.app/latest

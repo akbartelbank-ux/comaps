@@ -1,8 +1,10 @@
-• OpenStreetMap-data pr. 21. marts
-• Tilføjet nye sportsgrene: boules og four square
-• Tjekkiske, thailandske, tyrkiske og ukrainske Wikipedia-artikler tilføjet
-• Sekundære navne vises ikke længere i flersprogede områder, afhængigt af indstillingerne
-• Forbedrede runde fremskridtsindikatorer med jævnere animation
-• Understøttelse af hastighedsbegrænsninger på flere vejtyper i forskellige lande
+• OpenStreetMap-data pr. 21. april
+• Tilføjet sprogindstilling til brugergrænsefladen
+• Android Auto: vis hastighedsgrænse under navigation
+• Android Auto: brug af standardbaggrundsfarver i sted for tilpasset grøn farve
+• Tilføjet muligheden for at skifte mellem næste stop og destinationen i navigationspanelen
+• Rettet flere fejl i stemmeinstruktioner
+• Forskellige UI-justeringer og rettelser
+• Forbedret konstrast for vandlabels i lys tilstand
 
-Flere detailjer på comaps.app/latest
+Flere detaljer på comaps.app/latest

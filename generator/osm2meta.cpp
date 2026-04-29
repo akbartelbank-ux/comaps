@@ -225,6 +225,9 @@ std::string MetadataTagProcessorImpl::ValidateAndFormat_turn_lanes_backward(std:
 
 std::string MetadataTagProcessorImpl::ValidateAndFormat_email(std::string const & v)
 {
+  constexpr std::string_view kMailtoPrefix = "mailto:";
+  if (v.starts_with(kMailtoPrefix))
+    return v.substr(kMailtoPrefix.size());
   return v;
 }
 
@@ -559,7 +562,7 @@ void MetadataTagProcessor::operator()(std::string const & k, std::string const &
     return std::string();
   };
 
-  if (k.starts_with("description"))
+  if (k.starts_with("description") || k.starts_with("defibrillator:location"))
   {
     // Separate description tags processing.
     localisation::LanguageIndex languageIndex = localisation::kDefaultNameIndex;

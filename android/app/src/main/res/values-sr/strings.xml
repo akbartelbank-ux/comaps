@@ -482,7 +482,7 @@
     <string name="minute">мин</string>
     <string name="day">д</string>
     <string name="placepage_more_button">Више</string>
-    <string name="placepage_edit_bookmark_button">Измени место</string>
+    <string name="placepage_edit_bookmark_button">Измени сачувано место</string>
     <string name="editor_reset_edits_message">Брисање свих измена које нису послате?</string>
     <string name="editor_reset_edits_button">Одбаци промене</string>
     <string name="editor_remove_place_message">Брисање додатог места?</string>
@@ -530,7 +530,7 @@
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">Ваше мишљење</string>
     <string name="prefs_languages_information">Користимо системски сервис текст-у-говор за гласовне инструкције. Многи Андроид уређаји користе Google Препознавање и синтезу говора, који можете да преузмете или ажурирате путем Google Play продавнице (https://play.google.com/store/apps/details?id=com.google.android.tts)</string>
-    <string name="prefs_languages_information_off">За поједине језике, мораћете да инсталирате синтетизатор говора или језички пакет путем продавнице апликација (Google Play, Galaxy Store, App Gallery, FDroid). \nОтворите Подешавања вашег уређаја → Језик и унос → Говор → Излаз Текста у говор. \nОвде можете да управљате подешавањима за синтезу говора (на пример, да преузмете језички пакет за употребу без интернета) и да изаберете неку другу машину за Текст-у-говор.</string>
+    <string name="prefs_languages_information_off">За поједине језике, мораћете да инсталирате синтетизатор говора или језички пакет путем продавнице апликација (Google Play, Galaxy Store, App Gallery, FDroid).\nОтворите Подешавања вашег уређаја → Језик и унос → Говор → Излаз Текста у говор.\nОвде можете да управљате подешавањима за синтезу говора (на пример, да преузмете језички пакет за употребу без интернета) и да изаберете неку другу машину за Текст-у-говор.</string>
     <string name="prefs_languages_information_off_link">За више информација погледајте ово упутство</string>
     <string name="transliteration_title">Транслитерација у латиницу</string>
     <string name="learn_more">Сазнај више</string>
@@ -886,9 +886,9 @@
     <string name="opens_day_at">Отвара се у %1$s у %2$s</string>
     <string name="closes_day_at">Затвара се у %1$s у %2$s</string>
     <plurals name="minutes_short">
-        <item quantity="one">%d минут</item>
-        <item quantity="few">%d минита</item>
-        <item quantity="other">%d минита</item>
+        <item quantity="one">%d мин</item>
+        <item quantity="few">%d мин</item>
+        <item quantity="other">%d мин</item>
     </plurals>
     <string name="editor_business_vacant_button">Пословни простор је празан</string>
     <string name="editor_mark_business_vacant_title">Означи пословни простор као празан</string>
@@ -935,4 +935,6 @@
     <string name="charge_socket_type1_combo">Тип 1 комбо</string>
     <string name="route_recalculating">Прерачунавање руте…</string>
     <string name="population">Становника: %s</string>
+    <string name="setting_value_system_default">Подразумеван системски</string>
+    <string name="change_app_locale">Тренутни језик апликације</string>
 </resources>

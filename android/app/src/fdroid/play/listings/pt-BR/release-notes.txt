@@ -1,8 +1,10 @@
-• Dados OSM de 21/03
-• Adicionados os seguintes esportes: four square e bocha
-• Adicionados artigos da Wikipédia em tcheco, tailandês, turco e ucraniano
-• Impedimento da exibição de nomes secundários, por exemplo, para ruas em regiões multilíngues
-• Indicadores de progresso aprimorados com animação mais fluida
-• Suporte para definições de velocidade máxima para mais tipos de vias em diferentes países
+• Dados OSM de 21/04
+• Adição de configuração de idioma dentro do app
+• Android Auto: exibição de limite de velocidade durante a navegação
+• Android Auto: uso de cores de fundo padrão em vez de verde personalizado
+• Adição de botão para alternar entre informações da próxima parada e do destino final
+• Correção de diversos bugs na navegação por voz
+• Vários ajustes e correções na interface do usuário
+• Nomes de corpos d'água com maior contraste no modo claro
 
 Mais detalhes em comaps.app/latest

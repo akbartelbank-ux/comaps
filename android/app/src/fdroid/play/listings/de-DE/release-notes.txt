@@ -1,8 +1,10 @@
-• OpenStreetMap-Daten vom 21. März
-• Sportarten hinzugefügt: Boule und Four Squares
-• Tschechische, thailändische, türkische & ukrainische Wikipedia-Artikel hinzugefügt
-• Sekundäre Namen, z. B. für Straßen, in mehrsprachigen Regionen werden je Einstellung nicht angezeigt
-• Verbesserte Fortschrittsanzeige mit flüssigerer Animation
-• Unterstützung von mehr Höchstgeschwindigkeitsdefinitionen in verschiedenen Ländern
+• OpenStreetMap-Daten vom 21. April
+• Spracheinstellung für die App-Oberfläche hinzugefügt
+• Android Auto: Geschwindigkeitsbegrenzung während der Navigation anzeigen
+• Android Auto: Nutzt Standard-Hintergrundfarben
+• Navigationsansicht kann zwischen nächstem Stopp und Ziel wechseln
+• Diverse Fehlerbehebung in Sprachnavigation
+• Diverse Fehlerbehebung und Verbesserungen an Benutzeroberfläche
+• Kontraststärkere Wasser-Label im hellen Modus
 
 Weitere Details unter comaps.app/latest

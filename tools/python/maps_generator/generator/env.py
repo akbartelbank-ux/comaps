@@ -41,14 +41,14 @@ def get_all_countries_list(borders_path: AnyStr) -> List[AnyStr]:
     ] + list(WORLDS_NAMES)
 
 
-def create_if_not_exist_path(path: AnyStr) -> bool:
-    """Creates directory if it doesn't exist."""
-    try:
-        os.makedirs(path)
-        logger.info(f"Create {path} ...")
-        return True
-    except FileExistsError:
-        return False
+def create_if_not_exist_path(path: AnyStr):
+    """Creates directory if it doesn't exist and logs; throws exception on error"""
+    if not os.path.exists(path):
+        try:
+            os.makedirs(path)
+            logger.info(f"Created {path}")
+        except FileExistsError:
+            pass
 
 
 def create_if_not_exist(func: Callable[..., AnyStr]) -> Callable[..., AnyStr]:
@@ -164,7 +164,7 @@ class PathProvider:
     @property
     @create_if_not_exist
     def log_path(self) -> AnyStr:
-        """mwm_path log files."""
+        """log files."""
         return os.path.join(self.build_path, "logs")
 
     @property
@@ -254,14 +254,6 @@ class PathProvider:
         return os.path.join(self.status_path, status.with_stat_ext("stages"))
 
     @property
-    def packed_polygons_path(self) -> AnyStr:
-        return os.path.join(self.mwm_path, "packed_polygons.bin")
-
-    @property
-    def localads_path(self) -> AnyStr:
-        return os.path.join(self.build_path, f"localads_{self.mwm_version}")
-
-    @property
     def types_path(self) -> AnyStr:
         return os.path.join(self.user_resource_path, "types.txt")
 
@@ -332,7 +324,7 @@ class PathProvider:
         return os.path.join(self.user_resource_path, "countries_synonyms.csv")
 
     @property
-    def counties_txt_path(self) -> AnyStr:
+    def countries_txt_path(self) -> AnyStr:
         return os.path.join(self.mwm_path, "countries.txt")
 
     @property
@@ -422,6 +414,19 @@ class Env:
             self.world_roads_builder_tool = self.setup_world_roads_builder_tool()
         self.diff_tool = self.setup_mwm_diff_tool()
 
+        self.publish_path = settings.PUBLISH_PATH
+        if self.publish_path:
+            create_if_not_exist_path(self.publish_path)
+            logger.info(f"Enabled publishing to: {self.publish_path}")
+
+        self.publish_key_public = settings.PUBLISH_KEY_PUBLIC
+        self.publish_key_secret = settings.PUBLISH_KEY_SECRET
+        if self.publish_key_secret:
+            if os.path.exists(self.publish_key_secret) and os.path.exists(self.publish_key_public):
+                logger.info("Publishing signing keys are configured.")
+            else:
+                raise FileNotFoundError(f"Publishing signing keys not found: {self.publish_key_public} and {self.publish_key_secret}")
+
         logger.info(f"Build name is {self.build_name}.")
         logger.info(f"Build path is {self.build_path}.")
 
@@ -429,11 +434,11 @@ class Env:
 
         Version.write(self.build_path, self.planet_version)
 
-        self.min_compat_app_v = self.get_min_compat_app_v()
+        self.min_compat_app_v = self.get_map_series()
         if self.min_compat_app_v:
-            logger.info(f"Minimum compatible app version: {self.min_compat_app_v}")
+            logger.info(f"Map series: {self.min_compat_app_v}")
         else:
-            logger.warning("Minimum compatible app version is not set!")
+            logger.warning("Map series is not set!")
 
         self.setup_borders()
         self.setup_osm2ft()
@@ -572,17 +577,17 @@ class Env:
         return build_osmtools(settings.OSM_TOOLS_SRC_PATH)
 
     @staticmethod
-    def get_min_compat_app_v() -> AnyStr:
+    def get_map_series() -> AnyStr:
         # the line format is
-        #define MIN_COMPAT_APP_V "2026.02.09-4"
+        #define MAP_SERIES "2026.02.09"
         try:
             with open(os.path.join(settings.OMIM_PATH, 'private.h'), 'r') as f:
                 lines = f.readlines()
                 for line in lines:
-                    if "MIN_COMPAT_APP_V" in line:
+                    if "MAP_SERIES" in line:
                         return line.split('"')[1]
         except Exception as e:
-            logger.error(f"Error parsing private.h for MIN_COMPAT_APP_V: {e}")
+            logger.error(f"Error parsing private.h for MAP_SERIES: {e}")
         return ''
 
 

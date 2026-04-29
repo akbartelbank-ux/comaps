@@ -1,8 +1,9 @@
-•  Données OpenStreetMap du 21 Mars
-•  Ajout de nouveaux sports : quatre-carrés et boules
-•  Ajout des pages Wikipedia en Thaï, Turc, Ukrainien et Tchèque
-•  Suppression de l'affichage du nom alternatif (ex. pour les noms de rues dans les régions multi-langages)
-•  Animations plus fluides pour les roues de progression
-•  Support de la définition de vitesse maximale pour plus de types de routes et de pays
+• Données OpenStreetMap du 21 Avril
+• Ajout du choix de langage de l'interface
+• Android Auto : montrer la limite de vitesse en mode navigation
+• Android Auto : utilisation des couleurs de fond standard au lieu d'un vert spécial
+• Possibilité de commuter entre le prochain arrêt et l'arrêt final sur les infos de navigation
+• Correction de bugs sur la navigation audio
+• Diverses modifications d'interface et autres corrections
 
-Plus d'infos sur comaps.app/latest
+Plus de détails sur comaps.app/latest
