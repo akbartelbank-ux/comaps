@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Project only name, app_name is added to strings in build.gradle & can contain "Debug" etc. prefixes. -->
-    <string name="project_name" translatable="false">CoMaps</string>
-    <string name="app_site_url">https://comaps.app/id/</string>
     <!-- SECTION: Strings -->
     <!-- Button text (should be short) -->
     <string name="back">Kembali</string>
