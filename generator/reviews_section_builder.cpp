@@ -78,15 +78,22 @@ Review ParseReview(json_t const * json, char const * osmId, uint const reviewIdx
   }
   {
     json_t const * const val = json_object_get(json, "opinion");
-    if (!json_is_string(val))
+    if (json_is_null(val))
+      review.opinion = "";
+    else if (json_is_string(val))
+      review.opinion = static_cast<std::string>(json_string_value(val));
+    else
       MYTHROW(ParseError, (osmId, reviewIdx, ": invalid value type for 'opinion':", val->type));
-    review.opinion = static_cast<std::string>(json_string_value(val));
   }
   {
     json_t const * const val = json_object_get(json, "author");
-    if (!json_is_string(val))
+    if (json_is_null(val))
+      review.author = "";
+    else if (json_is_string(val))
+      review.author = static_cast<std::string>(json_string_value(val));
+    else
       MYTHROW(ParseError, (osmId, reviewIdx, ": invalid value type for 'author':", val->type));
-    review.author = static_cast<std::string>(json_string_value(val));
+
   }
   return review;
 }
