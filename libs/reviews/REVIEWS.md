@@ -70,21 +70,19 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
 
 ### Manual End-to-End Testing
 
-TODO: initial full generation should be done with a release build
-
 1. prepare a reviews file (TODO: how)
 2. build the generator
     ```shell
-    tools/unix/build_omim.sh -d generator_tool mwm_diff_tool
+    tools/unix/build_omim.sh -dr generator_tool mwm_diff_tool
     ```
 3. configure the generator by following the instructions
    in [tools/python/maps_generator/README.md](../../tools/python/maps_generator/README.md), with the following changes:
     1. create and activate a `venv` (for example, with `uv venv`) before running `pip install`
     2. in the `map_generator.ini`, set:
-        1. `BUILD_PATH: ${Developer:OMIM_PATH}/../omim-build-debug` to use the debug builds of tools;
-        2. `PLANET_URL: https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf` to use a region with
+        1. `PLANET_URL: https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf` to use a region with
            reviewed features;
-        3. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews_test/reviews-full.json` (TODO: set to where the reviews json is written)
+        2. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews_test/reviews-full.json` (TODO: set to where the reviews json is
+           written)
 4. run the generator
     ```shell
     pushd tools/python
@@ -98,8 +96,19 @@ TODO: initial full generation should be done with a release build
    ```shell
    tools/unix/build_omim.sh -d desktop
    ```
-6. place the generated map files in `data` (TODO: how exactly)
-7. start the app and look at a place with reviews (TODO: where exactly)
+6. place the generated map files in `data`
+    1. `readlink -f data/World.mwm` --- make note of the `<yymmdd>` (for example `.../world_mwm/260421/World.mwm`)
+       directory name;
+    2. symlink the output directory of the generator as `data/<yyyymmdd>`, for example:
+       `ln -s /home/me/Projects/OSS/comaps/maps_build/2026_05_01__10_04_46/260501 data/260421`; whatever map was used
+       by the generator, the date in `data` must be on or before the one used by `World.mwm`, otherwise the app won't
+       pick up the map.
+7. start the app: `../omim-build-debug/CoMaps`, then search for `Tekla`; the top result should be a cafe with at least one
+   review.
+
+#### Debugging
+
+TODO: switch .ini to debug build of the generator.
 
 When we are iterating on the MWM generator code changes, it is useful to be able to rerun just the reviews stage of the
 generator. This can be done using the python tool:
