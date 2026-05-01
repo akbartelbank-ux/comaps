@@ -70,34 +70,46 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
 
 ### Manual End-to-End Testing
 
+TODO: initial full generation should be done with a release build
+
 1. prepare a reviews file (TODO: how)
 2. build the generator
     ```shell
     tools/unix/build_omim.sh -d generator_tool mwm_diff_tool
     ```
-3. configure the generator (TODO: how)
+3. configure the generator by following the instructions
+   in [tools/python/maps_generator/README.md](../../tools/python/maps_generator/README.md), with the following changes:
+    1. create and activate a `venv` (for example, with `uv venv`) before running `pip install`
+    2. in the `map_generator.ini`, set:
+        1. `BUILD_PATH: ${Developer:OMIM_PATH}/../omim-build-debug` to use the debug builds of tools;
+        2. `PLANET_URL: https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf` to use a region with
+           reviewed features;
+        3. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews_test/reviews-full.json` (TODO: set to where the reviews json is written)
 4. run the generator
     ```shell
-    cd tools/python
+    pushd tools/python
     source .venv/bin/activate
     python3 -m maps_generator \
       --countries="Poland_Masovian Voivodeship" \
-      --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
+      --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs"
+   popd
     ```
 5. build the desktop app
    ```shell
    tools/unix/build_omim.sh -d desktop
    ```
+6. place the generated map files in `data` (TODO: how exactly)
+7. start the app and look at a place with reviews (TODO: where exactly)
 
 When we are iterating on the MWM generator code changes, it is useful to be able to rerun just the reviews stage of the
 generator. This can be done using the python tool:
 
 ```shell
-    python3 -m maps_generator \
-      --countries="Poland_Masovian Voivodeship" \
-      --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
-      --continue
-      --from_stage=Reviews
+python3 -m maps_generator \
+  --countries="Poland_Masovian Voivodeship" \
+  --skip="Coastline,CitiesIdsWorld,RoutingWorld,Ugc,Popularity,PopularityWorld,Srtm,IsolinesInfo,Descriptions,Routing,RoutingTransit,MwmDiffs" \
+  --continue \
+  --from_stage=Reviews
 ```
 
 Alternatively, the `generator_tool` can be run directly to just process the reviews data (set the `BASE` and `TS`
