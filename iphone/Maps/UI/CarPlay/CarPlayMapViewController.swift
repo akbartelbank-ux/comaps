@@ -18,6 +18,8 @@ final class CarPlayMapViewController: MWMViewController {
 
   override func viewDidLoad() {
     super.viewDidLoad()
+    currentSpeedLabel.font = UIFont.monospacedDigitSystemFont(ofSize: currentSpeedLabel.font.pointSize, weight: .bold)
+    speedCamLimitLabel.font = UIFont.monospacedDigitSystemFont(ofSize: speedCamLimitLabel.font.pointSize, weight: .bold)
   }
 
   override func viewDidLayoutSubviews() {

@@ -5,6 +5,8 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.util.AttributeSet;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import app.organicmaps.R;
 
@@ -66,7 +68,7 @@ public class SpeedLimitView extends BaseSignView
       requestLayout();
     }
     mAlert = alert;
-    configureTextSize();
+    updateLabel();
     invalidate();
   }
 
@@ -89,7 +91,7 @@ public class SpeedLimitView extends BaseSignView
   }
 
   @Override
-  protected void onDraw(Canvas canvas)
+  protected void onDraw(@NonNull Canvas canvas)
   {
     final float cx = mWidth / 2f, cy = mHeight / 2f;
 

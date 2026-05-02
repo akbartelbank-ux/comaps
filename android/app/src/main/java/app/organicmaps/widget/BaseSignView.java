@@ -3,15 +3,18 @@ package app.organicmaps.widget;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
+import android.view.Gravity;
 import android.view.MotionEvent;
-import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.TextViewCompat;
 
-public abstract class BaseSignView extends View
+public abstract class BaseSignView extends FrameLayout
 {
   private float mBorderWidthRatio = 0.1f;
   protected void setBorderWidthRatio(float ratio)
@@ -35,7 +38,6 @@ public abstract class BaseSignView extends View
   // paints
   protected final Paint mBackgroundPaint;
   protected final Paint mBorderPaint;
-  protected final Paint mTextPaint;
 
   // geometry
   protected float mWidth;
@@ -44,15 +46,34 @@ public abstract class BaseSignView extends View
   protected float mBorderWidth;
   protected float mBorderRadius;
 
+  private final TextView mTextView;
+
   public BaseSignView(Context ctx, @Nullable AttributeSet attrs)
   {
     super(ctx, attrs);
+    // enable FrameLayout to call onDraw()
+    setWillNotDraw(false);
+
     mBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     mBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     mBorderPaint.setStyle(Paint.Style.STROKE);
-    mTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    mTextPaint.setTextAlign(Paint.Align.CENTER);
-    mTextPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+
+    mTextView = new TextView(ctx);
+    mTextView.setGravity(Gravity.CENTER);
+    mTextView.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+    mTextView.setIncludeFontPadding(false);
+    mTextView.setMaxLines(1);
+    int padding = (int) (8 * ctx.getResources().getDisplayMetrics().density);
+    mTextView.setPadding(padding, 0, padding, 0);
+    // make TextView show tabular numbers, so that digits have equal width
+    // otherwise numbers will be jerky when "1" appears and disappears, since it's thinnest
+    mTextView.setFontFeatureSettings("tnum");
+    // auto-size text (since speed might contain 1, 2 or 3 digits)
+    TextViewCompat.setAutoSizeTextTypeWithDefaults(mTextView, TextViewCompat.AUTO_SIZE_TEXT_TYPE_UNIFORM);
+    addView(mTextView, new FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.MATCH_PARENT,
+        FrameLayout.LayoutParams.MATCH_PARENT)
+    );
   }
 
   protected void setColors(int backgroundColor, int borderColor, int alertColor, int textColor, int textAlertColor)
@@ -65,7 +86,20 @@ public abstract class BaseSignView extends View
 
     mBackgroundPaint.setColor(mBackgroundColor);
     mBorderPaint.setColor(mBorderColor);
-    mTextPaint.setColor(mTextColor);
+    mTextView.setTextColor(mTextColor);
+  }
+
+  protected void updateLabel()
+  {
+    String text = getValueString();
+    if (text == null)
+    {
+      mTextView.setVisibility(GONE);
+      return;
+    }
+    mTextView.setVisibility(VISIBLE);
+    mTextView.setText(text);
+    mTextView.setTextColor(isAlert() ? mTextAlertColor : mTextColor);
   }
 
   @Override
@@ -81,17 +115,13 @@ public abstract class BaseSignView extends View
     // subtract half the stroke PLUS the extra inset
     final float gap = mRadius * mBorderInsetRatio;
     mBorderRadius = mRadius - (mBorderWidth / 2f) - gap;
-    configureTextSize();
   }
 
   @Override
   protected void onDraw(@NonNull Canvas canvas)
   {
-    super.onDraw(canvas);
-    final String str = getValueString();
-    if (str == null)
+    if (getValueString() == null)
       return;
-
     final float cx = mWidth / 2f;
     final float cy = mHeight / 2f;
 
@@ -105,10 +135,6 @@ public abstract class BaseSignView extends View
       mBorderPaint.setColor(mBorderColor);
       canvas.drawCircle(cx, cy, mBorderRadius, mBorderPaint);
     }
-
-    // text
-    mTextPaint.setColor(alert ? mTextAlertColor : mTextColor);
-    drawValueString(canvas, cx, cy, str);
   }
 
   @Override
@@ -131,42 +157,10 @@ public abstract class BaseSignView extends View
     return false;
   }
 
-  private void drawValueString(Canvas c, float cx, float cy, String str)
-  {
-    Rect b = new Rect();
-    mTextPaint.getTextBounds(str, 0, str.length(), b);
-    final float y = cy - b.exactCenterY();
-    c.drawText(str, cx, y, mTextPaint);
-  }
-
-  void configureTextSize()
-  {
-    String text = getValueString();
-    if (text == null)
-      return;
-    final float textRadius = mBorderRadius - mBorderWidth;
-    final float maxTextSize = 2f * textRadius;
-    final float maxTextSize2 = maxTextSize * maxTextSize;
-    float lo = 0f, hi = maxTextSize, sz = maxTextSize;
-    Rect b = new Rect();
-    while (lo <= hi)
-    {
-      sz = (lo + hi) / 2f;
-      mTextPaint.setTextSize(sz);
-      mTextPaint.getTextBounds(text, 0, text.length(), b);
-      float area = b.width() * b.width() + b.height() * b.height();
-      if (area <= maxTextSize2)
-        lo = sz + 1f;
-      else
-        hi = sz - 1f;
-    }
-    mTextPaint.setTextSize(Math.max(1f, sz));
-  }
-
   /** child must return the string to draw, or null if nothing */
   @Nullable
   protected abstract String getValueString();
 
-  /** child decides if this is in “alert” state */
+  /** child decides if this is in "alert" state */
   protected abstract boolean isAlert();
 }

@@ -49,7 +49,7 @@ public class CurrentSpeedView extends BaseSignView
       mSpeedStr = su.first;
     }
     requestLayout();
-    configureTextSize();
+    updateLabel();
     invalidate();
   }
 
