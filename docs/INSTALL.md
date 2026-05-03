@@ -110,6 +110,25 @@ For _Windows 10_:  You should be able to build the project by following either o
 **Setup 2: Using Visual Studio Developer Command Prompt**
 Install the [Visual Studio Developer Command Prompt](https://docs.microsoft.com/en-us/visualstudio/ide/reference/command-prompt-powershell?view=vs-2022) (make sure to choose the latest MSVC x64/x86 build tool and Windows 10/11 SDK as individual components while installing Visual Studio).
 
+### Configure running bash script
+
+Go into the cloned repository and configure it for development. Two Windows-specific workarounds are required before running `configure.sh`:
+
+1. The kothic style compiler uses Python's `multiprocessing` with a `fork` context which is unavailable on Windows. Open `tools/kothic/src/libkomwm.py` and replace:
+   ```python
+   MULTIPROCESSING = True
+   ```
+   with:
+   ```python
+   import sys as _sys; MULTIPROCESSING = _sys.platform != 'win32'
+   ```
+
+2. Run with `PYTHONUTF8=1` to avoid codec errors, skipping steps that are unavailable on Windows:
+   ```bash
+   cd comaps
+   PYTHONUTF8=1 SKIP_GENERATE_SERBIAN_LATIN_STRINGS=1 SKIP_GENERATE_SYMBOLS=1 SKIP_MAP_DOWNLOAD=1 bash ./configure.sh
+   ```
+
 </details>
 
 <details>
@@ -325,6 +344,12 @@ Run the builds from the android subdirectory of the repository:
 
 ```bash
 cd android
+```
+
+Once `./configure.sh` has been run (see OS setup above), you can pass `SKIP_GENERATE_DRULES=1` on subsequent gradle invocations to skip the slow kothic step on rebuilds:
+
+```bash
+SKIP_GENERATE_DRULES=1 ./gradlew assembleFdroidDebug
 ```
 
 To build, install and run e.g. a _Web Debug_ version on your device/emulator:
