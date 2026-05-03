@@ -129,6 +129,15 @@ Go into the cloned repository and configure it for development. Two Windows-spec
    PYTHONUTF8=1 SKIP_GENERATE_SERBIAN_LATIN_STRINGS=1 SKIP_GENERATE_SYMBOLS=1 SKIP_MAP_DOWNLOAD=1 bash ./configure.sh
    ```
 
+3. Skipping Serbian Latin transliteration leaves empty XML resource files that break the build. Stub them with valid empty documents:
+   ```bash
+   for f in android/sdk/src/main/res/values-b+sr+Latn/*.xml \
+             android/app/src/main/res/values-b+sr+Latn/*.xml; do
+     [ -s "$f" ] || printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n' > "$f"
+   done
+   ```
+   _(Subsequent Gradle builds handle this automatically — only needed after the initial manual `configure.sh` run.)_
+
 </details>
 
 <details>
