@@ -181,7 +181,7 @@ project.afterEvaluate {
     // that break aapt. Ensure they contain valid empty resource documents.
     if (isWindows) {
       def stub = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n'
-      fileTree('.').matching {
+      fileTree('../..').matching {
         include '**/res/values-b+sr+Latn/*.xml'
         exclude '**/build/**'
       }.each { f ->
