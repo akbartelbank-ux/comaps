@@ -5,6 +5,9 @@ to the relevant parts of codebase. If you're primarily interested in generating 
 the [Operation](#operation) section. If you'd like to make changes to where the reviews are sourced, how they are stored
 or displayed, head to [Development](#development).
 
+All commands and paths are specified with the assumption that you are running them in the root directory of the `compas`
+git repository.
+
 ## Operation
 
 TODO: overview of the reviews pipeline
@@ -53,7 +56,8 @@ tools/unix/build_omim.sh -d generator_tests && \
 
 #### Common
 
-The review information is stored as a part of `place_page::Info` object.
+The review information is stored as a part of `place_page::Info` object defined in the `libs/map` library. The library
+depends on [`libs/reviews`](#the-library) for loading the review data.
 
 #### Android
 
@@ -70,7 +74,13 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
 
 ### Manual End-to-End Testing
 
-1. prepare a reviews file (TODO: how)
+1. prepare a reviews file:
+    1. Follow the instructions in
+       the [mangrove-osm-coder README](https://codeberg.org/mmakowski/mangrove-osm-coder/src/branch/main/README.md) to
+       run the review preprocessing tool. Use a full planet file if possible. If not, configure the region of interest
+       in `regions.txt`; `europe/poland/mazowieckie` will allow you to follow the steps of this tutorial exactly.
+    2. Once the tool runs (the full import of the entire planet file can take a few hours), copy the output
+       `<mangrove-osm-coder>/out/reviews.json` to `../maps-build/reviews/`.
 2. build the generator
     ```shell
     tools/unix/build_omim.sh -dr generator_tool mwm_diff_tool
@@ -81,7 +91,7 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
     2. in the `map_generator.ini`, set:
         1. `PLANET_URL: https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf` to use a region with
            reviewed features;
-        2. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews_test/reviews-full.json` (TODO: set to where the reviews json is
+        2. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews/reviews.json` (TODO: set to where the reviews json is
            written)
 4. run the generator
     ```shell
@@ -103,10 +113,13 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
        `ln -s /home/me/Projects/OSS/comaps/maps_build/2026_05_01__10_04_46/260501 data/260421`; whatever map was used
        by the generator, the date in `data` must be on or before the one used by `World.mwm`, otherwise the app won't
        pick up the map.
-7. start the app: `../omim-build-debug/CoMaps`, then search for `Tekla`; the top result should be a cafe with at least one
+7. start the app: `../omim-build-debug/CoMaps`, then search for `Tekla`; the top result should be a cafe with at least
+   one
    review.
 
-#### Debugging
+### Debugging
+
+#### Generator
 
 TODO: switch .ini to debug build of the generator.
 
@@ -146,3 +159,7 @@ MAPS_BUILD="$BASE/maps_build/$TS/"
 
 This is more direct, but also more sensitive to changes in the `generator_tool` command line interface, so if you
 struggle to get that to work using the python `maps_generator` tool is a safer option.
+
+#### Qt App
+
+TODO: use a debug build of the app and connect with IDE
