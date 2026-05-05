@@ -15,8 +15,8 @@
 #include "coding/string_utf8_multilang.hpp"
 #include "coding/transliteration.hpp"
 
-#include "base/control_flow.hpp"
 #include "base/localisation_translation.hpp"
+#include "base/control_flow.hpp"
 
 #include <utility>
 
@@ -175,7 +175,6 @@ FeatureEstimator const & GetFeatureEstimator()
 }  // namespace
 
 static constexpr std::string_view kStarSymbol = "★";
-static constexpr std::string_view kHalfStarSymbol = "⯨";
 static constexpr std::string_view kMountainSymbol = "▲";
 static constexpr std::string_view kDrinkingWaterYes = "🚰";
 static constexpr std::string_view kDrinkingWaterNo = "🚱";
