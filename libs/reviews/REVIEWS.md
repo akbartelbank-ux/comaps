@@ -12,7 +12,23 @@ git repository.
 
 ### Overview
 
-TODO: overview of the reviews pipeline
+```
+                   [mangrove dump]
+                          |
+                          V
+                 <mangrove-osm-coder>
+                          |
+                          V
+                    [reviews.json]
+                          |
+                          V
+<maps_generator>: ... |Reviews| ... -> [region.mwm]
+```
+
+The review pipeline: a mangrove.reviews [JSON dump](https://docs.mangrove.reviews/#tag/Dump) is processed
+by [mangrove-osm-coder](https://codeberg.org/mmakowski/mangrove-osm-coder) which produces a [
+`reviews.json` file](https://codeberg.org/mmakowski/mangrove-osm-coder/src/branch/main/README.md#reviews-.son). That
+file is then read by the `Reviews` stage of the [maps_generator](../../tools/python/maps_generator/README.md).
 
 ### Running
 
@@ -87,7 +103,7 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
        `<mangrove-osm-coder>/out/reviews.json` to `../maps-build/reviews/`.
 2. build the generator
     ```shell
-    tools/unix/build_omim.sh -dr generator_tool mwm_diff_tool
+    tools/unix/build_omim.sh -r generator_tool mwm_diff_tool
     ```
 3. configure the generator by following the instructions
    in [tools/python/maps_generator/README.md](../../tools/python/maps_generator/README.md), with the following changes:
@@ -95,8 +111,7 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
     2. in the `map_generator.ini`, set:
         1. `PLANET_URL: https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf` to use a region with
            reviewed features;
-        2. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews/reviews.json` (TODO: set to where the reviews json is
-           written)
+        2. `REVIEWS_PATH: ${Main:MAIN_OUT_PATH}/reviews/reviews.json`
 4. run the generator
     ```shell
     pushd tools/python
@@ -125,10 +140,21 @@ The review summaries are displayed in `PlacePageDialogUser` and `PlacePageDialog
 
 #### Generator
 
-TODO: switch .ini to debug build of the generator.
+As of writing this, the complete map generation workflow requires a release build of the generator tool. After running
+it once, we can then switch to a debug build and run individual stages. To use a debug build in the python tool, update
+`tools/python/maps_generator/var/etc/map_generator.ini`:
 
-When we are iterating on the MWM generator code changes, it is useful to be able to rerun just the reviews stage of the
-generator. This can be done using the python tool:
+```ini
+BUILD_PATH : ${Developer:OMIM_PATH}/../omim-build-debug
+```
+
+And build the debug versions of the tools:
+
+```shell
+tools/unix/build_omim.sh -d generator_tool mwm_diff_tool
+```
+
+To rerun just the reviews stage of the generator, we can use using the python tool:
 
 ```shell
 python3 -m maps_generator \
@@ -166,4 +192,4 @@ struggle to get that to work using the python `maps_generator` tool is a safer o
 
 #### Qt App
 
-TODO: use a debug build of the app and connect with IDE
+Review loading can be debugged by creating a debug build of the desktop app and running it from within an IDE.
