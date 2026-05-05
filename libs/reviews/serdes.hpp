@@ -28,13 +28,14 @@
 #include "coding/text_storage.hpp"
 #include "coding/varint.hpp"
 #include "coding/write_to_sink.hpp"
+#include "defines.hpp"
 
 #include "coding/dd_vector.hpp"
-#include "model.hpp"
+#include "reviews/model.hpp"
 
 namespace reviews
 {
-enum class Version : uint8_t
+enum class Version : uint16_t
 {
   V1 = 1,
   Latest = V1
@@ -45,6 +46,8 @@ using ReviewOffset = uint32_t;
 using StringIndex = uint32_t;
 using ReviewCount = uint16_t;
 using EpochDays = uint16_t;
+
+constexpr StringIndex STRING_INDEX_UNDEFINED = std::numeric_limits<uint32_t>::max();
 
 /*! \brief A section header.
  */
@@ -130,8 +133,8 @@ void SerializeReviews(Sink & sink, std::vector<FeatureReviews> const & reviews, 
   {
     for (Review const & r : fr.reviews)
     {
-      stringIndex[r.author] = -1;
-      stringIndex[r.opinion] = -1;
+      stringIndex[r.author] = STRING_INDEX_UNDEFINED;
+      stringIndex[r.opinion] = STRING_INDEX_UNDEFINED;
     }
   }
   for (auto const & s : stringIndex | std::views::keys)
@@ -190,7 +193,7 @@ void Serialize(Sink & sink, std::vector<FeatureId> const & featureIds, std::vect
 {
   CHECK_EQUAL(featureIds.size(), reviews.size(), ());
 
-  WriteToSink(sink, static_cast<uint8_t>(Version::Latest));
+  WriteToSink(sink, static_cast<uint16_t>(Version::Latest));
 
   auto const startPos = sink.Pos();
 
@@ -237,12 +240,18 @@ public:
   std::optional<FeatureReviews> Deserialize(Reader & reader, FeatureId featureId)
   {
     NonOwningReaderSource source(reader);
-    auto const version = static_cast<Version>(ReadPrimitiveFromSource<uint8_t>(source));
+    auto const version = static_cast<Version>(ReadPrimitiveFromSource<uint16_t>(source));
 
     auto subReader = reader.CreateSubReader(source.Pos(), source.Size());
-    CHECK(subReader != nullptr, ());
-    CHECK(version == Version::V1, ());
-    return DeserializeV1(*subReader, featureId);
+    CHECK(subReader, ());
+    switch (version)
+    {
+    case Version::V1: return DeserializeV1(*subReader, featureId);
+    default:
+      LOG(LWARNING, ("unsupported", REVIEWS_FILE_TAG, "section version", static_cast<uint16_t>(version),
+                     "when loading reviews for feature", featureId));
+      return {};
+    }
   }
 
 private:
@@ -290,11 +299,12 @@ private:
         auto const date = ReadPrimitiveFromSource<EpochDays>(source);
         auto const opinion = m_stringsReader.ExtractString(*stringsSubReader, opinionIndex);
         auto const author = m_stringsReader.ExtractString(*stringsSubReader, authorIndex);
-        reviews.push_back({rating, opinion, author, internal::ToDate(date)});
+        reviews.push_back(
+            Review{.rating = rating, .opinion = opinion, .author = author, .date = internal::ToDate(date)});
       }
     }
 
-    return FeatureReviews{averageRating, reviews};
+    return FeatureReviews{.averageRating = averageRating, .reviews = reviews};
   }
 
   template <typename Reader>

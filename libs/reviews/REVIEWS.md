@@ -10,7 +10,11 @@ git repository.
 
 ## Operation
 
+### Overview
+
 TODO: overview of the reviews pipeline
+
+### Running
 
 TODO: describe how to set up a map generator pipeline
 

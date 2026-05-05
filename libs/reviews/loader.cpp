@@ -23,7 +23,13 @@ std::optional<FeatureReviews> Loader::GetReviews(FeatureID const & featureId)
   EntryPtr entry;
   {
     std::lock_guard lock(m_mutex);
-    entry = m_deserializers.try_emplace(featureId.m_mwmId, std::make_shared<Entry>()).first->second;
+    if (auto const it = m_deserializers.find(featureId.m_mwmId); it != m_deserializers.end())
+      entry = it->second;
+    else
+    {
+      entry = std::make_shared<Entry>();
+      m_deserializers[featureId.m_mwmId] = entry;
+    }
   }
 
   ASSERT(entry, ());
