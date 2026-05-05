@@ -94,7 +94,7 @@ UK_POSTCODES_URL: /home/planet/postcodes/gb-postcode-data/gb_postcodes.csv
 US_POSTCODES_URL: /home/planet/postcodes/us-postcodes/uszips.csv
 
 # Path to the reviews file
-REVIEWS_PATH: /home/planet/reviews/reviews.json
+REVIEWS_PATH: /home/planet/reviews/out/reviews.json
 
 
 [Stages]
