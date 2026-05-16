@@ -166,27 +166,10 @@ project.afterEvaluate {
       }
 
       if (isWindows) {
-        // These steps either fail or are unavailable on Windows.
         environment 'PYTHONUTF8', '1'
-        environment 'SKIP_GENERATE_SERBIAN_LATIN_STRINGS', '1'
-        environment 'SKIP_GENERATE_SYMBOLS', '1'
-        // Allow callers to skip the slow kothic/drules step on rebuilds.
-        if (System.getenv('SKIP_GENERATE_DRULES')) environment 'SKIP_GENERATE_DRULES', '1'
       }
 
       commandLine bash, './configure.sh'
-    }
-
-    // configure.sh skips Serbian Latin transliteration on Windows, leaving empty XML files
-    // that break aapt. Ensure they contain valid empty resource documents.
-    if (isWindows) {
-      def stub = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n'
-      fileTree('../..').matching {
-        include '**/res/values-b+sr+Latn/*.xml'
-        exclude '**/build/**'
-      }.each { f ->
-        if (f.length() == 0) f.text = stub
-      }
     }
   }
 }

@@ -83,7 +83,7 @@ If you plan to publish the app privately in stores check [special options](#spec
 <details>
   <summary><span style="font-size: 1.5em; font-weight: bold;">Windows</span></summary>
   
-You need to have [Git for Windows](https://git-scm.com/download/win) installed and Git bash available in the PATH.
+You need to have [Git for Windows](https://git-scm.com/download/win) installed and Git bash available in the PATH, and [optipng](http://optipng.sourceforge.net/) installed and available in the PATH (e.g. via [Chocolatey](https://chocolatey.org/): `choco install optipng`).
 
 It's necessary to enable symlink support:
 1. Activate _Windows Development Mode_ to enable symlinks globally:
