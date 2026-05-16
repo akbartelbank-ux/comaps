@@ -112,31 +112,12 @@ Install the [Visual Studio Developer Command Prompt](https://docs.microsoft.com/
 
 ### Configure running bash script
 
-Go into the cloned repository and configure it for development. Two Windows-specific workarounds are required before running `configure.sh`:
+Go into the cloned repository and configure it for development. Run with `PYTHONUTF8=1` to avoid codec errors, skipping steps that are unavailable on Windows:
 
-1. The kothic style compiler uses Python's `multiprocessing` with a `fork` context which is unavailable on Windows. Open `tools/kothic/src/libkomwm.py` and replace:
-   ```python
-   MULTIPROCESSING = True
-   ```
-   with:
-   ```python
-   import sys as _sys; MULTIPROCESSING = _sys.platform != 'win32'
-   ```
-
-2. Run with `PYTHONUTF8=1` to avoid codec errors, skipping steps that are unavailable on Windows:
-   ```bash
-   cd comaps
-   PYTHONUTF8=1 SKIP_GENERATE_SERBIAN_LATIN_STRINGS=1 SKIP_GENERATE_SYMBOLS=1 SKIP_MAP_DOWNLOAD=1 bash ./configure.sh
-   ```
-
-3. Skipping Serbian Latin transliteration leaves empty XML resource files that break the build. Stub them with valid empty documents:
-   ```bash
-   for f in android/sdk/src/main/res/values-b+sr+Latn/*.xml \
-             android/app/src/main/res/values-b+sr+Latn/*.xml; do
-     [ -s "$f" ] || printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n' > "$f"
-   done
-   ```
-   _(Subsequent Gradle builds handle this automatically — only needed after the initial manual `configure.sh` run.)_
+```bash
+cd comaps
+PYTHONUTF8=1 bash ./configure.sh
+```
 
 </details>
 
@@ -353,12 +334,6 @@ Run the builds from the android subdirectory of the repository:
 
 ```bash
 cd android
-```
-
-Once `./configure.sh` has been run (see OS setup above), you can pass `SKIP_GENERATE_DRULES=1` on subsequent gradle invocations to skip the slow kothic step on rebuilds:
-
-```bash
-SKIP_GENERATE_DRULES=1 ./gradlew assembleFdroidDebug
 ```
 
 To build, install and run e.g. a _Web Debug_ version on your device/emulator:
