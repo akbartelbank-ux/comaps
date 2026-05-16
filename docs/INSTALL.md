@@ -112,22 +112,6 @@ For _Windows 10/11_:  You should be able to build the project by following eithe
 **Setup 2: Using Visual Studio Developer Command Prompt**
 Install the [Visual Studio Developer Command Prompt](https://docs.microsoft.com/en-us/visualstudio/ide/reference/command-prompt-powershell?view=vs-2022) (make sure to choose the latest MSVC x64/x86 build tool and Windows 10/11 SDK as individual components while installing Visual Studio).
 
-### Configure running bash script
-
-Go into the cloned repository and configure it for development. Run with `PYTHONUTF8=1` to avoid Windows-specific encoding errors:
-
-Powershell:
-```bash
-cd comaps
-$env:PYTHONUTF8=1; bash ./configure.sh
-```
-
-Git Bash:
-```bash
-cd comaps
-PYTHONUTF8=1 bash ./configure.sh
-```
-
 </details>
 
 <details>
