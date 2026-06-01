@@ -2462,58 +2462,64 @@ std::vector<kml::MarkGroupId> BookmarkManager::GetSortedBmGroupIdList() const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
-  auto const & catOrder = m_metadata.m_categoryOrder;
-  if (catOrder.empty())
+  size_t const count = m_categories.size();
+
+  auto const sortType = m_metadata.m_categorySortType;
+
+  if (sortType == CategorySortType::Manual && !m_metadata.m_categoryOrder.empty())
   {
-    // First run after upgrade: seed from time-sorted order.
     std::vector<kml::MarkGroupId> sortedList;
-    size_t const count = m_categories.size();
     sortedList.reserve(count);
 
-    using PairT = std::pair<kml::MarkGroupId, BookmarkCategory const *>;
-    std::vector<PairT> vec;
-    vec.reserve(count);
-    for (auto const & [markGroupId, categoryPtr] : m_categories)
-      vec.emplace_back(markGroupId, categoryPtr.get());
+    for (auto const & fileName : m_metadata.m_categoryOrder)
+    {
+      auto const catId = GetCategoryByFileName(fileName);
+      if (catId != kml::kInvalidMarkGroupId)
+        sortedList.push_back(catId);
+    }
 
-    std::sort(vec.begin(), vec.end(), [](PairT const & lhs, PairT const & rhs)
-    { return lhs.second->GetLastModifiedTime() > rhs.second->GetLastModifiedTime(); });
-
-    for (size_t i = 0; i < count; ++i)
-      sortedList.push_back(vec[i].first);
+    for (auto const & [markGroupId, _] : m_categories)
+    {
+      if (std::find(sortedList.begin(), sortedList.end(), markGroupId) == sortedList.end())
+        sortedList.push_back(markGroupId);
+    }
 
     return sortedList;
   }
 
+  // ByLastModified, ByName, or Manual with empty order → sort by key.
+  using PairT = std::pair<kml::MarkGroupId, BookmarkCategory const *>;
+  std::vector<PairT> vec;
+  vec.reserve(count);
+  for (auto const & [markGroupId, categoryPtr] : m_categories)
+    vec.emplace_back(markGroupId, categoryPtr.get());
+
+  if (sortType == CategorySortType::ByName)
+  {
+    std::sort(vec.begin(), vec.end(), [](PairT const & lhs, PairT const & rhs)
+    { return lhs.second->GetName() < rhs.second->GetName(); });
+  }
+  else
+  {
+    // ByLastModified is the default for Manual without custom order too.
+    std::sort(vec.begin(), vec.end(), [](PairT const & lhs, PairT const & rhs)
+    { return lhs.second->GetLastModifiedTime() > rhs.second->GetLastModifiedTime(); });
+  }
+
   std::vector<kml::MarkGroupId> sortedList;
-  sortedList.reserve(m_categories.size());
-
-  // Add categories in the stored order, skipping deleted ones.
-  for (auto const & fileName : catOrder)
-  {
-    auto const catId = GetCategoryByFileName(fileName);
-    if (catId != kml::kInvalidMarkGroupId)
-      sortedList.push_back(catId);
-  }
-
-  // Append any new categories not yet in the order at the end.
-  for (auto const & [markGroupId, _] : m_categories)
-  {
-    if (std::find(sortedList.begin(), sortedList.end(), markGroupId) == sortedList.end())
-      sortedList.push_back(markGroupId);
-  }
-
+  sortedList.reserve(count);
+  for (size_t i = 0; i < count; ++i)
+    sortedList.push_back(vec[i].first);
   return sortedList;
 }
 
-void BookmarkManager::MoveCategory(kml::MarkGroupId categoryId, int direction)
+void BookmarkManager::MoveCategoryToPosition(kml::MarkGroupId categoryId, size_t targetPos)
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
   auto entryName = GetMetadataEntryName(categoryId);
   if (entryName.empty())
   {
-    // Newly created category has no file yet; assign one so it can be tracked in the order.
     auto * group = GetBmCategory(categoryId);
     std::string name = RemoveInvalidSymbols(group->GetName());
     if (name.empty())
@@ -2525,7 +2531,6 @@ void BookmarkManager::MoveCategory(kml::MarkGroupId categoryId, int direction)
   auto & catOrder = m_metadata.m_categoryOrder;
   if (catOrder.empty())
   {
-    // Seed the order from current state, skipping categories without filenames.
     auto const sorted = GetSortedBmGroupIdList();
     for (auto const & id : sorted)
     {
@@ -2535,7 +2540,6 @@ void BookmarkManager::MoveCategory(kml::MarkGroupId categoryId, int direction)
     }
   }
 
-  // Ensure the category is in the order (it may have just been assigned a filename).
   auto it = std::find(catOrder.begin(), catOrder.end(), entryName);
   if (it == catOrder.end())
   {
@@ -2543,13 +2547,53 @@ void BookmarkManager::MoveCategory(kml::MarkGroupId categoryId, int direction)
     it = std::prev(catOrder.end());
   }
 
-  auto const idx = static_cast<size_t>(std::distance(catOrder.begin(), it));
-  if (direction < 0 && idx > 0)
-    std::swap(catOrder[idx], catOrder[idx - 1]);
-  else if (direction > 0 && idx + 1 < catOrder.size())
-    std::swap(catOrder[idx], catOrder[idx + 1]);
+  auto const currentIdx = static_cast<size_t>(std::distance(catOrder.begin(), it));
+  if (currentIdx == targetPos || targetPos >= catOrder.size())
+    return;
+
+  // Move by repeatedly swapping toward target position.
+  if (targetPos > currentIdx)
+  {
+    for (size_t i = currentIdx; i < targetPos; ++i)
+      std::swap(catOrder[i], catOrder[i + 1]);
+  }
   else
-    return;  // At boundary, nothing to do.
+  {
+    for (size_t i = currentIdx; i > targetPos; --i)
+      std::swap(catOrder[i], catOrder[i - 1]);
+  }
+
+  SaveMetadata();
+  NotifyBookmarksChanged();
+  NotifyCategoriesChanged();
+}
+
+BookmarkManager::CategorySortType BookmarkManager::GetCategorySortType() const
+{
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+  return m_metadata.m_categorySortType;
+}
+
+void BookmarkManager::SetCategorySortType(CategorySortType sortType)
+{
+  CHECK_THREAD_CHECKER(m_threadChecker, ());
+
+  if (m_metadata.m_categorySortType == sortType)
+    return;
+
+  m_metadata.m_categorySortType = sortType;
+
+  // When switching to Manual, seed the order from current state if empty.
+  if (sortType == CategorySortType::Manual && m_metadata.m_categoryOrder.empty())
+  {
+    auto const sorted = GetSortedBmGroupIdList();
+    for (auto const & id : sorted)
+    {
+      auto const fn = GetMetadataEntryName(id);
+      if (!fn.empty())
+        m_metadata.m_categoryOrder.push_back(fn);
+    }
+  }
 
   SaveMetadata();
   NotifyBookmarksChanged();

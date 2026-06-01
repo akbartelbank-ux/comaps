@@ -38,6 +38,16 @@ public enum BookmarkManager {
   public static final int SORT_BY_TIME = 2;
   public static final int SORT_BY_NAME = 3;
 
+  @Retention(RetentionPolicy.SOURCE)
+  @IntDef({SORT_CATEGORIES_BY_LAST_MODIFIED, SORT_CATEGORIES_BY_NAME, SORT_CATEGORIES_MANUAL})
+  public @interface CategorySortType
+  {}
+
+  // These values have to match BookmarkManager::CategorySortType.
+  public static final int SORT_CATEGORIES_BY_LAST_MODIFIED = 0;
+  public static final int SORT_CATEGORIES_BY_NAME = 1;
+  public static final int SORT_CATEGORIES_MANUAL = 2;
+
   // These values have to match the values of kml::CompilationType from kml/types.hpp
   public static final int CATEGORY = 0;
 
@@ -557,9 +567,20 @@ public enum BookmarkManager {
     nativeResetLastSortingType(catId);
   }
 
-  public void moveCategory(long catId, int direction)
+  public void moveCategoryToPosition(long catId, int targetPos)
   {
-    nativeMoveCategory(catId, direction);
+    nativeMoveCategoryToPosition(catId, targetPos);
+  }
+
+  @CategorySortType
+  public int getCategorySortType()
+  {
+    return nativeGetCategorySortType();
+  }
+
+  public void setCategorySortType(@CategorySortType int sortType)
+  {
+    nativeSetCategorySortType(sortType);
   }
 
   @NonNull
@@ -852,7 +873,12 @@ public enum BookmarkManager {
 
   private native void nativeResetLastSortingType(long catId);
 
-  private native void nativeMoveCategory(long catId, int direction);
+  private native void nativeMoveCategoryToPosition(long catId, int targetPos);
+
+  @CategorySortType
+  private native int nativeGetCategorySortType();
+
+  private native void nativeSetCategorySortType(@CategorySortType int sortType);
 
   @NonNull
   @SortingType

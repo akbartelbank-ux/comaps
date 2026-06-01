@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -124,6 +127,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
     mCategoriesAdapterObserver = this::onCategoriesChanged;
     BookmarkManager.INSTANCE.addCategoriesUpdatesListener(mCategoriesAdapterObserver);
 
+    setHasOptionsMenu(true);
     shareLauncher = SharingUtils.RegisterLauncher(this);
   }
 
@@ -174,6 +178,48 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
     BookmarkManager.INSTANCE.removeCategoriesUpdatesListener(mCategoriesAdapterObserver);
   }
 
+  @Override
+  public void onCreateOptionsMenu(@NonNull Menu menu, MenuInflater inflater)
+  {
+    inflater.inflate(R.menu.option_menu_bookmark_categories, menu);
+  }
+
+  @Override
+  public boolean onOptionsItemSelected(MenuItem item)
+  {
+    if (item.getItemId() == R.id.bookmark_categories_sort)
+    {
+      int currentType = BookmarkManager.INSTANCE.getCategorySortType();
+      String[] options = {
+          getString(R.string.by_date),
+          getString(R.string.by_name),
+          getString(R.string.by_custom)
+      };
+      int checked = 0;
+      if (currentType == BookmarkManager.SORT_CATEGORIES_BY_NAME)
+        checked = 1;
+      else if (currentType == BookmarkManager.SORT_CATEGORIES_MANUAL)
+        checked = 2;
+
+      new MaterialAlertDialogBuilder(requireActivity())
+          .setTitle(R.string.sort_bookmarks)
+          .setSingleChoiceItems(options, checked, (dialog, which) -> {
+            int sortType;
+            if (which == 1)
+              sortType = BookmarkManager.SORT_CATEGORIES_BY_NAME;
+            else if (which == 2)
+              sortType = BookmarkManager.SORT_CATEGORIES_MANUAL;
+            else
+              sortType = BookmarkManager.SORT_CATEGORIES_BY_LAST_MODIFIED;
+            BookmarkManager.INSTANCE.setCategorySortType(sortType);
+            dialog.dismiss();
+          })
+          .show();
+      return true;
+    }
+    return super.onOptionsItemSelected(item);
+  }
+
   protected final void showBottomMenu(@NonNull BookmarkCategory item)
   {
     mSelectedCategory = item;
@@ -188,10 +234,6 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
     ArrayList<MenuBottomSheetItem> items = new ArrayList<>();
     if (mSelectedCategory != null)
     {
-      items.add(new MenuBottomSheetItem(R.string.move_up, R.drawable.ic_arrow_up,
-                                        () -> onMoveActionSelected(mSelectedCategory, -1)));
-      items.add(new MenuBottomSheetItem(R.string.move_down, R.drawable.ic_arrow_down,
-                                        () -> onMoveActionSelected(mSelectedCategory, 1)));
       items.add(new MenuBottomSheetItem(R.string.edit, R.drawable.ic_edit,
                                         () -> onSettingsActionSelected(mSelectedCategory)));
       items.add(new MenuBottomSheetItem(mSelectedCategory.isVisible() ? R.string.hide : R.string.show,
@@ -286,12 +328,6 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
   public void onExportButtonClick()
   {
     BookmarksSharingHelper.INSTANCE.prepareBookmarkCategoriesForSharing(requireActivity());
-  }
-
-  private void onMoveActionSelected(@NonNull BookmarkCategory category, int direction)
-  {
-    BookmarkManager.INSTANCE.moveCategory(category.getId(), direction);
-    getAdapter().notifyDataSetChanged();
   }
 
   private void onShowActionSelected(@NonNull BookmarkCategory category)
