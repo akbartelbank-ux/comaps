@@ -191,7 +191,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
     {
       int currentType = BookmarkManager.INSTANCE.getCategorySortType();
       String[] options = {
-          getString(R.string.by_date),
+          getString(R.string.by_recently_used),
           getString(R.string.by_name),
           getString(R.string.by_custom)
       };
@@ -202,7 +202,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
         checked = 2;
 
       new MaterialAlertDialogBuilder(requireActivity())
-          .setTitle(R.string.sort_bookmarks)
+          .setTitle(R.string.sort_categories)
           .setSingleChoiceItems(options, checked, (dialog, which) -> {
             int sortType;
             if (which == 1)
