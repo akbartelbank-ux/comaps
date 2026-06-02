@@ -501,6 +501,11 @@ public enum BookmarkManager {
     nativePrepareForSearch(catId);
   }
 
+  public void prepareForSearchAll()
+  {
+    nativePrepareForSearchAll();
+  }
+
   public boolean areAllCategoriesVisible()
   {
     return nativeAreAllCategoriesVisible();
@@ -807,6 +812,8 @@ public enum BookmarkManager {
   private static native boolean nativeIsUsedCategoryName(@NonNull String name);
 
   private static native void nativePrepareForSearch(long catId);
+
+  private static native void nativePrepareForSearchAll();
 
   private static native boolean nativeAreAllCategoriesVisible();
 
