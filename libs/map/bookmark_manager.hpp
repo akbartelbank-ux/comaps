@@ -247,6 +247,8 @@ public:
     Manual
   };
 
+  static CategorySortType NormalizeCategorySortType(CategorySortType sortType);
+
   friend std::string DebugPrint(CategorySortType sortType)
   {
     switch (sortType)

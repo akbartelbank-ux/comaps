@@ -18,6 +18,7 @@ import app.organicmaps.R;
 import app.organicmaps.adapter.OnItemClickListener;
 import app.organicmaps.sdk.bookmarks.data.BookmarkCategory;
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager;
+import app.organicmaps.util.UiUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -89,8 +90,6 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
   {
     mCategoryListCallback = listener;
   }
-
-
 
   @Override
   public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType)
@@ -169,7 +168,7 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
 
       boolean manualSort = BookmarkManager.INSTANCE.getCategorySortType()
           == BookmarkManager.SORT_CATEGORIES_MANUAL;
-      categoryHolder.mDragHandle.setVisibility(manualSort ? View.VISIBLE : View.GONE);
+      UiUtils.showIf(manualSort, categoryHolder.mDragHandle);
       categoryHolder.mDragHandle.setOnTouchListener((v, event) -> {
         if (event.getAction() == MotionEvent.ACTION_DOWN && mItemTouchHelper != null)
           mItemTouchHelper.startDrag(holder);
@@ -251,9 +250,9 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
         getItemViewType(toAdapterPosition) != TYPE_CATEGORY_ITEM)
       return;
 
-    int fromCat = toCategoryPosition(fromAdapterPosition);
-    int toCat = toCategoryPosition(toAdapterPosition);
-    List<BookmarkCategory> categories = getBookmarkCategories();
+    final int fromCat = toCategoryPosition(fromAdapterPosition);
+    final int toCat = toCategoryPosition(toAdapterPosition);
+    final List<BookmarkCategory> categories = getBookmarkCategories();
 
     if (fromCat < 0 || fromCat >= categories.size() || toCat < 0 || toCat >= categories.size())
       return;
@@ -261,7 +260,7 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
     if (mDraggedCategoryId == -1)
       mDraggedCategoryId = categories.get(fromCat).getId();
 
-    BookmarkCategory moved = categories.remove(fromCat);
+    final BookmarkCategory moved = categories.remove(fromCat);
     categories.add(toCat, moved);
     notifyItemMoved(fromAdapterPosition, toAdapterPosition);
   }

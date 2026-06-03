@@ -1996,6 +1996,7 @@ void BookmarkManager::LoadMetadata()
   }
 
   m_metadata = metadata;
+  m_metadata.m_categorySortType = NormalizeCategorySortType(m_metadata.m_categorySortType);
 }
 
 BookmarkManager::KMLDataCollectionPtr BookmarkManager::LoadBookmarks(std::string const & dir, std::string_view ext,
@@ -2568,10 +2569,22 @@ void BookmarkManager::MoveCategoryToPosition(kml::MarkGroupId categoryId, size_t
   NotifyCategoriesChanged();
 }
 
+BookmarkManager::CategorySortType BookmarkManager::NormalizeCategorySortType(CategorySortType sortType)
+{
+  switch (sortType)
+  {
+  case CategorySortType::ByLastModified:
+  case CategorySortType::ByName:
+  case CategorySortType::Manual:
+    return sortType;
+  }
+  return CategorySortType::ByLastModified;
+}
+
 BookmarkManager::CategorySortType BookmarkManager::GetCategorySortType() const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
-  return m_metadata.m_categorySortType;
+  return NormalizeCategorySortType(m_metadata.m_categorySortType);
 }
 
 void BookmarkManager::SetCategorySortType(CategorySortType sortType)
