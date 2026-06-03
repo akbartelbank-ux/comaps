@@ -1660,9 +1660,12 @@ std::string BookmarkManager::GetCategoryFileName(kml::MarkGroupId categoryId) co
 kml::MarkGroupId BookmarkManager::GetCategoryByFileName(std::string const & fileName) const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
+  std::string const target = base::FileNameFromFullPath(fileName);
   for (auto const & c : m_categories)
-    if (c.second->GetFileName() == fileName)
+  {
+    if (base::FileNameFromFullPath(c.second->GetFileName()) == target)
       return c.second->GetID();
+  }
   return kml::kInvalidMarkGroupId;
 }
 
@@ -2190,20 +2193,36 @@ void BookmarkManager::NotifyAboutFinishAsyncLoading(KMLDataCollectionPtr && coll
       if (!catOrder.empty())
       {
         bool changed = false;
+        // Normalize legacy full-path entries to basenames and deduplicate.
+        std::vector<std::string> normalized;
+        for (auto const & fn : catOrder)
+        {
+          auto const basename = base::FileNameFromFullPath(fn);
+          if (!basename.empty() && std::find(normalized.begin(), normalized.end(), basename) == normalized.end())
+            normalized.push_back(basename);
+        }
+        if (normalized != catOrder)
+        {
+          catOrder = std::move(normalized);
+          changed = true;
+        }
+        // Remove entries for deleted categories.
         auto const eraseEnd = std::remove_if(catOrder.begin(), catOrder.end(), [this](auto const & fn) {
-          return GetCategoryByFileName(fn) == kml::kInvalidMarkGroupId || fn.empty();
+          return GetCategoryByFileName(fn) == kml::kInvalidMarkGroupId;
         });
         if (eraseEnd != catOrder.end())
         {
           catOrder.erase(eraseEnd, catOrder.end());
           changed = true;
         }
+        // Append new categories that are not yet in the order.
         for (auto const & [id, cat] : m_categories)
         {
           auto const fn = cat->GetFileName();
-          if (!fn.empty() && std::find(catOrder.begin(), catOrder.end(), fn) == catOrder.end())
+          auto const basename = base::FileNameFromFullPath(fn);
+          if (!fn.empty() && std::find(catOrder.begin(), catOrder.end(), basename) == catOrder.end())
           {
-            catOrder.push_back(fn);
+            catOrder.push_back(basename);
             changed = true;
           }
         }
@@ -2529,6 +2548,7 @@ void BookmarkManager::MoveCategoryToPosition(kml::MarkGroupId categoryId, size_t
     group->SetFileName(entryName);
   }
 
+  auto const entryBasename = base::FileNameFromFullPath(entryName);
   auto & catOrder = m_metadata.m_categoryOrder;
   if (catOrder.empty())
   {
@@ -2537,14 +2557,14 @@ void BookmarkManager::MoveCategoryToPosition(kml::MarkGroupId categoryId, size_t
     {
       auto const fn = GetMetadataEntryName(id);
       if (!fn.empty())
-        catOrder.push_back(fn);
+        catOrder.push_back(base::FileNameFromFullPath(fn));
     }
   }
 
-  auto it = std::find(catOrder.begin(), catOrder.end(), entryName);
+  auto it = std::find(catOrder.begin(), catOrder.end(), entryBasename);
   if (it == catOrder.end())
   {
-    catOrder.push_back(entryName);
+    catOrder.push_back(entryBasename);
     it = std::prev(catOrder.end());
   }
 
@@ -2604,7 +2624,7 @@ void BookmarkManager::SetCategorySortType(CategorySortType sortType)
     {
       auto const fn = GetMetadataEntryName(id);
       if (!fn.empty())
-        m_metadata.m_categoryOrder.push_back(fn);
+        m_metadata.m_categoryOrder.push_back(base::FileNameFromFullPath(fn));
     }
   }
 
@@ -2703,7 +2723,7 @@ bool BookmarkManager::DeleteBmCategory(kml::MarkGroupId groupId, bool permanentl
   auto const & filePath = it->second->GetFileName();
   // Remove from custom order.
   auto & catOrder = m_metadata.m_categoryOrder;
-  auto orderIt = std::find(catOrder.begin(), catOrder.end(), filePath);
+  auto orderIt = std::find(catOrder.begin(), catOrder.end(), base::FileNameFromFullPath(filePath));
   if (orderIt != catOrder.end())
   {
     catOrder.erase(orderIt);
@@ -2879,9 +2899,12 @@ void BookmarkManager::CreateCategories(KMLDataCollection && dataCollection, bool
     auto * group = GetBmCategory(groupId);
     group->SetFileName(fileName);
     // Only append to the custom order if it has been activated (non-empty).
-    if (!m_metadata.m_categoryOrder.empty() && !fileName.empty() &&
-        std::find(m_metadata.m_categoryOrder.begin(), m_metadata.m_categoryOrder.end(), fileName) == m_metadata.m_categoryOrder.end())
-      m_metadata.m_categoryOrder.push_back(fileName);
+    if (!m_metadata.m_categoryOrder.empty() && !fileName.empty())
+    {
+      auto const fileBasename = base::FileNameFromFullPath(fileName);
+      if (std::find(m_metadata.m_categoryOrder.begin(), m_metadata.m_categoryOrder.end(), fileBasename) == m_metadata.m_categoryOrder.end())
+        m_metadata.m_categoryOrder.push_back(fileBasename);
+    }
     group->SetServerId(fileData.m_serverId);
 
     // Restore sensitive info from the cache.
@@ -3091,9 +3114,12 @@ BookmarkManager::KMLDataCollectionPtr BookmarkManager::PrepareToSaveBookmarks(
       file = GenerateUniqueFileName(fileDir, std::move(name), kKmlExtension);
       group->SetFileName(file);
       // Only append to the custom order if it has been activated (non-empty).
-      if (!m_metadata.m_categoryOrder.empty() &&
-          std::find(m_metadata.m_categoryOrder.begin(), m_metadata.m_categoryOrder.end(), file) == m_metadata.m_categoryOrder.end())
-        m_metadata.m_categoryOrder.push_back(file);
+      if (!m_metadata.m_categoryOrder.empty())
+      {
+        auto const fileBasename = base::FileNameFromFullPath(file);
+        if (std::find(m_metadata.m_categoryOrder.begin(), m_metadata.m_categoryOrder.end(), fileBasename) == m_metadata.m_categoryOrder.end())
+          m_metadata.m_categoryOrder.push_back(fileBasename);
+      }
     }
 
     collection->emplace_back(std::move(file), CollectBmGroupKMLData(group));
