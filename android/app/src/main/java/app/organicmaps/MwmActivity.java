@@ -1373,9 +1373,6 @@ public class MwmActivity extends BaseMwmFragmentActivity
         return;
       setFullscreen(true);
       closePlacePage();
-      // Show the toast every time so that users don't forget and don't get trapped in the FS mode.
-      // TODO(pastk): there are better solutions, see https://github.com/organicmaps/organicmaps/issues/9344
-      Toast.makeText(this, R.string.long_tap_toast, Toast.LENGTH_LONG).show();
     }
   }
 
