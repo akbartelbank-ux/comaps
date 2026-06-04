@@ -28,9 +28,6 @@ UNIT_TEST(GetDistanceUntilTextIdMetersTest)
 {
   TEST_EQUAL(GetDistanceUntilTextId(500, Units::Metric, false), "in_500_meters", ());
 
-  //  Notification const notification2(500, 0, true, CarDirection::TurnRight, Units::Metric);
-  //  TEST_EQUAL(GetDistanceUntilTextId(notification2), "then", ());
-
   TEST_EQUAL(GetDistanceUntilTextId(200, Units::Metric, false), "in_200_meters", ());
   TEST_EQUAL(GetDistanceUntilTextId(2000, Units::Metric, false), "in_2_kilometers", ());
 
@@ -45,9 +42,6 @@ UNIT_TEST(GetDistanceUntilTextIdFeetTest)
 {
   TEST_EQUAL(GetDistanceUntilTextId(500, Units::Imperial, false), "in_500_feet", ());
 
-  //  Notification const notification2(500, 0, true, CarDirection::TurnRight, Units::Imperial);
-  //  TEST_EQUAL(GetDistanceUntilTextId(notification2), "then", ());
-
   TEST_EQUAL(GetDistanceUntilTextId(800, Units::Imperial, false), "in_800_feet", ());
   TEST_EQUAL(GetDistanceUntilTextId(5000, Units::Imperial, false), "in_5000_feet", ());
 
@@ -57,9 +51,6 @@ UNIT_TEST(GetDistanceUntilTextIdFeetTest)
 UNIT_TEST(GetDistanceFromTextIdMetersTest)
 {
   TEST_EQUAL(GetDistanceFromTextId(500, Units::Metric, false), "from_500_meters", ());
-
-  //  Notification const notification2(500, 0, true, CarDirection::TurnRight, Units::Metric);
-  //  TEST_EQUAL(GetDistanceFromTextId(notification2), "then", ());
 
   TEST_EQUAL(GetDistanceFromTextId(200, Units::Metric, false), "from_200_meters", ());
   TEST_EQUAL(GetDistanceFromTextId(2000, Units::Metric, false), "from_2_kilometers", ());
@@ -75,9 +66,6 @@ UNIT_TEST(GetDistanceFromTextIdFeetTest)
 {
   TEST_EQUAL(GetDistanceFromTextId(500, Units::Imperial, false), "from_500_feet", ());
 
-  //  Notification const notification2(500, 0, true, CarDirection::TurnRight, Units::Imperial);
-  //  TEST_EQUAL(GetDistanceFromTextId(notification2), "then", ());
-
   TEST_EQUAL(GetDistanceFromTextId(800, Units::Imperial, false), "from_800_feet", ());
   TEST_EQUAL(GetDistanceFromTextId(5000, Units::Imperial, false), "from_5000_feet", ());
 
@@ -86,8 +74,6 @@ UNIT_TEST(GetDistanceFromTextIdFeetTest)
 
 UNIT_TEST(GetRoundaboutTextIdTest)
 {
-  // Notification(uint32_t distanceUnits, uint8_t exitNum, bool useThenInsteadOfDistance,
-  //    CarDirection turnDir, ::Settings::Units lengthUnits)
   Notification const notification1(500, 0, false, CarDirection::LeaveRoundAbout, Units::Imperial);
   TEST_EQUAL(GetRoundaboutTextId(notification1), "leave_the_roundabout", ());
   Notification const notification2(0, 3, true, CarDirection::LeaveRoundAbout, Units::Imperial);
@@ -100,8 +86,6 @@ UNIT_TEST(GetRoundaboutTextIdTest)
 
 UNIT_TEST(GetYouArriveTextIdTest)
 {
-  // Notification(uint32_t distanceUnits, uint8_t exitNum, bool useThenInsteadOfDistance,
-  //    CarDirection turnDir, ::Settings::Units lengthUnits)
   Notification const notification1(500, 0, false, CarDirection::ReachedYourDestination, Units::Imperial);
   TEST_EQUAL(GetYouArriveTextId(notification1), "destination", ());
   Notification const notification2(0, 0, false, CarDirection::ReachedYourDestination, Units::Metric);
@@ -112,8 +96,6 @@ UNIT_TEST(GetYouArriveTextIdTest)
 
 UNIT_TEST(GetDirectionTextIdTest)
 {
-  // Notification(uint32_t distanceUnits, uint8_t exitNum, bool useThenInsteadOfDistance,
-  //    CarDirection turnDir, ::Settings::Units lengthUnits)
   Notification const notification1(500, 0, false, CarDirection::TurnRight, Units::Imperial);
   TEST_EQUAL(GetDirectionTextId(notification1), "make_a_right_turn", ());
   Notification const notification2(1000, 0, false, CarDirection::GoStraight, Units::Metric);
@@ -149,8 +131,6 @@ UNIT_TEST(GetTtsTextTest)
       })";
 
   GetTtsText getTtsText;
-  // Notification(uint32_t distanceUnits, uint8_t exitNum, bool useThenInsteadOfDistance,
-  //    CarDirection turnDir, Settings::Units lengthUnits)
   Notification const notification1(500, 0, false, CarDirection::TurnRight, Units::Metric);
   Notification const notification2(300, 0, false, CarDirection::TurnLeft, Units::Metric);
   Notification const notification3(0, 0, false, CarDirection::ReachedYourDestination, Units::Metric);
@@ -279,8 +259,6 @@ UNIT_TEST(GetTtsStreetTextTest)
       })";
 
   GetTtsText getTtsText;
-  // Notification(uint32_t distanceUnits, uint8_t exitNum, bool useThenInsteadOfDistance,
-  //    CarDirection turnDir, Settings::Units lengthUnits, routing::RouteSegment::RoadNameInfo nextStreetInfo)
 
   Notification const notification1(500, 0, false, CarDirection::TurnRight, measurement_utils::Units::Metric,
                                    routing::RouteSegment::RoadNameInfo("Main Street"));

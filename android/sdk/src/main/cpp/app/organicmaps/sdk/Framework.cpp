@@ -1129,11 +1129,6 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetAutoReroute(J
 frm()->GetRoutingManager().SetAutoReroute(static_cast<bool>(autoReroute));
 }
 
-JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeGetAutoReroute(JNIEnv * env, jclass)
-{
-  return static_cast<jboolean>(frm()->GetRoutingManager().GetAutoReroute());
-}
-
 JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeAutoReroute(JNIEnv * env, jclass)
 {
   return static_cast<jboolean>(frm()->GetRoutingManager().AutoReroute());

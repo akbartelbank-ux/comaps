@@ -353,7 +353,6 @@ public class Framework
   public static native void nativeSaveRoute();
 
   public static native void nativeSetAutoReroute(boolean autoReroute);
-  public static native boolean nativeGetAutoReroute();
   public static native boolean nativeAutoReroute();
 
   public static native void nativeSetCustomMapDownloadUrl(String url);

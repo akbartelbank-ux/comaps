@@ -169,8 +169,6 @@ public:
     m_routingSession.SetAutoReroute(autoReroute);
   }
 
-  bool GetAutoReroute() { return m_routingSession.GetAutoReroute(); }
-
   bool AutoReroute() { return m_routingSession.AutoReroute(); }
 
   void SetRouteBuildingListener(RouteBuildingCallback const & buildingCallback)

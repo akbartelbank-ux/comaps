@@ -191,10 +191,6 @@ public final class OrganicMaps implements DefaultLifecycleObserver
     TtsPlayer.INSTANCE.initialize(mContext);
     RoutingController.get().initialize(mLocationHelper);
 
-    final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-    final boolean autoReroute = prefs.getBoolean(mContext.getString(R.string.pref_enable_auto_reroute), true);
-    UiThread.run(() -> Framework.nativeSetAutoReroute(autoReroute));
-
     TrafficManager.INSTANCE.initialize();
     mSubwayManager.initialize();
     mIsolinesManager.initialize();

@@ -27,7 +27,7 @@ public:
 
   std::string GetRecalculatingNotification() const;
 
-  std::string GetNotRecalculatingNotification(uint32_t distanceUnits, measurement_utils::Units lengthUnits) const;
+  std::string GetOffRouteNotification(uint32_t distanceUnits, measurement_utils::Units lengthUnits) const;
 
   std::string GetSpeedCameraNotification() const;
 

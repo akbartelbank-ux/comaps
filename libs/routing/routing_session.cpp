@@ -563,7 +563,7 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
           || (m_moveAwayCounterSinceLastAnnounce > kAnnounceRouteMissedCount)))
   {
     m_moveAwayCounterSinceLastAnnounce = 0;
-    notifications.emplace_back(m_turnNotificationsMgr.GenerateNotRecalculatingText(m_lastDistance));
+    notifications.emplace_back(m_turnNotificationsMgr.GenerateOffRouteText(m_lastDistance));
     return;
   }
 
@@ -601,13 +601,6 @@ void RoutingSession::SetAutoReroute(bool autoReroute)
   }
 
   m_autoReroute = autoReroute;
-}
-
-bool RoutingSession::GetAutoReroute()
-{
-  CHECK_THREAD_CHECKER(m_threadChecker, ());
-
-  return m_autoReroute;
 }
 
 bool RoutingSession::AutoReroute()

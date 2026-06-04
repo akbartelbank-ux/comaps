@@ -264,7 +264,7 @@ std::string GetTtsText::GetRecalculatingNotification() const
   return GetTextById("route_recalculating");
 }
 
-std::string GetTtsText::GetNotRecalculatingNotification(uint32_t distanceUnits,
+std::string GetTtsText::GetOffRouteNotification(uint32_t distanceUnits,
                                                         measurement_utils::Units lengthUnits) const
 {
   char ttsOut[100];
@@ -319,7 +319,7 @@ std::string GetDistanceUntilTextId(uint32_t distanceUnits, measurement_utils::Un
     return DistToTextId(GetAllSoundedDistUntilFeet().cbegin(), GetAllSoundedDistUntilFeet().cend(), distanceUnits,
                         allowOverflow ? "in_over_2_miles" : "");
   }
-  ASSERT(false, ());
+  UNREACHABLE();
   return {};
 }
 

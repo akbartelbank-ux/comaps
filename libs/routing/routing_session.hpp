@@ -134,7 +134,6 @@ public:
 
   // Whether to recalculate the route when the user strays
   void SetAutoReroute(bool autoReroute);
-  bool GetAutoReroute();
   bool AutoReroute();
 
   void SetSpeedCamShowCallback(SpeedCameraShowCallback && callback);
