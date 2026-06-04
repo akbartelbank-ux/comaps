@@ -1124,19 +1124,19 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSaveRoute(JNIEnv
   frm()->SaveRoute();
 }
 
-JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetRebuildRouteOnMissed(JNIEnv * env, jclass, jboolean rebuildRouteOnMissed)
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetAutoReroute(JNIEnv * env, jclass, jboolean autoReroute)
 {
-frm()->GetRoutingManager().SetRebuildRouteOnMissed(static_cast<bool>(rebuildRouteOnMissed));
+frm()->GetRoutingManager().SetAutoReroute(static_cast<bool>(autoReroute));
 }
 
-JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeGetRebuildRouteOnMissed(JNIEnv * env, jclass)
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeGetAutoReroute(JNIEnv * env, jclass)
 {
-  return static_cast<jboolean>(frm()->GetRoutingManager().GetRebuildRouteOnMissed());
+  return static_cast<jboolean>(frm()->GetRoutingManager().GetAutoReroute());
 }
 
-JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeRebuildRouteOnMissed(JNIEnv * env, jclass)
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Framework_nativeAutoReroute(JNIEnv * env, jclass)
 {
-  return static_cast<jboolean>(frm()->GetRoutingManager().RebuildRouteOnMissed());
+  return static_cast<jboolean>(frm()->GetRoutingManager().AutoReroute());
 }
 
 JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeGetBookmarkDir(JNIEnv * env, jclass)

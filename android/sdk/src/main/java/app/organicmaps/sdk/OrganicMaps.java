@@ -192,8 +192,8 @@ public final class OrganicMaps implements DefaultLifecycleObserver
     RoutingController.get().initialize(mLocationHelper);
 
     final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-    final boolean rebuildRouteOnMissed = prefs.getBoolean(mContext.getString(R.string.pref_rebuild_route_on_missed), true);
-    UiThread.run(() -> Framework.nativeSetRebuildRouteOnMissed(rebuildRouteOnMissed));
+    final boolean autoReroute = prefs.getBoolean(mContext.getString(R.string.pref_enable_auto_reroute), true);
+    UiThread.run(() -> Framework.nativeSetAutoReroute(autoReroute));
 
     TrafficManager.INSTANCE.initialize();
     mSubwayManager.initialize();

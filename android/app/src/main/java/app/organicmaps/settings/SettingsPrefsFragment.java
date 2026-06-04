@@ -90,7 +90,7 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment
     initOpenExternalLinksPrefsCallback();
     initIncognitoModePrefsCallback();
     initAndroidAutoSupportPrefsCallback();
-    initRebuildRouteOnMissedCallback();
+    initAutoRerouteCallback();
   }
 
   private void initLeftButtonPrefs()
@@ -659,13 +659,13 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment
     keyboardTypingHistoryPref.setVisible(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O);
   }
 
-  private void initRebuildRouteOnMissedCallback()
+  private void initAutoRerouteCallback()
   {
-    TwoStatePreference rebuildRouteOnMissedPref = getPreference(getString(app.organicmaps.sdk.R.string.pref_rebuild_route_on_missed));
-    Framework.nativeSetRebuildRouteOnMissed(rebuildRouteOnMissedPref.isChecked());
+    TwoStatePreference autoReroutePref = getPreference(getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute));
+    Framework.nativeSetAutoReroute(autoReroutePref.isChecked());
 
-    rebuildRouteOnMissedPref.setOnPreferenceChangeListener((preference, value) -> {
-      Framework.nativeSetRebuildRouteOnMissed((boolean) value);
+    autoReroutePref.setOnPreferenceChangeListener((preference, value) -> {
+      Framework.nativeSetAutoReroute((boolean) value);
       return true;
     });
   }

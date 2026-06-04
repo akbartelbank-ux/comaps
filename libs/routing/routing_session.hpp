@@ -133,9 +133,9 @@ public:
   void SetOnNewTurnCallback(OnNewTurn const & onNewTurn);
 
   // Whether to recalculate the route when the user strays
-  void SetRebuildRouteOnMissed(bool rebuildRouteOnMissed);
-  bool GetRebuildRouteOnMissed();
-  bool RebuildRouteOnMissed();
+  void SetAutoReroute(bool autoReroute);
+  bool GetAutoReroute();
+  bool AutoReroute();
 
   void SetSpeedCamShowCallback(SpeedCameraShowCallback && callback);
   void SetSpeedCamClearCallback(SpeedCameraClearCallback && callback);
@@ -209,7 +209,7 @@ private:
   int m_moveAwayCounter = 0;
   int m_moveAwayCounterSinceLastAnnounce = 0;
   m2::PointD m_lastGoodPosition;
-  bool m_rebuildRouteOnMissed = true;
+  bool m_autoReroute = true;
 
   m2::PointD m_userCurrentPosition;
   bool m_userCurrentPositionValid = false;

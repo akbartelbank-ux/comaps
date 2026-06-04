@@ -164,14 +164,14 @@ public:
   bool DisableFollowMode();
   kml::TrackId SaveRoute();
 
-  void SetRebuildRouteOnMissed(bool rebuildRouteOnMissed)
+  void SetAutoReroute(bool autoReroute)
   {
-    m_routingSession.SetRebuildRouteOnMissed(rebuildRouteOnMissed);
+    m_routingSession.SetAutoReroute(autoReroute);
   }
 
-  bool GetRebuildRouteOnMissed() { return m_routingSession.GetRebuildRouteOnMissed(); }
+  bool GetAutoReroute() { return m_routingSession.GetAutoReroute(); }
 
-  bool RebuildRouteOnMissed() { return m_routingSession.RebuildRouteOnMissed(); }
+  bool AutoReroute() { return m_routingSession.AutoReroute(); }
 
   void SetRouteBuildingListener(RouteBuildingCallback const & buildingCallback)
   {

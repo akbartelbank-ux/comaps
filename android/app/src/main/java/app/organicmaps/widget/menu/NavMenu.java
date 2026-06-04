@@ -141,7 +141,7 @@ public class NavMenu
     mRoutingState = bottomFrame.findViewById(R.id.routing_state);
     mRebuildingRouteProgressBar = bottomFrame.findViewById(R.id.rebuilding_route_progress_bar);
     mRebuildRouteButton = bottomFrame.findViewById(R.id.rebuild_route);
-    mRebuildRouteButton.setOnClickListener(view -> Framework.nativeRebuildRouteOnMissed());
+    mRebuildRouteButton.setOnClickListener(view -> Framework.nativeAutoReroute());
 
     // Bottom frame buttons.
     ShapeableImageView mSettings = bottomFrame.findViewById(R.id.settings);

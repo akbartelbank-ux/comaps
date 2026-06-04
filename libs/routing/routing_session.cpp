@@ -340,7 +340,7 @@ SessionState RoutingSession::OnLocationPositionChanged(GpsInfo const & info)
 
     m_lastDistance = dist;
 
-    if (m_rebuildRouteOnMissed && m_moveAwayCounter > kOnRouteMissedCount)
+    if (m_autoReroute && m_moveAwayCounter > kOnRouteMissedCount)
     {
       m_passedDistanceOnRouteMeters += m_route->GetCurrentDistanceFromBeginMeters();
       SetState(SessionState::RouteNeedsRebuild);
@@ -555,7 +555,7 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   }
 
   // Route missed notifications
-  if (!m_rebuildRouteOnMissed /* if we will not be rerouting (see case above) */
+  if (!m_autoReroute /* if we will not be rerouting (see case above) */
       // if this is the first announcement, we can use a shorter threshold as the user wants to know right away
       && ((m_moveAwayCounter == m_moveAwayCounterSinceLastAnnounce &&
            m_moveAwayCounterSinceLastAnnounce > kOnRouteMissedCount)
@@ -590,27 +590,27 @@ void RoutingSession::GenerateNotifications(std::vector<std::string> & notificati
   m_speedCameraManager.GenerateNotifications(notifications);
 }
 
-void RoutingSession::SetRebuildRouteOnMissed(bool rebuildRouteOnMissed)
+void RoutingSession::SetAutoReroute(bool autoReroute)
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
-  if (rebuildRouteOnMissed)
+  if (autoReroute)
   {
     // If we are off the route, recalculate immediately.
-    RebuildRouteOnMissed();
+    AutoReroute();
   }
 
-  m_rebuildRouteOnMissed = rebuildRouteOnMissed;
+  m_autoReroute = autoReroute;
 }
 
-bool RoutingSession::GetRebuildRouteOnMissed()
+bool RoutingSession::GetAutoReroute()
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
-  return m_rebuildRouteOnMissed;
+  return m_autoReroute;
 }
 
-bool RoutingSession::RebuildRouteOnMissed()
+bool RoutingSession::AutoReroute()
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
 
