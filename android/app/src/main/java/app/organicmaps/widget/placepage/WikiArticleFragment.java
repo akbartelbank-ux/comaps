@@ -1,6 +1,5 @@
 package app.organicmaps.widget.placepage;
 
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,7 +13,6 @@ import androidx.core.view.ViewCompat;
 import app.organicmaps.R;
 import app.organicmaps.base.BaseMwmFragment;
 import app.organicmaps.util.ThemeUtils;
-import app.organicmaps.util.Utils;
 import app.organicmaps.util.WindowInsetUtils;
 
 import java.util.Objects;
@@ -23,6 +21,7 @@ public class WikiArticleFragment extends BaseMwmFragment
 {
   public static final String EXTRA_WIKI_ARTICLE = "description";
 
+  @SuppressWarnings("NullableProblems")
   @NonNull
   private String mDescription;
 
@@ -78,7 +77,7 @@ public class WikiArticleFragment extends BaseMwmFragment
             "body {" +
             "  padding: 24px 20px 32px;" +
             "  color: " + textColor + ";" +
-            "  line-height: 1.65;" +
+            "  line-height: 1.45;" +
             "  word-wrap: break-word;" +
             "  text-align: start;" +
             "  text-justify: inter-word;" +
