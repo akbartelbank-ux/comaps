@@ -124,12 +124,12 @@ string DebugPrint(Notification const & notification)
 VecPairDist const & GetAllSoundedDistUntilMeters()
 {
   // The vector below has to be sorted. It is checked in unit test GetAllSoundedDistMetersTest
-  static VecPairDist const inst = {
-      {50, "in_50_meters"},      {100, "in_100_meters"},      {200, "in_200_meters"},   {250, "in_250_meters"},
-      {300, "in_300_meters"},    {400, "in_400_meters"},      {500, "in_500_meters"},   {600, "in_600_meters"},
-      {700, "in_700_meters"},    {750, "in_750_meters"},
-      {800, "in_800_meters"},    {900, "in_900_meters"},      {1000, "in_1_kilometer"}, {1500, "in_1_5_kilometers"},
-      {2000, "in_2_kilometers"}, {2500, "in_2_5_kilometers"}, {3000, "in_3_kilometers"}};
+  static VecPairDist const inst = {{50, "in_50_meters"},        {100, "in_100_meters"},      {200, "in_200_meters"},
+                                   {250, "in_250_meters"},      {300, "in_300_meters"},      {400, "in_400_meters"},
+                                   {500, "in_500_meters"},      {600, "in_600_meters"},      {700, "in_700_meters"},
+                                   {750, "in_750_meters"},      {800, "in_800_meters"},      {900, "in_900_meters"},
+                                   {1000, "in_1_kilometer"},    {1500, "in_1_5_kilometers"}, {2000, "in_2_kilometers"},
+                                   {2500, "in_2_5_kilometers"}, {3000, "in_3_kilometers"}};
   return inst;
 }
 
@@ -150,13 +150,12 @@ VecPairDist const & GetAllSoundedDistFromMeters()
 {
   // The vector below has to be sorted. It is checked in unit test GetAllSoundedDistMetersTest
   static VecPairDist const inst = {
-      {50, "from_50_meters"},        {100, "from_100_meters"},    {200, "from_200_meters"},
-      {250, "from_250_meters"},      {300, "from_300_meters"},    {400, "from_400_meters"},
-      {500, "from_500_meters"},      {600, "from_600_meters"},    {700, "from_700_meters"},
-      {750, "from_750_meters"},
-      {800, "from_800_meters"},      {900, "from_900_meters"},    {1000, "from_1_kilometer"},
-      {1500, "from_1_5_kilometers"}, {2000, "from_2_kilometers"}, {2500, "from_2_5_kilometers"},
-      {3000, "from_3_kilometers"}};
+      {50, "from_50_meters"},        {100, "from_100_meters"},      {200, "from_200_meters"},
+      {250, "from_250_meters"},      {300, "from_300_meters"},      {400, "from_400_meters"},
+      {500, "from_500_meters"},      {600, "from_600_meters"},      {700, "from_700_meters"},
+      {750, "from_750_meters"},      {800, "from_800_meters"},      {900, "from_900_meters"},
+      {1000, "from_1_kilometer"},    {1500, "from_1_5_kilometers"}, {2000, "from_2_kilometers"},
+      {2500, "from_2_5_kilometers"}, {3000, "from_3_kilometers"}};
   return inst;
 }
 

@@ -1,5 +1,7 @@
 package app.organicmaps.widget.menu;
 
+import static androidx.core.content.ContextCompat.getString;
+
 import android.annotation.SuppressLint;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -31,8 +33,6 @@ import com.google.android.material.textview.MaterialTextView;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
-
-import static androidx.core.content.ContextCompat.getString;
 
 public class NavMenu
 {

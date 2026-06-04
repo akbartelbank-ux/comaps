@@ -661,7 +661,8 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment
 
   private void initAutoRerouteCallback()
   {
-    TwoStatePreference autoReroutePref = getPreference(getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute));
+    TwoStatePreference autoReroutePref =
+        getPreference(getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute));
     Framework.nativeSetAutoReroute(autoReroutePref.isChecked());
 
     autoReroutePref.setOnPreferenceChangeListener((preference, value) -> {

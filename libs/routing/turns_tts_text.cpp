@@ -264,8 +264,7 @@ std::string GetTtsText::GetRecalculatingNotification() const
   return GetTextById("route_recalculating");
 }
 
-std::string GetTtsText::GetOffRouteNotification(uint32_t distanceUnits,
-                                                        measurement_utils::Units lengthUnits) const
+std::string GetTtsText::GetOffRouteNotification(uint32_t distanceUnits, measurement_utils::Units lengthUnits) const
 {
   char ttsOut[100];
   std::string notRecalculatingMessage = GetTextById("route_not_recalculating");

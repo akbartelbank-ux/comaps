@@ -164,10 +164,7 @@ public:
   bool DisableFollowMode();
   kml::TrackId SaveRoute();
 
-  void SetAutoReroute(bool autoReroute)
-  {
-    m_routingSession.SetAutoReroute(autoReroute);
-  }
+  void SetAutoReroute(bool autoReroute) { m_routingSession.SetAutoReroute(autoReroute); }
 
   bool AutoReroute() { return m_routingSession.AutoReroute(); }
 
